@@ -12,11 +12,15 @@
 //   "lineas": [
 //     { "pagina": "01.png", "voz": "narrador", "texto": "..." },
 //     { "pagina": "02.png", "voz": "mateo",    "texto": "..." },
-//     { "pagina": "02.png", "voz": "valeria",  "texto": "..." }
+//     { "pagina": "02.png", "voz": "valeria",  "texto": "...",
+//       "rect": [0.52, 0.05, 0.46, 0.55] }
 //   ]
 // }
-// Varias líneas pueden compartir página (el diálogo avanza sobre la
-// misma viñeta). Voces: narrador=Paola · valeria=Paola · mateo=
+// Varias líneas pueden compartir página. `rect` = [x, y, w, h]
+// normalizado (0-1): la viñeta donde ocurre esa línea → el video
+// encuadra y zoomea esa región (motion comic), no la página entera.
+// Sin rect: página completa con zoom lento.
+// Voces: narrador=Paola · valeria=Paola · mateo=
 // Sebastián · carmen=Paola (pitch distinto para diferenciarla).
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync, unlinkSync, readdirSync } from 'node:fs';
@@ -71,18 +75,26 @@ const srtTime = (seg) => {
 const guion = JSON.parse(readFileSync(`${DIR}/guion.json`, 'utf8'));
 mkdirSync(`${TEMP}/comic`, { recursive: true });
 
-// 1) compone cada página: fondo difuso + página completa (como animar)
+// 1) compone cada plano: si la línea trae `rect` se recorta la viñeta
+// y se compone ella (viñeta nítida sobre su propio fondo difuso);
+// sin rect se compone la página completa — ambos casos a 1080×1920
 const comp = new Map();
+const clavePlano = (l) => `${l.pagina}|${(l.rect ?? []).join(',')}`;
 for (const l of guion.lineas) {
-	if (comp.has(l.pagina)) continue;
+	const clave = clavePlano(l);
+	if (comp.has(clave)) continue;
 	const src = `${DIR}/${l.pagina}`;
 	if (!existsSync(src)) { console.error(`falta ${src}`); process.exit(1); }
-	const out = `${TEMP}/comic/${EP}-${l.pagina.replace(/\W/g, '')}-comp.png`;
+	const out = `${TEMP}/comic/${EP}-${clave.replace(/\W+/g, '')}-comp.png`;
+	const crop = l.rect
+		? `crop=w='iw*${l.rect[2]}':h='ih*${l.rect[3]}':x='iw*${l.rect[0]}':y='ih*${l.rect[1]}',`
+		: '';
 	execFileSync(FFMPEG, ['-y', '-i', src, '-filter_complex',
-		`[0:v]scale=${W}:${H}:force_original_aspect_ratio=increase,crop=${W}:${H},gblur=sigma=28[bg];` +
-		`[0:v]scale=${W}:-2:force_original_aspect_ratio=decrease[fg];` +
+		`[0:v]${crop}split[base1][base2];` +
+		`[base1]scale=${W}:${H}:force_original_aspect_ratio=increase,crop=${W}:${H},gblur=sigma=28[bg];` +
+		`[base2]scale=${W}:-2:force_original_aspect_ratio=decrease[fg];` +
 		`[bg][fg]overlay=(W-w)/2:(H-h)/2[out]`, '-map', '[out]', '-frames:v', '1', out], { stdio: 'pipe' });
-	comp.set(l.pagina, out);
+	comp.set(clave, out);
 }
 
 // 2) TTS por línea — duración dicta cuánto dura el plano
@@ -96,7 +108,7 @@ for (const [i, l] of guion.lineas.entries()) {
 	if (v.pitch !== '+0Hz') cmd.push('--pitch', v.pitch);
 	execFileSync('edge-tts', cmd, { stdio: 'pipe' });
 	const d = duracion(mp3);
-	pistas.push({ mp3, ini: t, dur: d, pagina: l.pagina });
+	pistas.push({ mp3, ini: t, dur: d, plano: clavePlano(l) });
 	cues.push({ ini: t, fin: t + d, texto: `${ETIQUETA[l.voz] ?? ''}${l.texto}` });
 	t += d + PAUSA;
 }
@@ -117,7 +129,7 @@ for (const [i, p] of pistas.entries()) {
 	const segDur = (pistas[i + 1]?.ini ?? totalSeg) - cursor;
 	const seg = `${TEMP}/comic/${EP}-seg-${String(i).padStart(2, '0')}.mp4`;
 	const frames = Math.ceil(segDur * FPS);
-	execFileSync(FFMPEG, ['-y', '-loop', '1', '-i', comp.get(p.pagina), '-vf',
+	execFileSync(FFMPEG, ['-y', '-loop', '1', '-i', comp.get(p.plano), '-vf',
 		`zoompan=z='min(${i % 2 === 0 ? 'zoom+0.0007' : `1.18-(on/${frames})*0.18`},1.18)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${frames}:s=${W}x${H}:fps=${FPS}`,
 		'-t', segDur.toFixed(3), '-c:v', 'libx264', '-preset', 'fast', '-crf', '20',
 		'-pix_fmt', 'yuv420p', '-an', seg], { stdio: 'pipe' });
