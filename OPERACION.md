@@ -76,6 +76,37 @@ te sigue. La gente llega cuando te ve en audiencias ajenas. Regla:
 - **Regla de links:** jamás URL en posts orgánicos (límite Meta 8/mes).
   El CTA es "link en la bio" → SmartLink `t.mtrbio.com/aleruapp`
   (Pruébalo gratis → demo → planes → web). Los ads SÍ llevan URL.
+- **CTA "Comenta PALABRA" (23-dic, aprendido de Alegra/Gálac):** los
+  posts de conversación cierran con "Comenta FIADO/DEMO y te enviamos
+  X por DM". A nuestra escala se responde a mano (2 min) — cada
+  comentario es señal de engagement + conversación abierta con un
+  prospecto real. Rotar con los CTAs de engagement (guarda/manda/
+  síguenos) — no todo post lo lleva.
+
+### Análisis de competidores (23-dic — agregados en Metricool)
+
+Bloque `Competidores` de Analítica con: `alegraweb` (54K, referencia
+LatAm) · `treinta.co` (crece 100% por embajadores/creadores, no por
+contenido propio) · `saintve` (18K, orgánico casi muerto) ·
+`galacsoftware` (41K, utilidad normativa VE) · `rivtarapp` (117
+seguidores, **el más parecido a nosotros**: ~30 piezas/mes, listas
+numeradas + demo con datos — valida la estrategia de volumen).
+En FB: mismos + `Treinta Latam` (46K). TikTok/Threads no tienen
+análisis de competidores — revisión manual.
+
+Lo que les rinde (datos MCP, últimos 30 días):
+1. **Utilidad normativa VE** — top de Gálac (163 likes, eng 0.40):
+   "qué cambia con SENIAT/SIGEL/feriados". Aleru está mejor
+   posicionado que nadie: somos el producto que implementa la norma
+   (IGTF, imprenta digital, tasa BCV).
+2. **"Comenta PALABRA"** — CTA dominante de Alegra/Gálac.
+3. **Humor/personaje** — Alegra humaniza (Betty la Fea, Wrapped
+   contable). Nuestro personaje recurrente: **el cuaderno**.
+4. **Series por capítulos** ("Cierre a la Fija" ep. 1-2-3) —
+   retención. Nuestra versión: "Cuentas claras" 3 capítulos/mes.
+
+**Mezcla de pilares para febrero:** ~40% utilidad normativa/VE ·
+30% producto-demo · 20% humor-cuaderno · 10% series.
 
 ## 4. Perfil = landing (revisar 1 vez al mes)
 
@@ -120,8 +151,9 @@ Una campaña, una audiencia, un mensaje. Con $5-7/día se compra
 - **Prioridad de formatos:** screen-tutorial del producto real >
   dato/autoridad > antes-después > flyer promesa. Los dato-* son el
   pilar de seguidores (saves), los reels de pauta son alcance.
-- Pedir a Devin: "agrega la pieza X" = copys.mjs + flyers.mjs +
-  CALENDARIO + programar + commit — una instrucción basta.
+- Pedir a Devin: "agrega la pieza X" = COPYS en copys.mjs + flyers.mjs
+  + slot en `calendario.json` + `programar.mjs` + push + MCP + commit
+  — una instrucción basta.
 
 ## 7. Qué NO hacer (atajos documentados)
 
