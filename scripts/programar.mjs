@@ -12,6 +12,7 @@
 // post aparte a las 12:00 solo FB+IG type STORY sin texto.
 import { readFileSync, writeFileSync } from 'fs';
 import { resolve } from 'path';
+import { copyUniversal } from './copys.mjs';
 
 const ROOT = resolve(process.cwd());
 const SOCIAL = `${ROOT}/social`;
@@ -20,12 +21,6 @@ const MEDIA_BASE = 'https://raw.githubusercontent.com/alexruiz94/aleru-marketing
 const cal = JSON.parse(readFileSync(`${SOCIAL}/calendario.json`, 'utf8'));
 const TZ = cal.tz || 'America/Caracas';
 const REDES = cal.redes || ['facebook', 'instagram', 'threads', 'tiktok'];
-
-const copyDe = (slug) => {
-	const txt = readFileSync(`${SOCIAL}/copy/${slug}.txt`, 'utf8');
-	const m = txt.match(/=== COPY ===\n([\s\S]*?)(?====|$)/);
-	return m ? m[1].trim() : '';
-};
 
 const esReel = (asset) => /\.mp4$/i.test(asset);
 
@@ -71,7 +66,7 @@ if (process.argv.includes('--commit')) {
 const pend = cal.posts.filter((s) => s.estado === 'pendiente');
 const prog = [];
 for (const s of pend) {
-	const text = s.copy ? copyDe(s.copy) : '';
+	const text = s.copy ? copyUniversal(s.copy) : '';
 	prog.push({ fecha: s.fecha, pieza: s.pieza, tipo: 'feed', info: feedInfo(s, text) });
 	if (s.historia) {
 		prog.push({ fecha: `${s.fecha.slice(0, 11)}12:00:00`, pieza: `${s.pieza}-historia`, tipo: 'historia', info: storyInfo(s.fecha, s.historia) });

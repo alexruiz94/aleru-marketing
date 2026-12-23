@@ -1,0 +1,13 @@
+asset: social/reels/ads-whatsapp-reel.mp4
+
+=== ANUNCIO ===
+Texto principal:
+¿Vendes por WhatsApp? ¿Y el cobro? 🔗
+
+📲 Manda un link con el monto cerrado — 💳 el cliente paga y ✅ queda registrado solo.
+
+Sin perseguir transferencias. 👉 Pruébalo en aleruapp.com
+
+Título: Cobra por WhatsApp con link
+Descripción: Demo abierta — pruébalo sin registro
+CTA sugerido: Más información

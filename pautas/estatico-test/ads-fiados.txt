@@ -1,0 +1,13 @@
+asset: social/flyers/flyer-fiados.png
+
+=== ANUNCIO ===
+Texto principal:
+El cuaderno de fiados te cuesta plata 💸
+
+Se tacha, se moja, no cuadra 😩 aleru anota el fiado al vender: 💰 saldo vivo, ✅ abonos parciales y 🚫 límite por cliente.
+
+👉 Pruébalo en aleruapp.com
+
+Título: Fiados digitales, sin papel
+Descripción: Demo abierta — pruébalo sin registro
+CTA sugerido: Más información

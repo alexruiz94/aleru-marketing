@@ -1,13 +1,15 @@
-// Copys para acompañar las piezas — un .txt por pieza en social/copy/
-// Formato: sección COPY universal (≤480 chars — cabe en Threads, que
-// tiene el límite más bajo) lista para pegar una vez en la pestaña
-// "Plantilla" de Metricool (aplica a las 4 redes) + LINKEDIN (cuando
-// se conecte) + ANUNCIO para las piezas con versión de pauta.
-// Uso: node copys.mjs [--solo nombre]
+// copys.mjs — fuente de verdad de los copys de aleru (objeto COPYS).
+//
+// Ya NO genera social/copy/*.txt (23-dic): el pipeline es JSON→MCP y
+// programar.mjs importa copyUniversal(slug) directo. Al correrlo como
+// script (`node copys.mjs`) genera pautas/<campaña>/ — un archivo de
+// config + un .txt por creativo con su bloque ANUNCIO, listo para
+// crear la campaña a mano en Metricool Anuncios.
+//
+// COPY universal: ≤480 chars (cabido en Threads, el límite más bajo)
+// + CTA de engagement rotativo. ANUNCIO: texto principal / título /
+// descripción / CTA (ojo: descripción de Metricool solo acepta 90c).
 import { mkdirSync, writeFileSync } from 'node:fs';
-
-const OUT = './social/copy';
-mkdirSync(OUT, { recursive: true });
 
 // tiers de hashtags por red — IG tolera y se beneficia del volumen,
 // FB casi no los usa, LI los quiere profesionales y pocos
@@ -636,15 +638,85 @@ const uni = (c, i) => {
 	return `${cuerpo}\n\n${cta}\n\n${tags.join(' ')}`;
 };
 
-const solo = process.argv.indexOf('--solo') >= 0 ? process.argv[process.argv.indexOf('--solo') + 1].split(',') : null;
-let n = 0, ix = 0;
-for (const [nombre, c] of Object.entries(COPYS)) {
-	if (solo && !solo.includes(nombre)) { ix++; continue; }
-	const adTxt = c.ad
-		? `\n=== ANUNCIO (Ads Manager) ===\nTexto principal:\n${c.ad.principal}\n\nTítulo: ${c.ad.titulo}\nDescripción: ${c.ad.descripcion}\nCTA sugerido: ${c.ad.cta}\n`
-		: '';
-	writeFileSync(`${OUT}/${nombre}.txt`,
-		`=== COPY ===\n${uni(c, ix)}\n\n=== LINKEDIN ===\n${c.li}\n\n${c.tagsLi}\n${adTxt}`);
-	n++; ix++;
+// === API para el pipeline ===
+// copyUniversal(slug): el === COPY === de la pieza (lo que va al MCP).
+// El índice para el CTA rotativo es la posición en COPYS — determinista.
+export const copyUniversal = (slug) => {
+	const i = Object.keys(COPYS).indexOf(slug);
+	if (i < 0) throw new Error(`copy desconocido: ${slug}`);
+	return uni(COPYS[slug], i);
+};
+export const anuncio = (slug) => COPYS[slug]?.ad ?? null;
+export { COPYS };
+
+// === Campañas de pauta → pautas/<campaña>/ ===
+// Cada carpeta: campaña.txt (config para Metricool Anuncios) +
+// <creativo>.txt por pieza (asset + bloque ANUNCIO). La pauta NO va
+// por MCP — se crea a mano; estos archivos son lo que se pega.
+const CAMPAÑAS = {
+	'trafico-frio-dic': {
+		nombre: 'aleru — Tráfico · Frío',
+		objetivo: 'Tráfico → sitio web',
+		url: 'https://aleruapp.com',
+		presupuesto: '$5/día CBO · volumen más alto',
+		fechas: '19 → 31 dic 2026',
+		segmentacion: 'Venezuela · Comercios · 25-55 · Advantage+ audience/ubicaciones',
+		cta: 'Más información', formato: '9:16 Original',
+		pagador: 'Alejandro Ruiz', beneficiario: 'aleru',
+		estado: 'activa (Ads Manager — reels no van por Metricool)',
+		nota: '732 conversiones al 23-dic — referencia del test estático',
+		creativos: [
+			{ slug: 'ads-whatsapp', asset: 'social/reels/ads-whatsapp-reel.mp4' },
+			{ slug: 'ads-gancho', asset: 'social/reels/ads-gancho-reel.mp4' },
+			{ slug: 'ads-senales', asset: 'social/reels/ads-senales-reel.mp4' },
+		],
+	},
+	'estatico-test': {
+		nombre: 'aleru — Estático Test',
+		objetivo: 'Tráfico',
+		url: 'https://autogestion.aleruapp.com/registro',
+		presupuesto: '$2/día',
+		fechas: '23 dic → 7 ene (test estático vs reels)',
+		segmentacion: 'Venezuela · 25-55 · FB+IG feed+stories',
+		pagador: 'Alejandro Ruiz', beneficiario: 'aleru',
+		estado: 'activa',
+		creativos: [{ slug: 'ads-fiados', asset: 'social/flyers/flyer-fiados.png' }],
+	},
+	'trafico-enero': {
+		nombre: 'aleru — Tráfico · Enero',
+		objetivo: 'Tráfico → sitio web',
+		url: 'https://aleruapp.com',
+		presupuesto: '$5/día CBO · volumen más alto',
+		fechas: 'desde 1-ene-2027 (la de diciembre muere 31-dic)',
+		segmentacion: 'Venezuela · 25-55 · Advantage+ audience/ubicaciones',
+		cta: 'Más información', formato: '9:16 Original',
+		pagador: 'Alejandro Ruiz', beneficiario: 'aleru',
+		estado: 'planeada — agregar también el ganador de diciembre por CPC',
+		creativos: [
+			{ slug: 'ads-vuelta', asset: 'social/reels/ads-vuelta-reel.mp4' },
+			{ slug: 'ads-cuesta-enero', asset: 'social/reels/ads-cuesta-enero-reel.mp4' },
+		],
+	},
+};
+
+// Ejecutado como script: regenera pautas/. Importado: solo exporta.
+const esMain = process.argv[1]?.replace(/\\/g, '/').endsWith('scripts/copys.mjs');
+if (esMain) {
+	let n = 0;
+	for (const [slug, camp] of Object.entries(CAMPAÑAS)) {
+		const dir = `./pautas/${slug}`;
+		mkdirSync(dir, { recursive: true });
+		const cfg = [`# ${camp.nombre}`, '',
+			...Object.entries(camp).filter(([k]) => k !== 'nombre' && k !== 'creativos')
+				.map(([k, v]) => `${k}: ${v}`)].join('\n');
+		writeFileSync(`${dir}/campaña.txt`, cfg + '\n');
+		for (const cr of camp.creativos) {
+			const ad = anuncio(cr.slug);
+			if (!ad) { console.warn(`  ⚠ ${cr.slug} no tiene bloque ad`); continue; }
+			writeFileSync(`${dir}/${cr.slug}.txt`,
+				`asset: ${cr.asset}\n\n=== ANUNCIO ===\nTexto principal:\n${ad.principal}\n\nTítulo: ${ad.titulo}\nDescripción: ${ad.descripcion}\nCTA sugerido: ${ad.cta}\n`);
+			n++;
+		}
+	}
+	console.log(`${Object.keys(CAMPAÑAS).length} campañas · ${n} creativos → pautas/`);
 }
-console.log(`${n} copys → ${OUT}/`);

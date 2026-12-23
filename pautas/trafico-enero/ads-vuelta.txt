@@ -1,0 +1,13 @@
+asset: social/reels/ads-vuelta-reel.mp4
+
+=== ANUNCIO ===
+Texto principal:
+El 5 de enero todos vuelven 📅
+
+Que te encuentren listo: 💵 primera venta del año sin papeles sueltos, 📊 diciembre registrado y ✅ enero arrancando limpio.
+
+👉 Crea tu cuenta en aleruapp.com
+
+Título: Vuelve con el negocio en orden
+Descripción: Demo abierta — pruébalo sin registro
+CTA sugerido: Más información

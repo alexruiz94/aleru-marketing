@@ -1,0 +1,10 @@
+# aleru — Estático Test
+
+objetivo: Tráfico
+url: https://autogestion.aleruapp.com/registro
+presupuesto: $2/día
+fechas: 23 dic → 7 ene (test estático vs reels)
+segmentacion: Venezuela · 25-55 · FB+IG feed+stories
+pagador: Alejandro Ruiz
+beneficiario: aleru
+estado: activa

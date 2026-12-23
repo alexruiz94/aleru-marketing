@@ -1,0 +1,13 @@
+# aleru — Tráfico · Frío
+
+objetivo: Tráfico → sitio web
+url: https://aleruapp.com
+presupuesto: $5/día CBO · volumen más alto
+fechas: 19 → 31 dic 2026
+segmentacion: Venezuela · Comercios · 25-55 · Advantage+ audience/ubicaciones
+cta: Más información
+formato: 9:16 Original
+pagador: Alejandro Ruiz
+beneficiario: aleru
+estado: activa (Ads Manager — reels no van por Metricool)
+nota: 732 conversiones al 23-dic — referencia del test estático

@@ -69,7 +69,8 @@ te sigue. La gente llega cuando te ve en audiencias ajenas. Regla:
 - **El calendario es datos, no docs:** `social/calendario.json` es la
   fuente de verdad (estados: `pendiente`/`programado`/`publicado`).
   `social/programacion.json` es el artefacto generado — nunca editarlo
-  ni los `copy/*.txt` a mano, se pisan al regenerar.
+  a mano, se pisa al regenerar. Los copys viven en el objeto `COPYS`
+  de `scripts/copys.mjs` (ya no hay `copy/*.txt`).
 - **Ojo:** los assets deben estar **pusheados a GitHub** antes de
   programar (Metricool los jala por URL pública).
 - **Regla de links:** jamás URL en posts orgánicos (límite Meta 8/mes).
