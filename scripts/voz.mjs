@@ -19,8 +19,28 @@ const vozArg = args.includes('--voz') ? args[args.indexOf('--voz') + 1] : null;
 const sinSubs = args.includes('--sin-subs');
 const rate = args.includes('--rate') ? args[args.indexOf('--rate') + 1] : '-8%';
 
-// locutores — se alternan por pieza para variar la voz del canal
-const VOCES = ['es-VE-SebastianNeural', 'es-VE-PaolaNeural'];
+// locutor por defecto: Paola (voz femenina — la de las presentaciones);
+// Sebastian queda disponible vía --voz para piezas puntuales
+const VOZ_DEF = 'es-VE-PaolaNeural';
+
+// el locutor lee literal lo que ve — normalizar siglas y símbolos al
+// español hablado antes de mandar el texto a edge-tts
+const normalizarParaVoz = (t) => t
+	.replace(/\bBCV\b/g, 'Banco Central de Venezuela')
+	.replace(/\bBs\.?\b/g, 'bolívares')
+	.replace(/\$(\d+)/g, '$1 dólares')
+	.replace(/€(\d+)/g, '$1 euros')
+	.replace(/\$/g, ' dólares ')
+	.replace(/€/g, ' euros ')
+	.replace(/\bUSD\b/g, 'dólares')
+	.replace(/\/mes\b/g, ' al mes')
+	.replace(/\b(\d+)s\b/g, '$1 segundos')
+	.replace(/\b(\d+)mm\b/g, '$1 milímetros')
+	.replace(/\(\s+/g, '(')
+	.replace(/\s+\)/g, ')')
+	.replace(/\s+([,.;:!?])/g, '$1')
+	.replace(/\s{2,}/g, ' ')
+	.trim();
 
 // ---------- guiones ----------
 // Narración por pieza: si hay GUION usa ese; si no, toma la 1ª línea del
@@ -51,7 +71,7 @@ const guionDe = (slug) => {
 			.trim())
 		.filter(Boolean)
 		.map((l) => (/[.!?…:]$/.test(l) ? l : `${l}.`));
-	return frases.length ? frases.join(' ') : null;
+	return frases.length ? normalizarParaVoz(frases.join(' ')) : null;
 };
 
 const srtTime = (ms) => {
@@ -70,8 +90,8 @@ const reels = existsSync(`${OUT}/reels`)
 const lista = solo ? [solo] : reels;
 let hechos = 0;
 
-for (const [i, slug] of lista.entries()) {
-	const voz = vozArg || VOCES[i % VOCES.length];
+for (const slug of lista) {
+	const voz = vozArg || VOZ_DEF;
 	const src = `${OUT}/reels/${slug}-reel.mp4`;
 	const dest = `${OUT}/reels/${slug}-voz.mp4`;
 	if (!existsSync(src)) { console.log(`· ${slug} — no existe ${src}`); continue; }
@@ -89,12 +109,14 @@ for (const [i, slug] of lista.entries()) {
 	} catch (e) { console.error(`✗ ${slug}: edge-tts falló — ${String(e).slice(0, 120)}`); continue; }
 
 	// cuerpo arranca a los 0.5s; el cierre se coloca para terminar ~0.4s
-	// antes del fin del reel — con pausa natural entre ambos
+	// antes del fin del reel — con pausa natural entre ambos. Si el reel
+	// es corto y el cierre no cabe, se extiende el último frame (tpad)
 	const durV = duracion(src);
 	const dCuerpo = duracion(vozMp3);
 	const dCierre = duracion(cierreMp3);
 	const iniCuerpo = 500;
 	const iniCierre = Math.max(iniCuerpo + dCuerpo * 1000 + 600, Math.round((durV - dCierre) * 1000) - 400);
+	const padSeg = Math.max(0, (iniCierre + dCierre * 1000 + 300) / 1000 - durV);
 
 	// srt unido: cues del cuerpo + cue del cierre en su posición real
 	if (existsSync(vozSrt)) {
@@ -105,19 +127,26 @@ for (const [i, slug] of lista.entries()) {
 		writeFileSync(vozSrt, cues.join('\n\n') + '\n');
 	}
 
-	// mezcla: música original al 15% + cuerpo + cierre al final
-	const filtros = ['[0:a]volume=0.15[mus]', `[1:a]adelay=${iniCuerpo}|${iniCuerpo}[cuerpo]`, `[2:a]adelay=${iniCierre}|${iniCierre}[cierre]`];
+	// mezcla: música al 15% (rellenada si el video se extiende) + cuerpo
+	// + cierre al final. El video se estira congelando el último frame
+	// cuando el cierre no cabe en la duración original
+	const totalSeg = durV + padSeg;
+	const vf = [];
+	if (padSeg > 0) vf.push(`tpad=stop_mode=clone:stop_duration=${padSeg.toFixed(2)}`);
+	if (!sinSubs && existsSync(vozSrt)) {
+		vf.push(`subtitles='${vozSrt.replace(/\\/g, '/')}':force_style='FontSize=6.5,PrimaryColour=&HFFFFFF,BorderStyle=4,BackColour=&H96000000,Outline=0,Shadow=0,MarginV=38,Alignment=2'`);
+	}
+	const filtros = [`[0:a]apad=whole_dur=${totalSeg.toFixed(2)},volume=0.15[mus]`,
+		`[1:a]adelay=${iniCuerpo}|${iniCuerpo}[cuerpo]`, `[2:a]adelay=${iniCierre}|${iniCierre}[cierre]`];
 	filtros.push('[mus][cuerpo][cierre]amix=inputs=3:duration=first:dropout_transition=2[a]');
 
 	const cmd = ['-y', '-i', src, '-i', vozMp3, '-i', cierreMp3, '-filter_complex', filtros.join(';')];
-	if (!sinSubs && existsSync(vozSrt)) {
-		// subtítulos quemados — blancos, abajo-centro, con fondo semitransparente
-		cmd.push('-vf', `subtitles='${vozSrt.replace(/\\/g, '/')}':force_style='FontSize=6.5,PrimaryColour=&HFFFFFF,BorderStyle=4,BackColour=&H96000000,Outline=0,Shadow=0,MarginV=38,Alignment=2'`);
-		cmd.push('-c:v', 'libx264', '-preset', 'fast', '-crf', '20');
+	if (vf.length) {
+		cmd.push('-vf', vf.join(','), '-c:v', 'libx264', '-preset', 'fast', '-crf', '20');
 	} else {
 		cmd.push('-c:v', 'copy');
 	}
-	cmd.push('-map', '0:v', '-map', '[a]', '-c:a', 'aac', '-b:a', '128k', '-shortest', dest);
+	cmd.push('-map', '0:v', '-map', '[a]', '-c:a', 'aac', '-b:a', '128k', '-t', totalSeg.toFixed(2), dest);
 	try {
 		execFileSync(FFMPEG, cmd, { stdio: 'pipe' });
 		console.log(`✓ ${slug} [${voz.includes('Paola') ? 'Paola' : 'Sebastián'}] → ${dest} (${duracion(dest).toFixed(1)}s) — "${guion.slice(0, 60)}…"`);

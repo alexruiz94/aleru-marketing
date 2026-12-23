@@ -109,8 +109,9 @@ export const TEMA = {
 //            los bullets flotan como tarjetas sobre el mockup
 //   lista  → items: ['título|detalle', ...] tarjetas numeradas (sin captura)
 //   dato   → stat + statPie — el número es el protagonista
+// fondo: ruta /media de una foto (escenas.mjs) — va detrás con velo claro
 // anim: animaciones de entrada CSS (para escenas grabadas) · dur: seg. de escena (outro)
-export function flyerHTML({ badge, titulo, acento, sub, bullets = [], shot = null, shotTipo = 'phone', video = false, cta = 'aleruapp.com', estilo = 'mockup', items = [], stat = '', statPie = '', w = 1080, h = 1350, anim = false, dur = 0, navidad = false, anioNuevo = false, opciones = [], hint = '', placeholder = 'Tu respuesta…' }) {
+export function flyerHTML({ badge, titulo, acento, sub, bullets = [], shot = null, shotTipo = 'phone', video = false, cta = 'aleruapp.com', estilo = 'mockup', items = [], stat = '', statPie = '', w = 1080, h = 1350, anim = false, dur = 0, navidad = false, anioNuevo = false, opciones = [], hint = '', placeholder = 'Tu respuesta…', fondo = null }) {
 	const t = TEMA;
 	const cuadrado = w / h > 0.85 && w / h < 1.35; // 1080×1080
 	const esc = h / 1350;                        // escala tipográfica base
@@ -145,7 +146,7 @@ export function flyerHTML({ badge, titulo, acento, sub, bullets = [], shot = nul
 		const [tt, dd] = it.split('|');
 		return `<div class="item"><span class="num">${String(i + 1).padStart(2, '0')}</span><div><b>${tt}</b>${dd ? `<p>${dd}</p>` : ''}</div></div>`;
 	}).join('')}</div>`;
-	const datoHtml = `<div class="dato"><div class="stat">${statHtml}</div><div class="statbar"></div>${statPie ? `<div class="statpie">${statPie}</div>` : ''}</div>`;
+	const datoHtml = `<div class="dato">${fondo ? '<div class="datocard">' : ''}<div class="stat">${statHtml}</div><div class="statbar"></div>${statPie ? `<div class="statpie">${statPie}</div>` : ''}${fondo ? '</div>' : ''}</div>`;
 	// encuesta → opciones como tarjetas (el sticker nativo de IG va encima);
 	// pregunta → caja de respuesta simulada (el sticker de pregunta la cubre)
 	const encuestaHtml = `<div class="enc">${opciones.map((op, ix) => `<div class="opc ${ix === 0 ? 'a' : 'b'}"><span class="letra">${'AB'[ix]}</span><span>${op}</span></div>`).join('')}<div class="hint">${hint || 'Respóndenos: ¿A o B?'}</div></div>`;
@@ -221,6 +222,18 @@ export function flyerHTML({ badge, titulo, acento, sub, bullets = [], shot = nul
 		@font-face { font-family:'Outfit'; src:url('/media/scripts/fixtures/Outfit-Bold.ttf'); font-weight:700 }
 		body { width:${w}px; height:${h}px; overflow:hidden; font-family:'Outfit',sans-serif; color:${t.texto}; background:${t.bg} }
 		.stage { width:100%; height:100%; padding:${padY}px ${padX}px; display:flex; flex-direction:column; position:relative }
+		/* fondo fotográfico (escenas fal.ai) — banner: blanco sólido en la
+		   zona del texto que se desvanece y deja la foto visible abajo;
+		   las tarjetas/stat flotan SOBRE la foto como en un aviso real */
+		.stage > *:not(.fondo) { position:relative }
+		.fondo { position:absolute; inset:0; background:url('/media/${fondo}') center/cover no-repeat }
+		.fondo::after { content:''; position:absolute; inset:0;
+			background:linear-gradient(rgba(255,255,255,.97) 0%, rgba(255,255,255,.90) 30%, rgba(255,255,255,.30) 55%, rgba(255,255,255,.18) 72%, rgba(12,31,24,.30) 100%) }
+		.datocard { display:flex; flex-direction:column; align-items:center; padding:${Math.round(46 * esc)}px ${Math.round(70 * esc)}px;
+			background:rgba(255,255,255,.93); backdrop-filter:blur(6px); border-radius:${Math.round(30 * esc)}px;
+			box-shadow:0 ${Math.round(30 * esc)}px ${Math.round(70 * esc)}px rgba(12,31,24,.30) }
+		/* footer sobre la zona oscura de la foto — wordmark a blanco */
+		.confondo .word svg { filter:brightness(0) invert(1) }
 		/* textura de puntos sutil — sofisticación sin ruido */
 		.stage::before { content:''; position:absolute; inset:0; pointer-events:none;
 			background-image:radial-gradient(rgba(12,31,24,.10) 1.3px, transparent 1.3px);
@@ -297,7 +310,8 @@ export function flyerHTML({ badge, titulo, acento, sub, bullets = [], shot = nul
 		.outro .cta { background:${MARCA.esmeralda}; color:#fff }`;
 
 	return `<!doctype html><html><head><meta charset="utf-8"><style>${css}${animCss}</style></head><body>
-		<div class="stage">
+		<div class="stage${fondo ? ' confondo' : ''}">
+			${fondo ? `<div class="fondo"></div>` : ''}
 			${navidadHtml}
 			${anioNuevoHtml}
 			<div><span class="badge">${badge}</span></div>
