@@ -1,0 +1,13 @@
+# node
+scripts/node_modules/
+
+# descartable
+social/temp/
+web/temp/
+
+# os
+.DS_Store
+Thumbs.db
+
+# herramientas locales pesadas (ffmpeg ~165MB/binario)
+scripts/tools/

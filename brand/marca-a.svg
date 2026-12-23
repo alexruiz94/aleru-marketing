@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+  <!-- aleru · marca secundaria — la «a» del wordmark sola (avatar, sello, spinner).
+       La ranura es un hueco transparente: muestra el fondo. -->
+  <path fill="#0C1F18" fill-rule="evenodd" d="M67 25 A7.5 7.5 0 0 1 82 25 V80 H67 V68.4 A30 29 0 1 1 67 33.6 V25 Z M26.5 44 H59.5 A6.5 6.5 0 0 1 59.5 57 H26.5 A6.5 6.5 0 0 1 26.5 44 Z"/>
+</svg>

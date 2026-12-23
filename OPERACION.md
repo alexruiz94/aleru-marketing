@@ -1,0 +1,119 @@
+# OPERACIÓN — marketing aleru para un solo operador
+
+Guía de bolsillo para correr todo el marketing de aleru solo. Tiempos
+realistas; nada depende de nadie más. Cuando el desarrollo retome, la
+rutina diaria baja a ~15 min (la parrilla ya queda programada en
+Metricool por adelantado).
+
+---
+
+## 1. Rutina diaria — 20-25 minutos
+
+| Min | Qué | Dónde |
+|-----|-----|-------|
+| 0-5 | **Responder comentarios y DMs propios** — TODO comentario en <1h si es posible (el algoritmo premia respuesta rápida; un comentario sin respuesta mata el siguiente follow) | Metricool → Inbox |
+| 5-20 | **Rotación de comentarios en cuentas ajenas** — la palanca real de seguidores a esta escala (ver §2) | IG/TikTok directo |
+| 20-25 | **Verificar que el post del día salió** en las 4 redes; si TikTok quedó en notificación, publicar desde el aviso (2 toques) | Metricool → Planificación |
+
+Si un día no da tiempo de nada más: **Inbox + comentarios ajenos**. El
+post ya está programado solo.
+
+## 2. La palanca de seguidores — comentarios prestados
+
+A 0-500 seguidores NADIE te ve — los posts solo los encuentra quien ya
+te sigue. La gente llega cuando te ve en audiencias ajenas. Regla:
+**70% participación / 30% publicación**.
+
+- **Watchlist (10-15 cuentas VE)**: creadores de "emprendimiento
+  Venezuela", finanzas para comercios, bodegas/restaurantes con
+  presencia, cuentas de tasa del dólar/BCV, sistemas POS competidores.
+  Criterio: algo más grandes que tú (no gigantes — ahí te pierdes)
+  y que respondan comentarios.
+- **Campanita ON** en los 10 principales → comenta **temprano** (las
+  primeras 1-2h del post es cuando más se te ve).
+- **Comentario útil, jamás genérico**: un dato, una contraexperiencia,
+  un número. "Buen post" = cero. Ejemplos buenos: "el IGTF lo suman
+  mal la mitad de las cajas que he visto" / "90h al mes se van en
+  cuadre manual, lo medimos".
+- **1 comentario bueno en post caliente ≈ 50-200 visitas a tu perfil**
+  — ahí la bio (§4) convierte o pierde.
+- Los comentarios que recibas son también **research gratis**: si una
+  objeción se repite ("¿y sin internet?", "¿cuánto cuesta?"), es tema
+  para la próxima pieza.
+
+## 3. Parrilla / publicación — batch, no diaria
+
+- **Cadencia fija:** 10am flyer o reel · 12pm historia (IG) · 7pm reel.
+  Todas las redes en todos los slots (regla de la casa).
+- **Programar por tandas** — un día a la semana (ej. domingo o lunes)
+  dejar toda la semana en Metricool desde `PROGRAMACION.md`. Nunca
+  programar el mismo día del post.
+- **Composer Metricool:** marcar las 4 redes → pegar `=== COPY ===`
+  una vez en la pestaña **"Plantilla"** → subir el asset del slot →
+  autopost ON → Programar. ~1 min por slot.
+- **Regenerar la parrilla:** `node scripts/programar.mjs` desde
+  `assets/` (lee `CALENDARIO.md` — ✅ = ya publicado). Nunca editar
+  `PROGRAMACION.md` ni los `copy/*.txt` a mano — se pisan.
+- **Historias:** solo IG, pieza `historias/story-*.png` — también se
+  programan en Metricool (tipo Historia).
+- **Regla de links:** jamás URL en posts orgánicos (límite Meta 8/mes).
+  El CTA es "link en la bio" → SmartLink `t.mtrbio.com/aleruapp`
+  (Pruébalo gratis → demo → planes → web). Los ads SÍ llevan URL.
+
+## 4. Perfil = landing (revisar 1 vez al mes)
+
+- **Nombre visible:** `aleru | Punto de venta VE` (alimenta búsqueda IG)
+- **Bio:** `Sistema de venta e inventario para comercios en Venezuela
+  🇻🇪 Tips de caja, fiados y facturación` — qué es + para quién + por
+  qué seguir
+- **3 fijados:** gancho (`errores-cuadre`) · mejor reel del mes ·
+  qué-es-aleru (`bienvenida`)
+- **Grid:** ya es consistente por pipeline — no romper con posts
+  improvisados fuera de estilo
+- **Destacados:** 4-6 con portadas — Demo · Precios · Fiscal · Tips ·
+  Opiniones
+
+## 5. Pauta — revisión quincenal (30 min)
+
+Una campaña, una audiencia, un mensaje. Con $5-7/día se compra
+**información**, no volumen.
+
+- **No tocar nada antes de 7 días** — cada cambio reinicia el
+  aprendizaje y no sabes qué movió el resultado.
+- **Métricas que importan:** CPC en tendencia · CTR ≥1% decente ·
+  frecuencia 1-1.5 sano, >3 quemado (cambiar creativo) ·
+  **registros reales en el backend** (el pixel de Meta mide mal en VE —
+  no creerle ciegamente).
+- **Escalar:** +20%/semana si gana. Jamás duplicar de golpe.
+- **Test estático vs reels:** `aleru — Estático Test` corre hasta
+  7-ene — comparar CPC y registros vs la campaña de reels al cerrar.
+- **Crear pauta en Metricool Anuncios** (ya probado): objetivo
+  Tráfico, URL `autogestion.aleruapp.com/registro`, descripción ≤90
+  chars, presupuesto diario. Los copys `ads-*` traen bloque ANUNCIO.
+
+## 6. Diseño / producción de piezas — cuando haya 1h
+
+- Todo se genera con el pipeline (`assets/scripts/`): flyers estilo
+  `mockup|lista|dato|encuesta|pregunta` en `flyers.mjs`, copys en
+  `copys.mjs`, historias en `historias.mjs`. Marca: Esmeralda `#0E9F6E`
+  + Ink `#0C1F18`, stat gigante para `dato`, CTA impreso `aleruapp.com`.
+- **Reglas de formato que rinden:** una idea por pieza · gancho ≤3s ·
+  texto grande legible en teléfono · el stat/promesa antes del detalle ·
+  terminar en algo guardable/compartible.
+- **Prioridad de formatos:** screen-tutorial del producto real >
+  dato/autoridad > antes-después > flyer promesa. Los dato-* son el
+  pilar de seguidores (saves), los reels de pauta son alcance.
+- Pedir a Devin: "agrega la pieza X" = copys.mjs + flyers.mjs +
+  CALENDARIO + programar + commit — una instrucción basta.
+
+## 7. Qué NO hacer (atajos documentados)
+
+- No programar el mismo día — batch semanal.
+- No tocar campañas dentro de 7 días.
+- No poner URLs en posts orgánicos.
+- No comprar herramientas: Metricool Starter cubre scheduling +
+  analítica + SmartLink + **análisis de hasta 100 competidores** +
+  ads + inbox. Umami cubre web. El registro propio cubre conversiones.
+- No perseguir YouTube/LinkedIn/X/Pinterest hasta tener motivo.
+- No responder con "gracias 🙏" a comentarios de nicho — siempre
+  sumar algo.
