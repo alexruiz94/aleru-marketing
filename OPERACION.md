@@ -48,7 +48,7 @@ te sigue. La gente llega cuando te ve en audiencias ajenas. Regla:
 ## 3. Parrilla / publicación — Devin la programa via MCP
 
 - **Cadencia fija:** 10am flyer o reel · 12pm historia (IG+FB) ·
-  7pm reel. Todas las redes en todos los slots (regla de la casa).
+  6pm reel (movido de 7pm el 23-dic — pico TikTok 18h según getBestTimeToPostByNetwork). Todas las redes en todos los slots (regla de la casa).
 - **La parrilla la programa Devin, no tú.** Metricool tiene servidor
   MCP (`ai.metricool.com/mcp`) gratis en cualquier plan — ya está
   conectado a Devin CLI (OAuth en `~/AppData/Roaming/devin/mcp_config.json`,
