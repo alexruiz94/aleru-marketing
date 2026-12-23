@@ -101,12 +101,33 @@ Lo que les rinde (datos MCP, últimos 30 días):
    (IGTF, imprenta digital, tasa BCV).
 2. **"Comenta PALABRA"** — CTA dominante de Alegra/Gálac.
 3. **Humor/personaje** — Alegra humaniza (Betty la Fea, Wrapped
-   contable). Nuestro personaje recurrente: **el cuaderno**.
+   contable). Nuestro personaje recurrente: **el cuaderno** →
+   ampliado a **Mateo y Valeria** (ver "Cómic" abajo).
 4. **Series por capítulos** ("Cierre a la Fija" ep. 1-2-3) —
    retención. Nuestra versión: "Cuentas claras" 3 capítulos/mes.
 
 **Mezcla de pilares para febrero:** ~40% utilidad normativa/VE ·
-30% producto-demo · 20% humor-cuaderno · 10% series.
+30% producto-demo · 20% humor/personaje (cómic + cuaderno) · 10% series.
+
+### Formato cómic — "Mateo y Valeria" (NotebookLM, 23-dic)
+
+Tira cómica educativa generada en **NotebookLM** (Gemini) a partir de
+la URL pública aleruapp.com + el tema. Personajes recurrentes:
+**Mateo** (cajero) · **Valeria** (dueña) · **Doña Carmen** (clienta).
+Narrativa en 4-6 paneles: el dolor del comerciante VE contado como
+escena — storytelling, no flyer. Nadie en el nicho POS lo hace.
+
+- **Generación:** manual en NotebookLM (no es scriptable) — el usuario
+  crea el cuaderno, pega la URL y pide el episodio. Las páginas se
+  descargan a `social/comics/`.
+- **Publicación:** cada página = slide → **carrusel** FB/IG vía
+  `assets: [...]` (ya soportado). Versión narrada opcional como reel:
+  Ken Burns entre paneles + diálogo con las dos voces TTS
+  (**Paola = Valeria · Sebastián = Mateo** — para eso quedó Sebastián).
+- **Temas por episodio:** fiados, tasa BCV/multi-moneda, IGTF,
+  comandas, cierre de caja, venta offline.
+- **Pauta:** formato candidato a creativo de la campaña de
+  Interacción — medir eng antes de pautarlo.
 
 ## 4. Perfil = landing (revisar 1 vez al mes)
 
