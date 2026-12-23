@@ -53,20 +53,23 @@ te sigue. La gente llega cuando te ve en audiencias ajenas. Regla:
   MCP (`ai.metricool.com/mcp`) gratis en cualquier plan — ya está
   conectado a Devin CLI (OAuth en `~/AppData/Roaming/devin/mcp_config.json`,
   server `metricool`). Pedir: **"programa la parrilla pendiente"** y
-  Devin parsea `PROGRAMACION.md`, sube los assets desde GitHub
-  (repo `aleru-marketing`, URLs `raw.githubusercontent.com/.../social/...`)
-  y crea los posts con `createScheduledPost`. Cero trabajo manual.
+  Devin corre `node scripts/programar.mjs` → lee
+  `social/programacion.json` (payloads listos) → los crea con
+  `createScheduledPost` → `node scripts/programar.mjs --commit` marca
+  los slots como `programado` en `calendario.json`. Cero trabajo manual.
 - **Detalles técnicos ya resueltos:** `blogId=9184522`, timezone
   `America/Caracas`, TikTok exige `tiktokData.title` (primera línea
   del copy), historias = solo FB+IG type STORY, reels = REEL en
   FB/IG + POST con video en Threads/TikTok.
 - **Flujo completo de una pieza nueva:** pedir a Devin "agrega pieza X
-  al calendario para el día N" → genera flyer/reel/copy + actualiza
-  CALENDARIO + regenera PROGRAMACION + commit + push a GitHub +
-  lo programa en Metricool. Una instrucción basta.
-- **Regenerar la parrilla:** `node scripts/programar.mjs` desde
-  `marketing/` (lee `CALENDARIO.md` — ✅ = ya publicado). Nunca editar
-  `PROGRAMACION.md` ni los `copy/*.txt` a mano — se pisan.
+  al calendario para el día N" → genera flyer/reel/copy + agrega el
+  slot a `calendario.json` (`estado:"pendiente"`) + `programar.mjs` +
+  commit + push a GitHub + programa en Metricool + `--commit`.
+  Una instrucción basta.
+- **El calendario es datos, no docs:** `social/calendario.json` es la
+  fuente de verdad (estados: `pendiente`/`programado`/`publicado`).
+  `social/programacion.json` es el artefacto generado — nunca editarlo
+  ni los `copy/*.txt` a mano, se pisan al regenerar.
 - **Ojo:** los assets deben estar **pusheados a GitHub** antes de
   programar (Metricool los jala por URL pública).
 - **Regla de links:** jamás URL en posts orgánicos (límite Meta 8/mes).

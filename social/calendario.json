@@ -1,0 +1,587 @@
+{
+  "tz": "America/Caracas",
+  "redes": [
+    "facebook",
+    "instagram",
+    "threads",
+    "tiktok"
+  ],
+  "posts": [
+    {
+      "fecha": "2026-12-20T10:00:00",
+      "pieza": "cuaderno-fiados",
+      "asset": "flyers/flyer-cuaderno-fiados.png",
+      "copy": "cuaderno-fiados",
+      "historia": null,
+      "estado": "publicado"
+    },
+    {
+      "fecha": "2026-12-20T19:00:00",
+      "pieza": "senales-sistema",
+      "asset": "reels/ads-senales-reel.mp4",
+      "copy": "senales-sistema",
+      "historia": "flyers/flyer-senales-sistema.png",
+      "estado": "programado"
+    },
+    {
+      "fecha": "2026-12-21T10:00:00",
+      "pieza": "providencia-93",
+      "asset": "flyers/flyer-providencia-93.png",
+      "copy": "providencia-93",
+      "historia": null,
+      "estado": "programado"
+    },
+    {
+      "fecha": "2026-12-21T19:00:00",
+      "pieza": "factura-fiscal",
+      "asset": "reels/factura-fiscal-reel.mp4",
+      "copy": "factura-fiscal",
+      "historia": "historias/story-encuesta-fiados.png",
+      "estado": "programado"
+    },
+    {
+      "fecha": "2026-12-22T10:00:00",
+      "pieza": "planes",
+      "asset": "flyers/flyer-planes.png",
+      "copy": "planes",
+      "historia": null,
+      "estado": "programado"
+    },
+    {
+      "fecha": "2026-12-22T19:00:00",
+      "pieza": "venta-rapida",
+      "asset": "reels/venta-rapida-reel.mp4",
+      "copy": "venta-rapida",
+      "historia": "historias/story-dato-8pm.png",
+      "estado": "programado"
+    },
+    {
+      "fecha": "2026-12-23T10:00:00",
+      "pieza": "errores-cuadre",
+      "asset": "flyers/flyer-errores-cuadre.png",
+      "copy": "errores-cuadre",
+      "historia": null,
+      "estado": "programado"
+    },
+    {
+      "fecha": "2026-12-23T19:00:00",
+      "pieza": "cobro-mixto",
+      "asset": "reels/cobro-mixto-reel.mp4",
+      "copy": "cobro-mixto",
+      "historia": "historias/story-pregunta-dolor.png",
+      "estado": "programado"
+    },
+    {
+      "fecha": "2026-12-24T10:00:00",
+      "pieza": "navidad-saludo",
+      "asset": "flyers/flyer-navidad-saludo.png",
+      "copy": "navidad-saludo",
+      "historia": null,
+      "estado": "programado"
+    },
+    {
+      "fecha": "2026-12-24T19:00:00",
+      "pieza": "navidad-cierre",
+      "asset": "reels/ads-navidad-cierre-reel.mp4",
+      "copy": "ads-navidad-cierre",
+      "historia": "historias/story-navidad-noche.png",
+      "estado": "programado"
+    },
+    {
+      "fecha": "2026-12-25T10:00:00",
+      "pieza": "comanda-cocina",
+      "asset": "reels/comanda-cocina-reel.mp4",
+      "copy": "comanda-cocina",
+      "historia": null,
+      "estado": "programado"
+    },
+    {
+      "fecha": "2026-12-25T19:00:00",
+      "pieza": "link-cobro",
+      "asset": "reels/link-cobro-reel.mp4",
+      "copy": "link-cobro",
+      "historia": "historias/story-encuesta-moneda.png",
+      "estado": "programado"
+    },
+    {
+      "fecha": "2026-12-26T10:00:00",
+      "pieza": "cuentas-abiertas",
+      "asset": "reels/cuentas-abiertas-reel.mp4",
+      "copy": "cuentas-abiertas",
+      "historia": null,
+      "estado": "programado"
+    },
+    {
+      "fecha": "2026-12-26T19:00:00",
+      "pieza": "ano-nuevo",
+      "asset": "reels/ads-ano-nuevo-reel.mp4",
+      "copy": "ads-ano-nuevo",
+      "historia": "historias/story-pregunta-fiado.png",
+      "estado": "programado"
+    },
+    {
+      "fecha": "2026-12-27T10:00:00",
+      "pieza": "tres-monedas",
+      "asset": "flyers/flyer-tres-monedas.png",
+      "copy": "tres-monedas",
+      "historia": null,
+      "estado": "programado"
+    },
+    {
+      "fecha": "2026-12-27T19:00:00",
+      "pieza": "dashboard",
+      "asset": "reels/dashboard-reel.mp4",
+      "copy": "dashboard",
+      "historia": "historias/story-tip-tasa.png",
+      "estado": "programado"
+    },
+    {
+      "fecha": "2026-12-28T10:00:00",
+      "pieza": "factura-digital",
+      "asset": "flyers/flyer-factura-digital.png",
+      "copy": "factura-digital",
+      "historia": null,
+      "estado": "programado"
+    },
+    {
+      "fecha": "2026-12-28T19:00:00",
+      "pieza": "precio-abierto",
+      "asset": "reels/precio-abierto-reel.mp4",
+      "copy": "precio-abierto",
+      "historia": "historias/story-encuesta-internet.png",
+      "estado": "programado"
+    },
+    {
+      "fecha": "2026-12-29T10:00:00",
+      "pieza": "imprenta-duda",
+      "asset": "flyers/flyer-imprenta-duda.png",
+      "copy": "imprenta-duda",
+      "historia": null,
+      "estado": "programado"
+    },
+    {
+      "fecha": "2026-12-29T19:00:00",
+      "pieza": "seniat-2026",
+      "asset": "flyers/flyer-seniat-2026.png",
+      "copy": "seniat-2026",
+      "historia": "historias/story-dato-cuaderno.png",
+      "estado": "programado"
+    },
+    {
+      "fecha": "2026-12-30T10:00:00",
+      "pieza": "cuadre-caja",
+      "asset": "flyers/flyer-cuadre-caja.png",
+      "copy": "cuadre-caja",
+      "historia": null,
+      "estado": "programado"
+    },
+    {
+      "fecha": "2026-12-30T19:00:00",
+      "pieza": "proveedores",
+      "asset": "reels/proveedores-reel.mp4",
+      "copy": "proveedores",
+      "historia": "historias/story-encuesta-cierre.png",
+      "estado": "programado"
+    },
+    {
+      "fecha": "2026-12-31T10:00:00",
+      "pieza": "ano-nuevo-saludo",
+      "asset": "flyers/flyer-ano-nuevo-saludo.png",
+      "copy": "ano-nuevo-saludo",
+      "historia": null,
+      "estado": "programado"
+    },
+    {
+      "fecha": "2026-12-31T19:00:00",
+      "pieza": "ano-nuevo-saludo",
+      "asset": "reels/ano-nuevo-saludo-reel.mp4",
+      "copy": "ano-nuevo-saludo",
+      "historia": "historias/story-ano-nuevo.png",
+      "estado": "programado"
+    },
+    {
+      "fecha": "2027-01-01T10:00:00",
+      "pieza": "emprende-legal",
+      "asset": "flyers/flyer-emprende-legal.png",
+      "copy": "emprende-legal",
+      "historia": null,
+      "estado": "programado"
+    },
+    {
+      "fecha": "2027-01-01T19:00:00",
+      "pieza": "venta-offline",
+      "asset": "reels/venta-offline-reel.mp4",
+      "copy": "venta-offline",
+      "historia": "historias/story-demo-ahora.png",
+      "estado": "programado"
+    },
+    {
+      "fecha": "2027-01-02T10:00:00",
+      "pieza": "checklist-pos",
+      "asset": "flyers/flyer-checklist-pos.png",
+      "copy": "checklist-pos",
+      "historia": null,
+      "estado": "programado"
+    },
+    {
+      "fecha": "2027-01-02T19:00:00",
+      "pieza": "comandas-papel",
+      "asset": "flyers/flyer-comandas-papel.png",
+      "copy": "comandas-papel",
+      "historia": "historias/story-encuesta-mano.png",
+      "estado": "programado"
+    },
+    {
+      "fecha": "2027-01-03T10:00:00",
+      "pieza": "sin-internet",
+      "asset": "flyers/flyer-sin-internet.png",
+      "copy": "sin-internet",
+      "historia": null,
+      "estado": "programado"
+    },
+    {
+      "fecha": "2027-01-03T19:00:00",
+      "pieza": "comparativa-planes",
+      "asset": "flyers/flyer-comparativa-planes.png",
+      "copy": "comparativa-planes",
+      "historia": "historias/story-tip-cierre.png",
+      "estado": "programado"
+    },
+    {
+      "fecha": "2027-01-04T10:00:00",
+      "pieza": "dueño-tiempo",
+      "asset": "flyers/flyer-dueño-tiempo.png",
+      "copy": "dueño-tiempo",
+      "historia": null,
+      "estado": "programado"
+    },
+    {
+      "fecha": "2027-01-04T19:00:00",
+      "pieza": "tasa-bcv",
+      "asset": "reels/tasa-bcv-reel.mp4",
+      "copy": "tasa-bcv",
+      "historia": "historias/story-encuesta-stock.png",
+      "estado": "programado"
+    },
+    {
+      "fecha": "2027-01-05T10:00:00",
+      "pieza": "vuelta-trabajo",
+      "asset": "flyers/flyer-vuelta-trabajo.png",
+      "copy": "vuelta-trabajo",
+      "historia": null,
+      "estado": "programado"
+    },
+    {
+      "fecha": "2027-01-05T19:00:00",
+      "pieza": "vuelta-trabajo",
+      "asset": "reels/ads-vuelta-reel.mp4",
+      "copy": "ads-vuelta",
+      "historia": "flyers/flyer-vuelta-trabajo.png",
+      "estado": "programado"
+    },
+    {
+      "fecha": "2027-01-06T10:00:00",
+      "pieza": "propositos-negocio",
+      "asset": "flyers/flyer-propositos-negocio.png",
+      "copy": "propositos-negocio",
+      "historia": null,
+      "estado": "programado"
+    },
+    {
+      "fecha": "2027-01-06T19:00:00",
+      "pieza": "propositos-negocio",
+      "asset": "reels/propositos-negocio-reel.mp4",
+      "copy": "propositos-negocio",
+      "historia": "flyers/flyer-propositos-negocio.png",
+      "estado": "programado"
+    },
+    {
+      "fecha": "2027-01-07T10:00:00",
+      "pieza": "cuesta-enero",
+      "asset": "flyers/flyer-cuesta-enero.png",
+      "copy": "cuesta-enero",
+      "historia": null,
+      "estado": "programado"
+    },
+    {
+      "fecha": "2027-01-07T19:00:00",
+      "pieza": "cuesta-enero",
+      "asset": "reels/ads-cuesta-enero-reel.mp4",
+      "copy": "ads-cuesta-enero",
+      "historia": "flyers/flyer-cuesta-enero.png",
+      "estado": "programado"
+    },
+    {
+      "fecha": "2027-01-08T10:00:00",
+      "pieza": "inventario-enero",
+      "asset": "flyers/flyer-inventario-enero.png",
+      "copy": "inventario-enero",
+      "historia": null,
+      "estado": "programado"
+    },
+    {
+      "fecha": "2027-01-08T19:00:00",
+      "pieza": "inventario-enero",
+      "asset": "reels/inventario-enero-reel.mp4",
+      "copy": "inventario-enero",
+      "historia": "flyers/flyer-inventario-enero.png",
+      "estado": "programado"
+    },
+    {
+      "fecha": "2027-01-09T10:00:00",
+      "pieza": "hub-bolsillo",
+      "asset": "flyers/flyer-hub-bolsillo.png",
+      "copy": "hub-bolsillo",
+      "historia": null,
+      "estado": "programado"
+    },
+    {
+      "fecha": "2027-01-09T19:00:00",
+      "pieza": "un-dia",
+      "asset": "reels/ads-undia-reel.mp4",
+      "copy": "ads-undia",
+      "historia": "flyers/flyer-hub-bolsillo.png",
+      "estado": "programado"
+    },
+    {
+      "fecha": "2027-01-10T10:00:00",
+      "pieza": "precio-abierto",
+      "asset": "flyers/flyer-precio-abierto.png",
+      "copy": "precio-abierto",
+      "historia": null,
+      "estado": "programado"
+    },
+    {
+      "fecha": "2027-01-10T19:00:00",
+      "pieza": "mito",
+      "asset": "reels/ads-mito-reel.mp4",
+      "copy": "ads-mito",
+      "historia": "flyers/flyer-precio-abierto.png",
+      "estado": "programado"
+    },
+    {
+      "fecha": "2027-01-11T10:00:00",
+      "pieza": "dashboard",
+      "asset": "flyers/flyer-dashboard.png",
+      "copy": "dashboard",
+      "historia": null,
+      "estado": "programado"
+    },
+    {
+      "fecha": "2027-01-11T19:00:00",
+      "pieza": "velocidad",
+      "asset": "reels/ads-velocidad-reel.mp4",
+      "copy": "ads-velocidad",
+      "historia": "flyers/flyer-dashboard.png",
+      "estado": "programado"
+    },
+    {
+      "fecha": "2027-01-12T10:00:00",
+      "pieza": "fiados",
+      "asset": "flyers/flyer-fiados.png",
+      "copy": "fiados",
+      "historia": null,
+      "estado": "programado"
+    },
+    {
+      "fecha": "2027-01-12T19:00:00",
+      "pieza": "fiados",
+      "asset": "reels/fiados-reel.mp4",
+      "copy": "fiados",
+      "historia": "flyers/flyer-fiados.png",
+      "estado": "programado"
+    },
+    {
+      "fecha": "2027-01-13T10:00:00",
+      "pieza": "proveedores",
+      "asset": "flyers/flyer-proveedores.png",
+      "copy": "proveedores",
+      "historia": null,
+      "estado": "programado"
+    },
+    {
+      "fecha": "2027-01-13T19:00:00",
+      "pieza": "compras",
+      "asset": "reels/ads-compras-reel.mp4",
+      "copy": "ads-compras",
+      "historia": "flyers/flyer-proveedores.png",
+      "estado": "programado"
+    },
+    {
+      "fecha": "2027-01-14T10:00:00",
+      "pieza": "venta-offline",
+      "asset": "flyers/flyer-venta-offline.png",
+      "copy": "venta-offline",
+      "historia": null,
+      "estado": "programado"
+    },
+    {
+      "fecha": "2027-01-14T19:00:00",
+      "pieza": "offline",
+      "asset": "reels/ads-offline-reel.mp4",
+      "copy": "ads-offline",
+      "historia": "flyers/flyer-venta-offline.png",
+      "estado": "programado"
+    },
+    {
+      "fecha": "2027-01-15T10:00:00",
+      "pieza": "precios-mente",
+      "asset": "flyers/flyer-precios-mente.png",
+      "copy": "precios-mente",
+      "historia": null,
+      "estado": "programado"
+    },
+    {
+      "fecha": "2027-01-15T19:00:00",
+      "pieza": "precios-mente",
+      "asset": "reels/ads-precios-mente-reel.mp4",
+      "copy": "ads-precios-mente",
+      "historia": "flyers/flyer-precios-mente.png",
+      "estado": "programado"
+    },
+    {
+      "fecha": "2027-01-16T10:00:00",
+      "pieza": "comanda-cocina",
+      "asset": "flyers/flyer-comanda-cocina.png",
+      "copy": "comanda-cocina",
+      "historia": null,
+      "estado": "programado"
+    },
+    {
+      "fecha": "2027-01-16T19:00:00",
+      "pieza": "restaurante",
+      "asset": "reels/ads-restaurante-reel.mp4",
+      "copy": "ads-restaurante",
+      "historia": "flyers/flyer-comanda-cocina.png",
+      "estado": "programado"
+    },
+    {
+      "fecha": "2027-01-17T10:00:00",
+      "pieza": "tasa-bcv",
+      "asset": "flyers/flyer-tasa-bcv.png",
+      "copy": "tasa-bcv",
+      "historia": null,
+      "estado": "programado"
+    },
+    {
+      "fecha": "2027-01-17T19:00:00",
+      "pieza": "tasa",
+      "asset": "reels/ads-tasa-reel.mp4",
+      "copy": "ads-tasa",
+      "historia": "flyers/flyer-tasa-bcv.png",
+      "estado": "programado"
+    },
+    {
+      "fecha": "2027-01-18T10:00:00",
+      "pieza": "ticket",
+      "asset": "reels/ads-ticket-reel.mp4",
+      "copy": "ads-ticket",
+      "historia": null,
+      "estado": "programado"
+    },
+    {
+      "fecha": "2027-01-18T19:00:00",
+      "pieza": "fiscal",
+      "asset": "reels/ads-fiscal-reel.mp4",
+      "copy": "ads-fiscal",
+      "historia": null,
+      "estado": "programado"
+    },
+    {
+      "fecha": "2027-01-19T10:00:00",
+      "pieza": "dato-fiado",
+      "asset": "flyers/flyer-dato-fiado.png",
+      "copy": "dato-fiado",
+      "historia": null,
+      "estado": "programado"
+    },
+    {
+      "fecha": "2027-01-19T19:00:00",
+      "pieza": "fiados",
+      "asset": "reels/fiados-reel.mp4",
+      "copy": "fiados",
+      "historia": "historias/story-dato-8pm.png",
+      "estado": "programado"
+    },
+    {
+      "fecha": "2027-01-20T10:00:00",
+      "pieza": "dato-cuadre",
+      "asset": "flyers/flyer-dato-cuadre.png",
+      "copy": "dato-cuadre",
+      "historia": null,
+      "estado": "programado"
+    },
+    {
+      "fecha": "2027-01-20T19:00:00",
+      "pieza": "dueño",
+      "asset": "reels/ads-dueno-reel.mp4",
+      "copy": "ads-dueno",
+      "historia": "historias/story-dato-cuaderno.png",
+      "estado": "programado"
+    },
+    {
+      "fecha": "2027-01-21T10:00:00",
+      "pieza": "dato-igtf",
+      "asset": "flyers/flyer-dato-igtf.png",
+      "copy": "dato-igtf",
+      "historia": null,
+      "estado": "programado"
+    },
+    {
+      "fecha": "2027-01-21T19:00:00",
+      "pieza": "igtf",
+      "asset": "reels/ads-igtf-reel.mp4",
+      "copy": "ads-igtf",
+      "historia": "historias/story-tip-tasa.png",
+      "estado": "programado"
+    },
+    {
+      "fecha": "2027-01-22T10:00:00",
+      "pieza": "dato-vencidos",
+      "asset": "flyers/flyer-dato-vencidos.png",
+      "copy": "dato-vencidos",
+      "historia": null,
+      "estado": "programado"
+    },
+    {
+      "fecha": "2027-01-22T19:00:00",
+      "pieza": "vencimiento",
+      "asset": "reels/ads-vencimiento-reel.mp4",
+      "copy": "ads-vencimiento",
+      "historia": "historias/story-encuesta-stock.png",
+      "estado": "programado"
+    },
+    {
+      "fecha": "2027-01-23T10:00:00",
+      "pieza": "dato-margen",
+      "asset": "flyers/flyer-dato-margen.png",
+      "copy": "dato-margen",
+      "historia": null,
+      "estado": "programado"
+    },
+    {
+      "fecha": "2027-01-23T19:00:00",
+      "pieza": "precios",
+      "asset": "reels/ads-precios-mente-reel.mp4",
+      "copy": "ads-precios-mente",
+      "historia": "historias/story-tip-cierre.png",
+      "estado": "programado"
+    },
+    {
+      "fecha": "2027-01-24T10:00:00",
+      "pieza": "dato-precio",
+      "asset": "flyers/flyer-dato-precio.png",
+      "copy": "dato-precio",
+      "historia": null,
+      "estado": "programado"
+    },
+    {
+      "fecha": "2027-01-24T19:00:00",
+      "pieza": "planes",
+      "asset": "reels/ads-planes-reel.mp4",
+      "copy": "ads-planes",
+      "historia": "historias/story-demo-ahora.png",
+      "estado": "programado"
+    }
+  ]
+}

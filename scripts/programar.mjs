@@ -1,49 +1,82 @@
-// programar.mjs — genera social/PROGRAMACION.md: cada slot pendiente del
-// CALENDARIO.md con su asset y los copys por red inline, listo para
-// copiar-pegar en Metricool. Todo → IG+FB+Threads+TikTok (TikTok acepta
-// posts de foto vía API — flyers van igual); historia del día → IG story.
-// (desde assets/) — `--hoy` imprime también solo lo de hoy por consola.
+// programar.mjs — convierte social/calendario.json en social/programacion.json:
+// un array de payloads listos para createScheduledPost del MCP de Metricool.
+//
+// Uso (desde marketing/):
+//   node scripts/programar.mjs           → emite programacion.json con slots "pendiente"
+//   node scripts/programar.mjs --commit  → marca esos slots "programado" en calendario.json
+//                                          (correr DESPUÉS de que el MCP confirme los posts)
+//
+// Reglas (quirks resueltos del MCP): un post = una llamada multi-red;
+// reels (.mp4) → REEL en FB/IG + POST en Threads/TikTok; flyers (.png) → POST;
+// TikTok exige tiktokData.title (1ª línea del copy ~90c); historia del día →
+// post aparte a las 12:00 solo FB+IG type STORY sin texto.
 import { readFileSync, writeFileSync } from 'fs';
 import { resolve } from 'path';
 
 const ROOT = resolve(process.cwd());
 const SOCIAL = `${ROOT}/social`;
-const HOY = new Date().toLocaleDateString('es-VE', { weekday: 'short', day: 'numeric', month: 'short' }).replace(/\./g, '');
+const MEDIA_BASE = 'https://raw.githubusercontent.com/alexruiz94/aleru-marketing/main/social/';
 
-const lineas = readFileSync(`${SOCIAL}/CALENDARIO.md`, 'utf8').split('\n');
-const slots = [];
-for (const l of lineas) {
-	const m = l.match(/^\|\s*([^|]+?)\s*\|\s*(\d+\s*(?:am|pm)|—)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|/);
-	if (!m || m[1].includes('✅')) continue;
-	slots.push({ dia: m[1].trim(), franja: m[2].trim(), pieza: m[3].trim(), asset: m[4].trim(), copy: m[5].trim(), historia: m[6].trim() });
-}
+const cal = JSON.parse(readFileSync(`${SOCIAL}/calendario.json`, 'utf8'));
+const TZ = cal.tz || 'America/Caracas';
+const REDES = cal.redes || ['facebook', 'instagram', 'threads', 'tiktok'];
 
-const seccion = (txt, red) => {
-	const m = txt.match(new RegExp(`=== ${red} ===\\n([\\s\\S]*?)(?====|$)`));
-	return m ? m[1].trim() : '(sin sección)';
+const copyDe = (slug) => {
+	const txt = readFileSync(`${SOCIAL}/copy/${slug}.txt`, 'utf8');
+	const m = txt.match(/=== COPY ===\n([\s\S]*?)(?====|$)/);
+	return m ? m[1].trim() : '';
 };
 
-let out = `# PROGRAMACIÓN — aleru (generado ${new Date().toLocaleDateString('es-VE')})\n\n`;
-out += `Un slot = un post en Metricool (Planificación → nuevo). Asset con ruta\n`;
-out += `completa, copy universal listo para pegar una vez en la pestaña\n`;
-out += `"Plantilla" (aplica a todas las redes). Todo → IG+FB+Threads+TikTok\n`;
-out += `(TikTok acepta posts de foto vía API) · 📖 = historia del día (IG ~12pm).\n\n`;
-const bloques = {};
-for (const s of slots) {
-	const copyTxt = s.copy !== '—' ? readFileSync(`${SOCIAL}/${s.copy}`, 'utf8') : null;
-	const b = `## ${s.dia} · ${s.franja} — ${s.pieza}\n\n` +
-		`**Asset:** \`${ROOT.replace(/\\/g, '/')}/${s.asset.startsWith('social') ? '' : 'social/'}${s.asset.replace(/^(social\/)/, '')}\`\n\n` +
-		(copyTxt ? `**Copy (pegar en "Plantilla" — aplica a las 4 redes):**\n\`\`\`\n${seccion(copyTxt, 'COPY')}\n\`\`\`\n\n` : '_(sin copy — revisar nota)_\n\n') +
-		(s.historia !== '—' ? `📖 **Historia del día:** \`${ROOT.replace(/\\/g, '/')}/social/${s.historia.replace(/^(social\/)/, '')}\`\n\n` : '') +
-		`---\n\n`;
-	(bloques[s.dia] ??= []).push(b);
-	out += b;
+const esReel = (asset) => /\.mp4$/i.test(asset);
+
+const feedInfo = (slot, text) => ({
+	autoPublish: true,
+	text,
+	media: [`${MEDIA_BASE}${slot.asset}`],
+	providers: REDES.map((n) => ({ network: n })),
+	publicationDate: { dateTime: slot.fecha, timezone: TZ },
+	facebookData: { type: esReel(slot.asset) ? 'REEL' : 'POST' },
+	instagramData: { type: esReel(slot.asset) ? 'REEL' : 'POST', showReelOnFeed: true },
+	threadsData: { type: 'POST' },
+	tiktokData: {
+		privacyOption: 'PUBLIC_TO_EVERYONE',
+		title: (text.split('\n')[0] || '').slice(0, 90),
+		isAigc: false,
+	},
+});
+
+const storyInfo = (fecha, asset) => ({
+	autoPublish: true,
+	text: '',
+	media: [`${MEDIA_BASE}${asset}`],
+	providers: [{ network: 'facebook' }, { network: 'instagram' }],
+	publicationDate: { dateTime: `${fecha.slice(0, 11)}12:00:00`, timezone: TZ },
+	facebookData: { type: 'STORY' },
+	instagramData: { type: 'STORY' },
+});
+
+if (process.argv.includes('--commit')) {
+	const prog = JSON.parse(readFileSync(`${SOCIAL}/programacion.json`, 'utf8'));
+	const hechas = new Set(prog.filter((p) => p.tipo === 'feed').map((p) => `${p.fecha}|${p.pieza}`));
+	let n = 0;
+	for (const s of cal.posts) {
+		if (s.estado === 'pendiente' && hechas.has(`${s.fecha}|${s.pieza}`)) { s.estado = 'programado'; n++; }
+	}
+	writeFileSync(`${SOCIAL}/calendario.json`, JSON.stringify(cal, null, 2) + '\n');
+	writeFileSync(`${SOCIAL}/programacion.json`, '[]\n');
+	console.log(`${n} slots marcados 'programado' en calendario.json`);
+	process.exit(0);
 }
 
-writeFileSync(`${SOCIAL}/PROGRAMACION.md`, out);
-console.log(`${slots.length} slots → social/PROGRAMACION.md`);
-
-if (process.argv.includes('--hoy')) {
-	const hoy = Object.entries(bloques).find(([d]) => d.toLowerCase().includes(HOY.toLowerCase().split(',')[0].trim()));
-	console.log(hoy ? `\n${hoy[1].join('\n')}` : `\n(nada programado para ${HOY})`);
+const pend = cal.posts.filter((s) => s.estado === 'pendiente');
+const prog = [];
+for (const s of pend) {
+	const text = s.copy ? copyDe(s.copy) : '';
+	prog.push({ fecha: s.fecha, pieza: s.pieza, tipo: 'feed', info: feedInfo(s, text) });
+	if (s.historia) {
+		prog.push({ fecha: `${s.fecha.slice(0, 11)}12:00:00`, pieza: `${s.pieza}-historia`, tipo: 'historia', info: storyInfo(s.fecha, s.historia) });
+	}
 }
+prog.sort((a, b) => a.fecha.localeCompare(b.fecha));
+writeFileSync(`${SOCIAL}/programacion.json`, JSON.stringify(prog, null, 2) + '\n');
+console.log(`${pend.length} slots pendientes → ${prog.length} posts → social/programacion.json`);
