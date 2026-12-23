@@ -18,7 +18,7 @@
     {
       "fecha": "2026-12-20T18:00:00",
       "pieza": "senales-sistema",
-      "asset": "reels/ads-senales-reel.mp4",
+      "asset": "reels/ads-senales-voz.mp4",
       "copy": "senales-sistema",
       "historia": "flyers/flyer-senales-sistema.png",
       "estado": "programado"
@@ -34,7 +34,7 @@
     {
       "fecha": "2026-12-21T18:00:00",
       "pieza": "factura-fiscal",
-      "asset": "reels/factura-fiscal-reel.mp4",
+      "asset": "reels/factura-fiscal-voz.mp4",
       "copy": "factura-fiscal",
       "historia": "historias/story-encuesta-fiados.png",
       "estado": "programado"
@@ -50,7 +50,7 @@
     {
       "fecha": "2026-12-22T18:00:00",
       "pieza": "venta-rapida",
-      "asset": "reels/venta-rapida-reel.mp4",
+      "asset": "reels/venta-rapida-voz.mp4",
       "copy": "venta-rapida",
       "historia": "historias/story-dato-8pm.png",
       "estado": "programado"
@@ -66,7 +66,7 @@
     {
       "fecha": "2026-12-23T18:00:00",
       "pieza": "cobro-mixto",
-      "asset": "reels/cobro-mixto-reel.mp4",
+      "asset": "reels/cobro-mixto-voz.mp4",
       "copy": "cobro-mixto",
       "historia": "historias/story-pregunta-dolor.png",
       "estado": "programado"
@@ -82,7 +82,7 @@
     {
       "fecha": "2026-12-24T18:00:00",
       "pieza": "navidad-cierre",
-      "asset": "reels/ads-navidad-cierre-reel.mp4",
+      "asset": "reels/ads-navidad-cierre-voz.mp4",
       "copy": "ads-navidad-cierre",
       "historia": "historias/story-navidad-noche.png",
       "estado": "programado"
@@ -90,7 +90,7 @@
     {
       "fecha": "2026-12-25T10:00:00",
       "pieza": "comanda-cocina",
-      "asset": "reels/comanda-cocina-reel.mp4",
+      "asset": "reels/comanda-cocina-voz.mp4",
       "copy": "comanda-cocina",
       "historia": null,
       "estado": "programado"
@@ -98,7 +98,7 @@
     {
       "fecha": "2026-12-25T18:00:00",
       "pieza": "link-cobro",
-      "asset": "reels/link-cobro-reel.mp4",
+      "asset": "reels/link-cobro-voz.mp4",
       "copy": "link-cobro",
       "historia": "historias/story-encuesta-moneda.png",
       "estado": "programado"
@@ -106,7 +106,7 @@
     {
       "fecha": "2026-12-26T10:00:00",
       "pieza": "cuentas-abiertas",
-      "asset": "reels/cuentas-abiertas-reel.mp4",
+      "asset": "reels/cuentas-abiertas-voz.mp4",
       "copy": "cuentas-abiertas",
       "historia": null,
       "estado": "programado"
@@ -114,7 +114,7 @@
     {
       "fecha": "2026-12-26T18:00:00",
       "pieza": "ano-nuevo",
-      "asset": "reels/ads-ano-nuevo-reel.mp4",
+      "asset": "reels/ads-ano-nuevo-voz.mp4",
       "copy": "ads-ano-nuevo",
       "historia": "historias/story-pregunta-fiado.png",
       "estado": "programado"
@@ -130,7 +130,7 @@
     {
       "fecha": "2026-12-27T18:00:00",
       "pieza": "dashboard",
-      "asset": "reels/dashboard-reel.mp4",
+      "asset": "reels/dashboard-voz.mp4",
       "copy": "dashboard",
       "historia": "historias/story-tip-tasa.png",
       "estado": "programado"
@@ -146,7 +146,7 @@
     {
       "fecha": "2026-12-28T18:00:00",
       "pieza": "precio-abierto",
-      "asset": "reels/precio-abierto-reel.mp4",
+      "asset": "reels/precio-abierto-voz.mp4",
       "copy": "precio-abierto",
       "historia": "historias/story-encuesta-internet.png",
       "estado": "programado"
@@ -178,7 +178,7 @@
     {
       "fecha": "2026-12-30T18:00:00",
       "pieza": "proveedores",
-      "asset": "reels/proveedores-reel.mp4",
+      "asset": "reels/proveedores-voz.mp4",
       "copy": "proveedores",
       "historia": "historias/story-encuesta-cierre.png",
       "estado": "programado"
@@ -194,7 +194,7 @@
     {
       "fecha": "2026-12-31T18:00:00",
       "pieza": "ano-nuevo-saludo",
-      "asset": "reels/ano-nuevo-saludo-reel.mp4",
+      "asset": "reels/ano-nuevo-saludo-voz.mp4",
       "copy": "ano-nuevo-saludo",
       "historia": "historias/story-ano-nuevo.png",
       "estado": "programado"
@@ -210,7 +210,7 @@
     {
       "fecha": "2027-01-01T18:00:00",
       "pieza": "venta-offline",
-      "asset": "reels/venta-offline-reel.mp4",
+      "asset": "reels/venta-offline-voz.mp4",
       "copy": "venta-offline",
       "historia": "historias/story-demo-ahora.png",
       "estado": "programado"
@@ -258,7 +258,7 @@
     {
       "fecha": "2027-01-04T18:00:00",
       "pieza": "tasa-bcv",
-      "asset": "reels/tasa-bcv-reel.mp4",
+      "asset": "reels/tasa-bcv-voz.mp4",
       "copy": "tasa-bcv",
       "historia": "historias/story-encuesta-stock.png",
       "estado": "programado"
@@ -274,7 +274,7 @@
     {
       "fecha": "2027-01-05T18:00:00",
       "pieza": "vuelta-trabajo",
-      "asset": "reels/ads-vuelta-reel.mp4",
+      "asset": "reels/ads-vuelta-voz.mp4",
       "copy": "ads-vuelta",
       "historia": "flyers/flyer-vuelta-trabajo.png",
       "estado": "programado"
@@ -290,7 +290,7 @@
     {
       "fecha": "2027-01-06T18:00:00",
       "pieza": "propositos-negocio",
-      "asset": "reels/propositos-negocio-reel.mp4",
+      "asset": "reels/propositos-negocio-voz.mp4",
       "copy": "propositos-negocio",
       "historia": "flyers/flyer-propositos-negocio.png",
       "estado": "programado"
@@ -306,7 +306,7 @@
     {
       "fecha": "2027-01-07T18:00:00",
       "pieza": "cuesta-enero",
-      "asset": "reels/ads-cuesta-enero-reel.mp4",
+      "asset": "reels/ads-cuesta-enero-voz.mp4",
       "copy": "ads-cuesta-enero",
       "historia": "flyers/flyer-cuesta-enero.png",
       "estado": "programado"
@@ -322,7 +322,7 @@
     {
       "fecha": "2027-01-08T18:00:00",
       "pieza": "inventario-enero",
-      "asset": "reels/inventario-enero-reel.mp4",
+      "asset": "reels/inventario-enero-voz.mp4",
       "copy": "inventario-enero",
       "historia": "flyers/flyer-inventario-enero.png",
       "estado": "programado"
@@ -338,7 +338,7 @@
     {
       "fecha": "2027-01-09T18:00:00",
       "pieza": "un-dia",
-      "asset": "reels/ads-undia-reel.mp4",
+      "asset": "reels/ads-undia-voz.mp4",
       "copy": "ads-undia",
       "historia": "flyers/flyer-hub-bolsillo.png",
       "estado": "programado"
@@ -354,7 +354,7 @@
     {
       "fecha": "2027-01-10T18:00:00",
       "pieza": "mito",
-      "asset": "reels/ads-mito-reel.mp4",
+      "asset": "reels/ads-mito-voz.mp4",
       "copy": "ads-mito",
       "historia": "flyers/flyer-precio-abierto.png",
       "estado": "programado"
@@ -370,7 +370,7 @@
     {
       "fecha": "2027-01-11T18:00:00",
       "pieza": "velocidad",
-      "asset": "reels/ads-velocidad-reel.mp4",
+      "asset": "reels/ads-velocidad-voz.mp4",
       "copy": "ads-velocidad",
       "historia": "flyers/flyer-dashboard.png",
       "estado": "programado"
@@ -386,7 +386,7 @@
     {
       "fecha": "2027-01-12T18:00:00",
       "pieza": "fiados",
-      "asset": "reels/fiados-reel.mp4",
+      "asset": "reels/fiados-voz.mp4",
       "copy": "fiados",
       "historia": "flyers/flyer-fiados.png",
       "estado": "programado"
@@ -402,7 +402,7 @@
     {
       "fecha": "2027-01-13T18:00:00",
       "pieza": "compras",
-      "asset": "reels/ads-compras-reel.mp4",
+      "asset": "reels/ads-compras-voz.mp4",
       "copy": "ads-compras",
       "historia": "flyers/flyer-proveedores.png",
       "estado": "programado"
@@ -418,7 +418,7 @@
     {
       "fecha": "2027-01-14T18:00:00",
       "pieza": "offline",
-      "asset": "reels/ads-offline-reel.mp4",
+      "asset": "reels/ads-offline-voz.mp4",
       "copy": "ads-offline",
       "historia": "flyers/flyer-venta-offline.png",
       "estado": "programado"
@@ -434,7 +434,7 @@
     {
       "fecha": "2027-01-15T18:00:00",
       "pieza": "precios-mente",
-      "asset": "reels/ads-precios-mente-reel.mp4",
+      "asset": "reels/ads-precios-mente-voz.mp4",
       "copy": "ads-precios-mente",
       "historia": "flyers/flyer-precios-mente.png",
       "estado": "programado"
@@ -450,7 +450,7 @@
     {
       "fecha": "2027-01-16T18:00:00",
       "pieza": "restaurante",
-      "asset": "reels/ads-restaurante-reel.mp4",
+      "asset": "reels/ads-restaurante-voz.mp4",
       "copy": "ads-restaurante",
       "historia": "flyers/flyer-comanda-cocina.png",
       "estado": "programado"
@@ -466,7 +466,7 @@
     {
       "fecha": "2027-01-17T18:00:00",
       "pieza": "tasa",
-      "asset": "reels/ads-tasa-reel.mp4",
+      "asset": "reels/ads-tasa-voz.mp4",
       "copy": "ads-tasa",
       "historia": "flyers/flyer-tasa-bcv.png",
       "estado": "programado"
@@ -474,7 +474,7 @@
     {
       "fecha": "2027-01-18T10:00:00",
       "pieza": "ticket",
-      "asset": "reels/ads-ticket-reel.mp4",
+      "asset": "reels/ads-ticket-voz.mp4",
       "copy": "ads-ticket",
       "historia": null,
       "estado": "programado"
@@ -482,7 +482,7 @@
     {
       "fecha": "2027-01-18T18:00:00",
       "pieza": "fiscal",
-      "asset": "reels/ads-fiscal-reel.mp4",
+      "asset": "reels/ads-fiscal-voz.mp4",
       "copy": "ads-fiscal",
       "historia": null,
       "estado": "programado"
@@ -498,7 +498,7 @@
     {
       "fecha": "2027-01-19T18:00:00",
       "pieza": "fiados",
-      "asset": "reels/fiados-reel.mp4",
+      "asset": "reels/fiados-voz.mp4",
       "copy": "fiados",
       "historia": "historias/story-dato-8pm.png",
       "estado": "programado"
@@ -514,7 +514,7 @@
     {
       "fecha": "2027-01-20T18:00:00",
       "pieza": "dueño",
-      "asset": "reels/ads-dueno-reel.mp4",
+      "asset": "reels/ads-dueno-voz.mp4",
       "copy": "ads-dueno",
       "historia": "historias/story-dato-cuaderno.png",
       "estado": "programado"
@@ -530,7 +530,7 @@
     {
       "fecha": "2027-01-21T18:00:00",
       "pieza": "igtf",
-      "asset": "reels/ads-igtf-reel.mp4",
+      "asset": "reels/ads-igtf-voz.mp4",
       "copy": "ads-igtf",
       "historia": "historias/story-tip-tasa.png",
       "estado": "programado"
@@ -546,7 +546,7 @@
     {
       "fecha": "2027-01-22T18:00:00",
       "pieza": "vencimiento",
-      "asset": "reels/ads-vencimiento-reel.mp4",
+      "asset": "reels/ads-vencimiento-voz.mp4",
       "copy": "ads-vencimiento",
       "historia": "historias/story-encuesta-stock.png",
       "estado": "programado"
@@ -562,7 +562,7 @@
     {
       "fecha": "2027-01-23T18:00:00",
       "pieza": "precios",
-      "asset": "reels/ads-precios-mente-reel.mp4",
+      "asset": "reels/ads-precios-mente-voz.mp4",
       "copy": "ads-precios-mente",
       "historia": "historias/story-tip-cierre.png",
       "estado": "programado"
@@ -578,7 +578,7 @@
     {
       "fecha": "2027-01-24T18:00:00",
       "pieza": "planes",
-      "asset": "reels/ads-planes-reel.mp4",
+      "asset": "reels/ads-planes-voz.mp4",
       "copy": "ads-planes",
       "historia": "historias/story-demo-ahora.png",
       "estado": "programado"

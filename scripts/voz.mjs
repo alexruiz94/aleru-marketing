@@ -1,11 +1,11 @@
-// voz.mjs — narración es-VE sobre reels existentes (edge-tts, gratis).
-// Toma social/reels/<slug>-reel.mp4, genera voz neural venezolana con
-// edge-tts, la mezcla sobre la música (al 15%) y quema subtítulos —
-// el reel pasa de "slides con música" a mini-anuncio narrado.
+// voz.mjs — narración es-VE sobre reels (edge-tts, gratis).
+// Toma social/reels/<slug>-reel.mp4 (fuente muda de reels-ads.mjs) y
+// genera <slug>-voz.mp4 — el ÚNICO formato publicable: el fuente se
+// elimina tras narrar, ya no existen reels sin voz en el inventario.
 // Requiere: pip install edge-tts · ffmpeg en scripts/tools/ffmpeg.
-// Uso: node voz.mjs [--solo fiados] [--voz es-VE-PaolaNeural] [--sin-subs]
+// Uso: node voz.mjs [--solo fiados] [--voz es-VE-SebastianNeural] [--sin-subs]
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, unlinkSync } from 'node:fs';
 import { FFMPEG, duracion } from './lib-social.mjs';
 import { copyUniversal, COPYS } from './copys.mjs';
 
@@ -149,6 +149,7 @@ for (const slug of lista) {
 	cmd.push('-map', '0:v', '-map', '[a]', '-c:a', 'aac', '-b:a', '128k', '-t', totalSeg.toFixed(2), dest);
 	try {
 		execFileSync(FFMPEG, cmd, { stdio: 'pipe' });
+		unlinkSync(src); // el fuente mudo ya no es publicable — se elimina
 		console.log(`✓ ${slug} [${voz.includes('Paola') ? 'Paola' : 'Sebastián'}] → ${dest} (${duracion(dest).toFixed(1)}s) — "${guion.slice(0, 60)}…"`);
 		hechos++;
 	} catch (e) {

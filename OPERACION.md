@@ -157,14 +157,16 @@ Una campaña, una audiencia, un mensaje. Con $5-7/día se compra
 
 ### Capa IA del pipeline (24-dic)
 
-- **`voz.mjs` — reels narrados con voz venezolana** (`edge-tts`, gratis):
-  toma `social/reels/<slug>-reel.mp4` → `…-voz.mp4` con narración
-  neural es-VE + subtítulos quemados + música al 15%. Voces:
-  `es-VE-SebastianNeural`/`es-VE-PaolaNeural` alternadas por pieza.
-  El guion sale del copy (cada línea = frase con punto) y **siempre
-  cierra con "aleru, tu negocio en orden"** — audio aparte colocado
-  al final del reel. `--solo`, `--voz`, `--rate` (def. -8%),
-  `--sin-subs`. **Los reels narrados son la versión que se programa.**
+- **`voz.mjs` — narración es-VE obligatoria** (`edge-tts`, gratis):
+  toma `social/reels/<slug>-reel.mp4` (fuente de reels-ads.mjs) →
+  `…-voz.mp4` con narración neural + subtítulos quemados + música al
+  15% — **y elimina el fuente mudo: ya no existen reels sin voz**.
+  Voz: `es-VE-PaolaNeural` por defecto (`--voz es-VE-SebastianNeural`
+  para piezas puntuales). Guion del copy normalizado para TTS
+  (Bs→bolívares, $→dólares, BCV→Banco Central de Venezuela) y cierre
+  de marca "aleru, tu negocio en orden" como audio aparte al final —
+  reels cortos se extienden con tpad para que nunca se corte.
+  `--solo`, `--voz`, `--rate` (def. -8%), `--sin-subs`.
 - **`animar.mjs` — flyer → video Ken Burns**: cualquier flyer 4:5 →
   mp4 9:16 de ~7s (flyer íntegro centrado sobre fondo difuso de sí
   mismo, zoom in/out alternado + pista rotada de `social/audio/`).
