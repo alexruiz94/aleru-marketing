@@ -20,6 +20,10 @@ post ya está programado solo.
 
 ## 2. La palanca de seguidores — comentarios prestados
 
+**Opcional mientras la pauta corre** — los clientes entran por ads; el
+orgánico hoy es credibilidad para quien revisa el perfil tras ver el
+anuncio. Esta sección es para cuando quieras crecer la cuenta en serio.
+
 A 0-500 seguidores NADIE te ve — los posts solo los encuentra quien ya
 te sigue. La gente llega cuando te ve en audiencias ajenas. Regla:
 **70% participación / 30% publicación**.
@@ -41,21 +45,30 @@ te sigue. La gente llega cuando te ve en audiencias ajenas. Regla:
   objeción se repite ("¿y sin internet?", "¿cuánto cuesta?"), es tema
   para la próxima pieza.
 
-## 3. Parrilla / publicación — batch, no diaria
+## 3. Parrilla / publicación — Devin la programa via MCP
 
-- **Cadencia fija:** 10am flyer o reel · 12pm historia (IG) · 7pm reel.
-  Todas las redes en todos los slots (regla de la casa).
-- **Programar por tandas** — un día a la semana (ej. domingo o lunes)
-  dejar toda la semana en Metricool desde `PROGRAMACION.md`. Nunca
-  programar el mismo día del post.
-- **Composer Metricool:** marcar las 4 redes → pegar `=== COPY ===`
-  una vez en la pestaña **"Plantilla"** → subir el asset del slot →
-  autopost ON → Programar. ~1 min por slot.
+- **Cadencia fija:** 10am flyer o reel · 12pm historia (IG+FB) ·
+  7pm reel. Todas las redes en todos los slots (regla de la casa).
+- **La parrilla la programa Devin, no tú.** Metricool tiene servidor
+  MCP (`ai.metricool.com/mcp`) gratis en cualquier plan — ya está
+  conectado a Devin CLI (OAuth en `~/AppData/Roaming/devin/mcp_config.json`,
+  server `metricool`). Pedir: **"programa la parrilla pendiente"** y
+  Devin parsea `PROGRAMACION.md`, sube los assets desde GitHub
+  (repo `aleru-marketing`, URLs `raw.githubusercontent.com/.../social/...`)
+  y crea los posts con `createScheduledPost`. Cero trabajo manual.
+- **Detalles técnicos ya resueltos:** `blogId=9184522`, timezone
+  `America/Caracas`, TikTok exige `tiktokData.title` (primera línea
+  del copy), historias = solo FB+IG type STORY, reels = REEL en
+  FB/IG + POST con video en Threads/TikTok.
+- **Flujo completo de una pieza nueva:** pedir a Devin "agrega pieza X
+  al calendario para el día N" → genera flyer/reel/copy + actualiza
+  CALENDARIO + regenera PROGRAMACION + commit + push a GitHub +
+  lo programa en Metricool. Una instrucción basta.
 - **Regenerar la parrilla:** `node scripts/programar.mjs` desde
-  `assets/` (lee `CALENDARIO.md` — ✅ = ya publicado). Nunca editar
+  `marketing/` (lee `CALENDARIO.md` — ✅ = ya publicado). Nunca editar
   `PROGRAMACION.md` ni los `copy/*.txt` a mano — se pisan.
-- **Historias:** solo IG, pieza `historias/story-*.png` — también se
-  programan en Metricool (tipo Historia).
+- **Ojo:** los assets deben estar **pusheados a GitHub** antes de
+  programar (Metricool los jala por URL pública).
 - **Regla de links:** jamás URL en posts orgánicos (límite Meta 8/mes).
   El CTA es "link en la bio" → SmartLink `t.mtrbio.com/aleruapp`
   (Pruébalo gratis → demo → planes → web). Los ads SÍ llevan URL.
