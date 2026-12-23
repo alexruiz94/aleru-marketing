@@ -8,6 +8,8 @@
 //
 // Reglas (quirks resueltos del MCP): un post = una llamada multi-red;
 // reels (.mp4) → REEL en FB/IG + POST en Threads/TikTok; flyers (.png) → POST;
+// carrusel → el slot lleva `assets` (array de .png) en vez de `asset` →
+//   media[] con N urls, type POST en todas las redes (IG lo publica carrusel);
 // TikTok exige tiktokData.title (1ª línea del copy ~90c); historia del día →
 // post aparte a las 12:00 solo FB+IG type STORY sin texto.
 import { readFileSync, writeFileSync } from 'fs';
@@ -22,16 +24,17 @@ const cal = JSON.parse(readFileSync(`${SOCIAL}/calendario.json`, 'utf8'));
 const TZ = cal.tz || 'America/Caracas';
 const REDES = cal.redes || ['facebook', 'instagram', 'threads', 'tiktok'];
 
-const esReel = (asset) => /\.mp4$/i.test(asset);
+const assetsDe = (slot) => slot.assets || [slot.asset];
+const esReel = (slot) => assetsDe(slot).length === 1 && /\.mp4$/i.test(assetsDe(slot)[0]);
 
 const feedInfo = (slot, text) => ({
 	autoPublish: true,
 	text,
-	media: [`${MEDIA_BASE}${slot.asset}`],
+	media: assetsDe(slot).map((a) => `${MEDIA_BASE}${a}`),
 	providers: REDES.map((n) => ({ network: n })),
 	publicationDate: { dateTime: slot.fecha, timezone: TZ },
-	facebookData: { type: esReel(slot.asset) ? 'REEL' : 'POST' },
-	instagramData: { type: esReel(slot.asset) ? 'REEL' : 'POST', showReelOnFeed: true },
+	facebookData: { type: esReel(slot) ? 'REEL' : 'POST' },
+	instagramData: { type: esReel(slot) ? 'REEL' : 'POST', showReelOnFeed: true },
 	threadsData: { type: 'POST' },
 	tiktokData: {
 		privacyOption: 'PUBLIC_TO_EVERYONE',

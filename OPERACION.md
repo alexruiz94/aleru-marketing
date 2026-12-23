@@ -155,6 +155,31 @@ Una campaña, una audiencia, un mensaje. Con $5-7/día se compra
   + slot en `calendario.json` + `programar.mjs` + push + MCP + commit
   — una instrucción basta.
 
+### Capa IA del pipeline (24-dic)
+
+- **`voz.mjs` — reels narrados con voz venezolana** (`edge-tts`, gratis):
+  toma `social/reels/<slug>-reel.mp4` → `…-voz.mp4` con narración
+  neural es-VE + subtítulos quemados + música al 15%. Voces:
+  `es-VE-SebastianNeural`/`es-VE-PaolaNeural` alternadas por pieza.
+  El guion sale del copy (cada línea = frase con punto) y **siempre
+  cierra con "aleru, tu negocio en orden"** — audio aparte colocado
+  al final del reel. `--solo`, `--voz`, `--rate` (def. -8%),
+  `--sin-subs`. **Los reels narrados son la versión que se programa.**
+- **`animar.mjs` — flyer → video Ken Burns**: cualquier flyer 4:5 →
+  mp4 9:16 de ~7s (flyer íntegro centrado sobre fondo difuso de sí
+  mismo, zoom in/out alternado + pista rotada de `social/audio/`).
+  Salida: `social/animados/<slug>-anim.mp4` — duplica el inventario
+  de video sin diseñar nada. `--solo`, `--seg`, `--audio`.
+- **`escenas.mjs` — fondos fotorrealistas con fal.ai** (Flux Schnell,
+  ~$0.003/imagen): key en `.env` (`FAL_KEY`, gitignored). Genera
+  escenas de bodega/mostrador VE reales que `flyerHTML` usa como
+  `fondo`. **Bloqueado: la cuenta fal tiene saldo $0 — recargar en
+  fal.ai/dashboard/billing (~$5 ≈ 1.600 escenas).**
+- **Carruseles:** el slot del calendario lleva `assets` (array de
+  .png) en vez de `asset` → `programar.mjs` emite `media[]` con N
+  urls y Metricool lo publica como carrusel IG/FB (formato top de
+  Gálac para contenido normativo).
+
 ## 7. Qué NO hacer (atajos documentados)
 
 - No programar el mismo día — batch semanal.
