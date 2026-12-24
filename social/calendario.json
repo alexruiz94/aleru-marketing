@@ -80,6 +80,14 @@
       "estado": "programado"
     },
     {
+      "fecha": "2026-12-24T14:30:00",
+      "pieza": "ep03-nochebuena",
+      "asset": "comics/ep03-nochebuena/ep03-nochebuena-miniserie.mp4",
+      "copy": "ep03-nochebuena",
+      "historia": null,
+      "estado": "programado"
+    },
+    {
       "fecha": "2026-12-24T18:00:00",
       "pieza": "navidad-cierre",
       "asset": "reels/ads-navidad-cierre-voz.mp4",

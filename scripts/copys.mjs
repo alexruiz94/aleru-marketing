@@ -185,6 +185,12 @@ const COPYS = {
 		li: `La temporada de fin de año multiplica el volumen — y los errores operativos manuales.\n\naleru escala el punto de venta sin fricción: pagos mixtos, cuadre automático y cierre exacto del año.\n\naleruapp.com`,
 		tagsIg: `${IG_BASE} #Navidad #Diciembre #VentasNavideñas #FinDeAño`, tagsFb: `${FB_BASE} #Navidad`, tagsLi: LI_BASE
 	},
+	'ep03-nochebuena': {
+		ig: `Especial de Nochebuena 🎄🎬\n\nLa noche del 24, la Charcutería La Estrella está a reventar — hasta que se cae el internet en toda la cuadra 😰\n\nMateo, Valeria y Doña Carmen en el primer episodio animado de aleru: la caja que siguió vendiendo sin internet 💚\n\n👉 aleruapp.com\n\n¿A ti también se te ha caído el sistema en plena temporada? 👇`,
+		fb: `Especial de Nochebuena 🎄\n\nLa noche del 24 se cae el internet en toda la cuadra — menos en la caja de La Estrella 🎬\n\nEpisodio animado de Mateo y Valeria: vender aunque se vaya el internet 💚\n\naleruapp.com`,
+		li: `Especial de temporada: la noche del 24 de diciembre, una charcutería venezolana pierde internet en plena hora pico.\n\nPrimer episodio animado de "Mateo y Valeria" — cómo aleru sigue vendiendo sin conexión.\n\naleruapp.com`,
+		tagsIg: `${IG_BASE} #Navidad #Nochebuena #Animado #Charcuteria`, tagsFb: `${FB_BASE} #Nochebuena`, tagsLi: LI_BASE
+	},
 	'navidad-saludo': {
 		ig: `¡Feliz Navidad de parte de todo aleru! 🎄✨\n\nQue esta noche cierres la caja temprano, brindes con los tuyos 🥂 y el 31 sepas exactamente cuánto ganaste este año 💰\n\nGracias por acompañarnos desde el primer día 💚\n\n👉 aleruapp.com\n\n¿Con quién brindas esta noche? 👇`,
 		fb: `¡Feliz Navidad! 🎄\n\nQue tu negocio cierre el año con números claros y brindes tranquilo esta noche.\n\nDe parte de todo el equipo de aleru 💚\n\naleruapp.com`,
