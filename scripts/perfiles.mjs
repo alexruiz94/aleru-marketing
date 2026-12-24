@@ -49,21 +49,33 @@ const htmlAvatar = () => doc(1080, 1080, MARCA.esmeralda, `
 
 // ---------- portadas ----------
 const TAGLINE = 'Punto de venta, inventario y facturación fiscal — para negocios en Venezuela';
+const ESCENA_PORTADA = 'social/escenas/perfil-portada.jpg';
+const ESCENA_PERFIL = (n) => `social/escenas/perfil-${n}.jpg`;
+
+// fondo fotográfico compartido: escena + scrim para legibilidad del bloque
+const fondoDiv = (escena, scrim = 'rgba(6,18,13,.55)') =>
+	`<div style="position:absolute;inset:0;background:url('/media/${escena}') center/cover no-repeat"></div>
+	<div style="position:absolute;inset:0;background:${scrim}"></div>`;
+
+const cssFondo = `
+	.confondo .word svg { filter:brightness(0) invert(1) }
+	.confondo { position:relative; z-index:1 }`;
+
 const htmlPortada = ({ w, h, fila }) => {
 	const t = TEMA;
 	const wh = fila ? Math.round(h * 0.42) : Math.round(h * 0.13);
 	const word = `<div class="word" style="width:${Math.round(wh * 340 / 96)}px;height:${wh}px">${wordmarkSvg}</div>`;
-	const tag = `<div style="font-size:${Math.round(h * (fila ? 0.13 : 0.045))}px;color:${t.sub};line-height:1.35">${TAGLINE}</div>`;
-	const url = `<div style="margin-top:${Math.round(h * (fila ? 0.08 : 0.02))}px;font-size:${Math.round(h * (fila ? 0.095 : 0.032))}px;font-weight:700;letter-spacing:2.5px;color:${t.acento};text-transform:uppercase">aleruapp.com</div>`;
-	const cuerpo = fila
+	const tag = `<div style="font-size:${Math.round(h * (fila ? 0.13 : 0.045))}px;color:rgba(255,255,255,.92);line-height:1.35;text-shadow:0 2px 14px rgba(0,0,0,.5)">${TAGLINE}</div>`;
+	const url = `<div style="margin-top:${Math.round(h * (fila ? 0.08 : 0.02))}px;font-size:${Math.round(h * (fila ? 0.095 : 0.032))}px;font-weight:700;letter-spacing:2.5px;color:#7BE0B6;text-transform:uppercase;text-shadow:0 2px 10px rgba(0,0,0,.5)">aleruapp.com</div>`;
+	const cuerpo = `${fondoDiv(ESCENA_PORTADA, fila ? 'linear-gradient(90deg,rgba(6,18,13,.72) 0%,rgba(6,18,13,.38) 60%,rgba(6,18,13,.20) 100%)' : 'rgba(6,18,13,.55)')}<div class="confondo" style="width:100%;height:100%">` + (fila
 		? `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:space-between;padding:0 ${Math.round(h * 0.32)}px">
 			${word}
 			<div style="text-align:right;max-width:52%">${tag}${url}</div>
 		</div>`
 		: `<div style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:${Math.round(h * 0.05)}px;text-align:center">
 			${word}<div style="max-width:78%">${tag}</div>${url}
-		</div>`;
-	return doc(w, h, t.bg, cuerpo);
+		</div>`) + `</div>`;
+	return doc(w, h, MARCA.ink, cuerpo, cssFondo);
 };
 
 // ---------- portada Facebook ----------
@@ -74,30 +86,31 @@ const htmlPortada = ({ w, h, fila }) => {
 const htmlPortadaFB = ({ w, h, shot }) => {
 	const t = TEMA;
 	const word = `<div class="word" style="width:300px;height:85px">${wordmarkSvg}</div>`;
-	const tag = `<div style="font-size:30px;color:${t.sub};line-height:1.35;max-width:560px">${TAGLINE}</div>`;
-	const url = `<div style="margin-top:22px;display:inline-block;font-size:20px;font-weight:700;letter-spacing:2px;color:#fff;background:${MARCA.esmeralda};padding:10px 22px;border-radius:999px">aleruapp.com</div>`;
-	const chip = (txt, top, right) => `<div style="position:absolute;top:${top};right:${right};display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid #E0E9E3;border-radius:14px;padding:10px 16px;font-size:19px;font-weight:700;color:${MARCA.ink};box-shadow:0 10px 26px rgba(12,31,24,.10)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="${MARCA.esmeralda}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>${txt}</div>`;
+	const tag = `<div style="font-size:30px;color:rgba(255,255,255,.92);line-height:1.35;max-width:560px;text-shadow:0 2px 14px rgba(0,0,0,.5)">${TAGLINE}</div>`;
+	const url = `<div style="margin-top:22px;display:inline-block;font-size:20px;font-weight:700;letter-spacing:2px;color:#fff;background:${MARCA.esmeralda};padding:10px 22px;border-radius:999px;box-shadow:0 8px 22px rgba(14,159,110,.45)">aleruapp.com</div>`;
+	const chip = (txt) => `<div style="display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.14);backdrop-filter:blur(14px);border:1.5px solid rgba(255,255,255,.35);border-radius:14px;padding:10px 16px;font-size:19px;font-weight:700;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.30)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#8BE3BF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>${txt}</div>`;
 	const mockup = shot ? `
-		<div style="position:relative;width:640px;transform:rotate(-3deg)">
-			<div style="border-radius:14px;overflow:hidden;box-shadow:0 30px 60px rgba(12,31,24,.22);background:#fff;border:1px solid #E0E9E3">
-				<div style="display:flex;align-items:center;gap:6px;padding:10px 14px;background:#F4F7F5;border-bottom:1px solid #E0E9E3">
-					<i style="width:9px;height:9px;border-radius:50%;background:#D3DDD6"></i><i style="width:9px;height:9px;border-radius:50%;background:#D3DDD6"></i><i style="width:9px;height:9px;border-radius:50%;background:#D3DDD6"></i>
-					<div class="marca" style="width:15px;height:15px;margin-left:8px">${marca(MARCA.esmeralda)}</div>
-					<span style="font-size:14px;color:${t.sub};margin-left:4px">demo.aleruapp.com</span>
+		<div style="display:flex;flex-direction:column;align-items:center;gap:26px">
+			<div style="width:640px;transform:rotate(-3deg)">
+				<div style="border-radius:14px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.45);background:#fff;border:1px solid #E0E9E3">
+					<div style="display:flex;align-items:center;gap:6px;padding:10px 14px;background:#F4F7F5;border-bottom:1px solid #E0E9E3">
+						<i style="width:9px;height:9px;border-radius:50%;background:#D3DDD6"></i><i style="width:9px;height:9px;border-radius:50%;background:#D3DDD6"></i><i style="width:9px;height:9px;border-radius:50%;background:#D3DDD6"></i>
+						<div class="marca" style="width:15px;height:15px;margin-left:8px">${marca(MARCA.esmeralda)}</div>
+						<span style="font-size:14px;color:${t.sub};margin-left:4px">demo.aleruapp.com</span>
+					</div>
+					<img src="/media/${shot}" style="display:block;width:100%" alt="">
 				</div>
-				<img src="/media/${shot}" style="display:block;width:100%" alt="">
 			</div>
-			${chip('Cobra en Bs y $', '8%', '-30px')}
-			${chip('Sin internet también', '62%', '-44px')}
+			<div style="display:flex;gap:14px">${chip('Cobra en Bs y $')}${chip('Sin internet también')}</div>
 		</div>` : '';
-	const cuerpo = `
-		<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;gap:${shot ? 90 : 0}px;padding:0 90px">
+	const cuerpo = `${fondoDiv(ESCENA_PORTADA, 'linear-gradient(90deg,rgba(6,18,13,.78) 0%,rgba(6,18,13,.42) 62%,rgba(6,18,13,.22) 100%)')}
+		<div class="confondo" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;gap:${shot ? 90 : 0}px;padding:0 90px">
 			<div style="display:flex;flex-direction:column;align-items:${shot ? 'flex-start' : 'center'};text-align:${shot ? 'left' : 'center'}">
 				${word}${tag}${url}
 			</div>
 			${mockup}
 		</div>`;
-	return doc(w, h, t.bg, cuerpo);
+	return doc(w, h, MARCA.ink, cuerpo, cssFondo);
 };
 
 // ---------- historias destacadas ----------
@@ -179,11 +192,15 @@ const DESTACADAS = [
 	}
 ];
 
-// portada de destacada: lienzo esmeralda completo + glifo blanco grande —
-// IG recorta a círculo así que el fondo cubre todo el cover (eco del avatar)
-const htmlPortadaHistoria = (d) => doc(1080, 1080, MARCA.esmeralda, `
-	<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;position:relative">
-		${icono(d.icon, 430, '#fff')}
+// portada de destacada: escena propia + scrim + chip de vidrio con el glifo —
+// IG recorta a círculo así que icono y chip van en la zona segura central
+const htmlPortadaHistoria = (d) => doc(1080, 1080, MARCA.ink, `
+	${fondoDiv(ESCENA_PERFIL(d.nombre), 'rgba(6,18,13,.50)')}
+	<div style="position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center">
+		<div style="display:flex;align-items:center;justify-content:center;width:520px;height:520px;border-radius:120px;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.30);backdrop-filter:blur(18px);box-shadow:0 30px 80px rgba(0,0,0,.35)">
+			${icono(d.icon, 250, '#fff')}
+		</div>
+		<div class="word" style="position:absolute;bottom:60px;left:50%;transform:translateX(-50%);width:190px;height:54px;filter:brightness(0) invert(1)">${wordmarkSvg}</div>
 	</div>`);
 
 // ---------- producción ----------
@@ -195,7 +212,7 @@ const PIEZAS = [
 	{ grupo: 'portadas', nombre: 'portada-linkedin', w: 1128, h: 191, html: htmlPortada({ w: 1128, h: 191, fila: true }) },
 	...DESTACADAS.flatMap((d) => [
 		{ grupo: 'historias', nombre: `historia-${d.nombre}`, w: 1080, h: 1080, html: htmlPortadaHistoria(d) },
-		{ grupo: 'historias', nombre: `historia-${d.nombre}-story`, w: 1080, h: 1920, html: flyerHTML({ ...d.story, estilo: 'lista', w: 1080, h: 1920 }) }
+		{ grupo: 'historias', nombre: `historia-${d.nombre}-story`, w: 1080, h: 1920, html: flyerHTML({ ...d.story, estilo: 'lista', fondo: ESCENA_PERFIL(d.nombre), w: 1080, h: 1920 }) }
 	])
 ];
 

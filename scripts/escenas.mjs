@@ -85,7 +85,17 @@ const ESCENAS = {
 	'story-tip-cierre': `final receipt curling out of a printer beside a closed cash drawer at a ${VE}, end of day relief, warm light, ${TOP}`,
 	'story-navidad-noche': `${VE} storefront at night with Christmas lights glowing in the window, quiet festive street, ${TOP}`,
 	'story-ano-nuevo': `${VE} counter with new year decorations, gold tinsel and a small clock near midnight, celebratory warm light, ${TOP}`,
+	// ——— perfil de marca (avatar/portadas/destacadas) ———
+	'perfil-portada': `wide panoramic interior of a warm ${VE}, shelves stocked with colorful products receding into soft light, wooden counter in the foreground, inviting golden hour glow through the door, no people, horizontal composition`,
+	'perfil-producto': `tablet and smartphone standing on a ${VE} counter showing a clean point-of-sale screen, products softly blurred behind, warm daylight, ${TOP}`,
+	'perfil-precios': `neat rows of colorful price tags on products at a ${VE}, shallow depth of field on the tags, bright tidy light, ${TOP}`,
+	'perfil-fiscal': `thermal printer and official stamped documents on a ${VE} counter, a long receipt curling out, serious clean light, ${TOP}`,
+	'perfil-portal': `laptop open on a ${VE} back-office desk showing a clean admin dashboard, notebook and coffee beside, calm evening light, ${TOP}`,
+	'perfil-atencion': `friendly Venezuelan shopkeeper talking on a smartphone with a warm smile behind a ${VE} counter, headset resting on his ear, welcoming daylight, ${TOP}`,
 };
+
+// escenas horizontales (portadas FB/LinkedIn) — el resto sale en portrait
+const HORIZONTALES = new Set(['perfil-portada']);
 
 const args = process.argv.slice(2);
 const solo = args.includes('--solo') ? args[args.indexOf('--solo') + 1].split(',') : null;
@@ -97,7 +107,7 @@ async function generar(nombre, prompt) {
 	const res = await fetch('https://fal.run/fal-ai/flux/schnell', {
 		method: 'POST',
 		headers: { Authorization: `Key ${KEY}`, 'Content-Type': 'application/json' },
-		body: JSON.stringify({ prompt, image_size: 'portrait_16_9', num_images: 1 }),
+		body: JSON.stringify({ prompt, image_size: HORIZONTALES.has(nombre) ? 'landscape_16_9' : 'portrait_16_9', num_images: 1 }),
 	});
 	if (!res.ok) { console.error(`✗ ${nombre}: HTTP ${res.status} — ${(await res.text()).slice(0, 200)}`); return; }
 	const data = await res.json();
