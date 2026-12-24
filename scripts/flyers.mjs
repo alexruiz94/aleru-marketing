@@ -609,6 +609,13 @@ export const FLYERS = [
 	}
 ];
 
+// escena propia por pieza — convención: social/escenas/<nombre>.jpg
+// (se generan con escenas.mjs; si no existe, el flyer sale sin foto)
+const fondoDe = (nombre) => {
+	const p = `social/escenas/${nombre}.jpg`;
+	return existsSync(p) ? p : null;
+};
+
 // un solo formato — 1080×1350 (4:5) sirve IG, FB y LinkedIn
 const FMT = { w: 1080, h: 1350 };
 
@@ -653,7 +660,7 @@ for (const f of ES_MAIN ? FLYERS : []) {
 	const nombre = `flyer-${f.nombre}.png`;
 	process.stdout.write(`${nombre} … `);
 	try {
-		docs.set(`/p/${f.nombre}`, flyerHTML({ ...f, shot: conShot ? shotPath : null, w: FMT.w, h: FMT.h }));
+		docs.set(`/p/${f.nombre}`, flyerHTML({ ...f, shot: conShot ? shotPath : null, fondo: fondoDe(f.nombre), w: FMT.w, h: FMT.h }));
 		const ctx = await browser.newContext({ viewport: { width: FMT.w, height: FMT.h } });
 		const p = await ctx.newPage();
 		await p.goto(`${base}/p/${f.nombre}`, { waitUntil: 'networkidle' });

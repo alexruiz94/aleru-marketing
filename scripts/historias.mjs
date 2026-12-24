@@ -4,7 +4,7 @@
 // Uso: node historias.mjs [--solo nombre[,nombre…]]
 // Salida: social/historias/story-{nombre}.png
 import { chromium } from 'playwright-core';
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, existsSync } from 'node:fs';
 import { iniciarMedia, paso, flyerHTML } from './lib-social.mjs';
 
 const OUT = './social/historias';
@@ -138,7 +138,8 @@ for (const h of HISTORIAS) {
 	const nombre = `story-${h.nombre}.png`;
 	process.stdout.write(`${nombre} … `);
 	try {
-		docs.set(`/p/${h.nombre}`, flyerHTML({ ...h, w: W, h: H }));
+		const escena = `social/escenas/story-${h.nombre}.jpg`;
+		docs.set(`/p/${h.nombre}`, flyerHTML({ ...h, fondo: existsSync(escena) ? escena : null, w: W, h: H }));
 		const ctx = await browser.newContext({ viewport: { width: W, height: H } });
 		const p = await ctx.newPage();
 		await p.goto(`${base}/p/${h.nombre}`, { waitUntil: 'networkidle' });

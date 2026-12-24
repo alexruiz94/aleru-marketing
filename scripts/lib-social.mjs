@@ -230,8 +230,23 @@ export function flyerHTML({ badge, titulo, acento, sub, bullets = [], shot = nul
 		.fondo::after { content:''; position:absolute; inset:0;
 			background:linear-gradient(rgba(255,255,255,.97) 0%, rgba(255,255,255,.90) 30%, rgba(255,255,255,.30) 55%, rgba(255,255,255,.18) 72%, rgba(12,31,24,.30) 100%) }
 		.datocard { display:flex; flex-direction:column; align-items:center; padding:${Math.round(46 * esc)}px ${Math.round(70 * esc)}px;
-			background:rgba(255,255,255,.93); backdrop-filter:blur(6px); border-radius:${Math.round(30 * esc)}px;
-			box-shadow:0 ${Math.round(30 * esc)}px ${Math.round(70 * esc)}px rgba(12,31,24,.30) }
+			border-radius:${Math.round(30 * esc)}px }
+		/* ——— sobre foto: vidrio oscuro translúcido, no tarjetas blancas ——— */
+		.confondo .item, .confondo .bullets li, .confondo .opc, .confondo .cajar, .confondo .float, .confondo .datocard {
+			background:rgba(12,31,24,.55); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+			border:1px solid rgba(255,255,255,.22); box-shadow:0 ${Math.round(18 * esc)}px ${Math.round(40 * esc)}px rgba(0,0,0,.28); color:#fff }
+		.confondo .item b { color:#fff }
+		.confondo .item p { color:rgba(255,255,255,.78) }
+		.confondo .item .num { background:rgba(14,159,110,.85); color:#fff }
+		.confondo .bullets svg, .confondo .float .ck svg { color:#8BE3BF }
+		.confondo .float .ck { background:rgba(14,159,110,.30); color:#8BE3BF }
+		.confondo .opc .letra { background:${MARCA.esmeralda} }
+		.confondo .opc.b .letra { background:rgba(255,255,255,.20); color:#fff }
+		.confondo .cajar { border:2.5px dashed rgba(255,255,255,.45); color:rgba(255,255,255,.75) }
+		.confondo .hint { color:rgba(255,255,255,.85) }
+		.confondo .stat { color:#7BE0B6 }
+		.confondo .stat em { color:#fff }
+		.confondo .statpie { color:rgba(255,255,255,.88) }
 		/* footer sobre la zona oscura de la foto — wordmark a blanco */
 		.confondo .word svg { filter:brightness(0) invert(1) }
 		/* textura de puntos sutil — sofisticación sin ruido */
