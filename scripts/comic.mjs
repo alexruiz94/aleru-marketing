@@ -165,18 +165,37 @@ for (const l of guion.lineas) {
 const clamp = (v, a, b) => Math.max(a, Math.min(v, b));
 const ffmpeg = (a) => execFileSync(FFMPEG, a, { stdio: 'pipe' });
 
-// limpieza de página: quita el margen blanco exterior y la marca
-// "Gemini Notebook" (esquina inf. der.) — los rect del guion vienen
-// en coords de la página original y se remapean a la imagen limpia
-const BX = 0.015, BY = 0.015, BW = 0.97, BH = 0.92;
+// limpieza de página — DETECTA el margen blanco real de cada página
+// (los 4 bordes) y lo recorta; la marca "Gemini Notebook" vive en el
+// margen inferior, así que cae sola. Funciona para cualquier episodio
+// futuro sin importar el tamaño del borde. Los rect del guion vienen
+// en coords de la página original y se remapean a la imagen limpia.
+const bboxBlanco = (src, w, h) => {
+	const buf = execFileSync(FFMPEG, ['-i', src, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'],
+		{ stdio: 'pipe', maxBuffer: w * h * 4 });
+	const blanco = (x, y) => {
+		const o = (y * w + x) * 3;
+		return buf[o] > 242 && buf[o + 1] > 242 && buf[o + 2] > 242;
+	};
+	const filaVacia = (y) => { for (let x = 0; x < w; x += 4) if (!blanco(x, y)) return false; return true; };
+	const colVacia = (x) => { for (let y = 0; y < h; y += 4) if (!blanco(x, y)) return false; return true; };
+	let top = 0, bot = h - 1, left = 0, right = w - 1;
+	while (top < h && filaVacia(top)) top++;
+	while (bot > top && filaVacia(bot)) bot--;
+	while (left < w && colVacia(left)) left++;
+	while (right > left && colVacia(right)) right--;
+	return { x: left, y: top, w: right - left + 1, h: bot - top + 1 };
+};
+
 const limpia = new Map();
-for (const pagina of dimPag.keys()) {
+for (const [pagina, d0] of dimPag) {
 	const src = `${DIR}/${pagina}`;
+	const bb = bboxBlanco(src, d0.w, d0.h);
 	const out = `${TEMP}/comic/${EP}-${pagina.replace(/\W+/g, '')}-clean.png`;
-	ffmpeg(['-y', '-i', src, '-vf',
-		`crop=w='iw*${BW}':h='ih*${BH}':x='iw*${BX}':y='ih*${BY}'`, '-frames:v', '1', out]);
+	ffmpeg(['-y', '-i', src, '-vf', `crop=w=${bb.w}:h=${bb.h}:x=${bb.x}:y=${bb.y}`, '-frames:v', '1', out]);
 	const d = dimPng(out);
-	limpia.set(pagina, { src: out, w: d.w, h: d.h });
+	limpia.set(pagina, { src: out, w: d.w, h: d.h, ox: bb.x, oy: bb.y, ow: d0.w, oh: d0.h });
+	console.log(`${pagina} → margen ${d0.w - d.w}×${d0.h - d.h}px quitado`);
 }
 
 // vista de cámara por línea: ventana 9:16 sobre la página (px) que
@@ -185,8 +204,9 @@ for (const pagina of dimPag.keys()) {
 const views = guion.lineas.map((l) => {
 	const r0 = l.rect ?? [0, 0, 1, 1];
 	// rect de la página original → coords de la imagen limpia
-	const r = [(r0[0] - BX) / BW, (r0[1] - BY) / BH, r0[2] / BW, r0[3] / BH];
-	const { w: pw, h: ph, src } = limpia.get(l.pagina);
+	const L = limpia.get(l.pagina);
+	const r = [(r0[0] * L.ow - L.ox) / L.w, (r0[1] * L.oh - L.oy) / L.h, r0[2] * L.ow / L.w, r0[3] * L.oh / L.h];
+	const { w: pw, h: ph, src } = L;
 	const rw = r[2] * pw, rh = r[3] * ph;
 	const cx = (r[0] + r[2] / 2) * pw, cy = (r[1] + r[3] / 2) * ph;
 	// altura necesaria para cubrir el ancho del rect en una ventana 9:16;
