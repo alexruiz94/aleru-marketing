@@ -1,0 +1,58 @@
+{
+  "titulo": "Por Qué el Cuaderno de Fiado Descuadró la Caja",
+  "lineas": [
+    { "pagina": "01.png", "voz": "narrador", "emocion": "calma", "rect": [0, 0, 0.42, 0.4],
+      "texto": "Por qué el cuaderno de fiado descuadró la caja." },
+    { "pagina": "01.png", "voz": "narrador", "emocion": "calma", "rect": [0, 0.35, 0.42, 0.65],
+      "texto": "En un bodegón de confianza, los vecinos llevan su mercado fiado y pagan después." },
+    { "pagina": "01.png", "voz": "carmen", "emocion": "calma", "rect": [0.44, 0, 0.28, 0.47],
+      "texto": "Mateíto, anótame esto fiado y el viernes te pago completo." },
+    { "pagina": "01.png", "voz": "mateo", "emocion": "alegre", "rect": [0.66, 0, 0.34, 0.47],
+      "texto": "¡Claro, Doña Carmen! Lleve tranquila." },
+    { "pagina": "01.png", "voz": "mateo", "emocion": "culpa", "rect": [0.55, 0.45, 0.45, 0.55],
+      "texto": "¡Voy! ¿Dónde dejé el lapicero?" },
+
+    { "pagina": "02.png", "voz": "narrador", "emocion": "seria", "rect": [0.02, 0, 0.4, 0.45],
+      "texto": "Sábado al cierre. Hora del cuadre de caja semanal." },
+    { "pagina": "02.png", "voz": "mateo", "emocion": "preocupado", "rect": [0.4, 0, 0.42, 0.48],
+      "texto": "No me dan las cuentas..." },
+    { "pagina": "02.png", "voz": "valeria", "emocion": "seria", "rect": [0, 0.48, 0.42, 0.52],
+      "texto": "¿Qué pasó, Mateo? ¿Falta mercancía o plata?" },
+    { "pagina": "02.png", "voz": "mateo", "emocion": "preocupado", "rect": [0.45, 0.48, 0.5, 0.52],
+      "texto": "Salió más mercancía que efectivo y apuntes. Hay un descuadre fuerte." },
+
+    { "pagina": "03.png", "voz": "valeria", "emocion": "seria", "rect": [0.02, 0, 0.42, 0.43],
+      "texto": "Mira esto. Un fiado de Doña Carmen en un papelito suelto." },
+    { "pagina": "03.png", "voz": "mateo", "emocion": "culpa", "rect": [0.62, 0, 0.38, 0.43],
+      "texto": "¡Ay! Y el miércoles se llevó otro café en plena cola y olvidé anotarlo." },
+    { "pagina": "03.png", "voz": "narrador", "emocion": "seria", "rect": [0.02, 0.36, 0.5, 0.34],
+      "texto": "Cuando la venta va por un lado y el cuaderno por otro, el registro se rompe en hora pico." },
+    { "pagina": "03.png", "voz": "valeria", "emocion": "calma", "rect": [0, 0.6, 0.4, 0.4],
+      "texto": "Nadie robó nada, Mateo. El problema es depender del cuaderno." },
+
+    { "pagina": "04.png", "voz": "valeria", "emocion": "calma", "rect": [0, 0, 0.45, 0.6],
+      "texto": "En aleru, el fiado se registra dentro de la misma venta. Mira cómo funciona." },
+    { "pagina": "04.png", "voz": "narrador", "emocion": "neutral", "rect": [0.55, 0, 0.45, 0.52],
+      "texto": "Cada cliente tiene su saldo vivo actualizado y un límite de crédito seguro." },
+    { "pagina": "04.png", "voz": "valeria", "emocion": "calma", "rect": [0.55, 0.45, 0.45, 0.55],
+      "texto": "Tocas Fiado al cobrar y listo: descuenta el inventario y suma su saldo al instante." },
+
+    { "pagina": "05.png", "voz": "carmen", "emocion": "calma", "rect": [0, 0, 0.34, 0.5],
+      "texto": "Mateo, te traje un abono para bajar mi cuenta. ¿Cuánto llevo?" },
+    { "pagina": "05.png", "voz": "mateo", "emocion": "calma", "rect": [0.33, 0, 0.34, 0.5],
+      "texto": "Aquí está exacto, Doña Carmen. Su saldo vivo es 35 dólares. ¿Cuánto abona hoy?" },
+    { "pagina": "05.png", "voz": "carmen", "emocion": "alivio", "rect": [0.66, 0, 0.34, 0.5],
+      "texto": "Toma 20 dólares. ¡Qué alivio ver todo claro sin tachones!" },
+    { "pagina": "05.png", "voz": "narrador", "emocion": "neutral", "rect": [0.02, 0.5, 0.4, 0.5],
+      "texto": "Cada abono baja el saldo del cliente y entra directo a la caja del día." },
+
+    { "pagina": "06.png", "voz": "mateo", "emocion": "triunfo", "rect": [0, 0, 0.33, 1],
+      "texto": "¡Al centavo!" },
+    { "pagina": "06.png", "voz": "mateo", "emocion": "alegre", "rect": [0.33, 0, 0.45, 0.6],
+      "texto": "Cero descuadre, Valeria. ¡Adiós al cuaderno!" },
+    { "pagina": "06.png", "voz": "valeria", "emocion": "alivio", "rect": [0.72, 0, 0.28, 0.6],
+      "texto": "Así da gusto cerrar la semana." },
+    { "pagina": "06.png", "voz": "narrador", "emocion": "calma", "rect": [0.35, 0.58, 0.42, 0.42],
+      "texto": "Cuando el fiado vive dentro de la venta, la caja nunca pierde la pista de lo que salió del estante." }
+  ]
+}
