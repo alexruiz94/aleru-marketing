@@ -109,23 +109,43 @@ Lo que les rinde (datos MCP, últimos 30 días):
 **Mezcla de pilares para febrero:** ~40% utilidad normativa/VE ·
 30% producto-demo · 20% humor/personaje (cómic + cuaderno) · 10% series.
 
-### Formato cómic — "Mateo y Valeria" (NotebookLM, 23-dic)
+### Formato cómic — "Mateo y Valeria" MINISERIE (pipeline nuevo, 24-dic)
 
-Tira cómica educativa generada en **NotebookLM** (Gemini) a partir de
-la URL pública aleruapp.com + el tema. Personajes recurrentes:
-**Mateo** (cajero) · **Valeria** (dueña) · **Doña Carmen** (clienta).
-Narrativa en 4-6 paneles: el dolor del comerciante VE contado como
-escena — storytelling, no flyer. Nadie en el nicho POS lo hace.
+El formato sellado desde ep03-nochebuena es **miniserie animada**
+(viñetas animadas por IA + voces con emoción), NO cámara sobre página
+ni slideshow — eso quedó descartado por recortes y marca de agua.
 
-- **Generación:** manual en NotebookLM (no es scriptable) — el usuario
-  crea el cuaderno, pega la URL y pide el episodio. Las páginas se
-  descargan a `social/comics/`.
-- **Publicación:** cada página = slide → **carrusel** FB/IG vía
-  `assets: [...]` (ya soportado). Versión narrada opcional como reel:
-  Ken Burns entre paneles + diálogo con las dos voces TTS
-  (**Paola = Valeria · Sebastián = Mateo** — para eso quedó Sebastián).
+- **Prerequisito:** crédito en fal.ai (i2v ~$0.40/clip 768p·5s +
+  TTS ~$0.08/1000c — episodio de 12 clips ≈ **$5**). La clave ya está
+  en el MCP de fal; verificar saldo antes de producir.
+- **Arte — NotebookLM** (manual, no scriptable): mismo cuaderno,
+  fuente aleruapp.com. Pedir **páginas verticales 9:16**; los globos
+  y viñetas múltiples son inevitables (es cómic) — se resuelven
+  recortando cada viñeta como PNG (`social/comics/epNN/paneles/`).
+- **Animación — fal `minimax/h3-max/image-to-video`**: un clip de 5s
+  por viñeta clave (~12 por episodio), prompt "animate this
+  hand-drawn comic panel… preserve style and drawn text",
+  `generate_audio:false`, 768P. Los PNG se suben al repo y se
+  referencia la URL raw de GitHub (o `upload_file` con PUT firmada).
+- **Voces — fal `elevenlabs/tts/eleven-v4`**: `language_code:"es"`,
+  stability 0.3-0.4, **audio tags** `[panicked]/[joyful]/…`,
+  "aleru" siempre como IPA `/aˈleɾu/`. Reparto sellado:
+  **Brian=narrador · Will=Mateo · Laura=Valeria · Rachel=Carmen**.
+  Ojo: revisar qué personaje dice cada globo — en ep03 una línea de
+  Carmen salió narrada por error.
+- **Montaje — `python scripts/miniserie.py`**: normaliza cada clip a
+  1080×1920 (blur-pad), extiende el último frame si la voz es más
+  larga, fade a ink entre cortes, bug avatar arriba-derecha, cama
+  musical (navidad: `lets-all-dance-this-christmas`) y tarjeta final
+  ink con wordmark **blanco** (`logo-wordmark-dark.png` — la otra
+  variante es tinta, invisible) + pill `aleruapp.com`.
+- **ep01/ep02 quedan descontinuados** en formato viejo — sus páginas
+  PNG siguen en `social/comics/` para re-animarlos con este pipeline.
+- **Publicación:** reel feed (75s cabe en reels/TikTok — NUNCA en
+  historia, límite 60s). La versión carrusel opcional sigue vía
+  `assets:[...]`.
 - **Temas por episodio:** fiados, tasa BCV/multi-moneda, IGTF,
-  comandas, cierre de caja, venta offline.
+  comandas, cierre de caja, venta offline, especiales de temporada.
 - **Pauta:** formato candidato a creativo de la campaña de
   Interacción — medir eng antes de pautarlo.
 
