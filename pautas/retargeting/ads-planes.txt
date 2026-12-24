@@ -1,0 +1,13 @@
+asset: social/pauta/ads-planes.jpg
+
+=== ANUNCIO ===
+Texto principal:
+Tu negocio completo desde $29 al mes 💚
+
+Bodega, comercio o el negocio entero — ya viste lo que hace. 🎁 Pago anual = 2 meses de regalo.
+
+👉 Mira los planes en aleruapp.com
+
+Título: Planes desde $29/mes
+Descripción: Anual = 2 meses regalo — empieza con la demo
+CTA sugerido: Más información

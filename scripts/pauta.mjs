@@ -27,6 +27,8 @@ const ADS = {
 	'ads-vuelta':       { escena: 'vuelta-trabajo',  shot: 'web/tpv-venta.png',            badge: 'VUELTA AL TRABAJO', titulo: 'El 5 de enero todos vuelven', acento: 'todos vuelven', sub: 'Enero arranca limpio — desde la primera venta', chips: ['Sin papeles sueltos', 'Caja lista día 1'], cta: 'aleruapp.com' },
 	'ads-whatsapp':     { escena: 'link-cobro',      shot: 'web/tpv-link.png',             badge: 'COBROS',         titulo: 'Cobra por WhatsApp sin perder el hilo', acento: 'por WhatsApp', sub: 'El cliente paga y reporta — tú confirmas', chips: ['Link de cobro', 'Confirmación en caja'], cta: 'aleruapp.com' },
 	'ads-igtf':         { escena: 'dato-igtf',       shot: 'web/suite-venta-fiscal.png',   badge: 'FISCAL',         titulo: 'El 3% de IGTF calculado solo', acento: 'calculado solo', sub: 'A la tasa del día, directo en la factura', chips: ['IGTF automático', 'Factura fiscal lista'], cta: 'aleruapp.com' },
+	'ads-planes':       { escena: 'comparativa-planes', shot: 'web/suite-finanzas.png',    badge: 'PLANES',         titulo: 'Tu negocio completo desde $29 al mes', acento: '$29 al mes', sub: 'Bodega, comercio o el negocio entero', chips: ['Desde $29/mes', '2 meses regalo anual'], cta: 'Ver planes' },
+	'ads-demo':         { escena: 'dashboard',       shot: 'web/tpv-venta.png',            badge: 'DEMO GRATIS',    titulo: 'Pruébalo por dentro, gratis', acento: 'gratis', sub: 'Vende y cuadra caja con datos reales', chips: ['Sin registro', 'Sin tarjeta'], cta: 'Abrir la demo' },
 };
 
 const css = `

@@ -1,0 +1,14 @@
+# aleru — Retargeting · Conversión
+
+objetivo: Ventas / leads → sitio web
+url: https://aleruapp.com
+presupuesto: $2-3/día CBO · volumen más alto
+fechas: decidir ~2-5 ene-2027 — solo cuando el pixel `aleru-web` tenga
+  ~2 semanas de PageViews y la data lo justifique
+segmentacion: audiencia personalizada "visitantes 30 días"
+  (Events Manager → Audiencias → pixel aleru-web)
+cta: Más información
+formato: 9:16 Original
+pagador: Alejandro Ruiz
+beneficiario: aleru
+estado: planeada — activar solo con data que lo justifique

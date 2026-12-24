@@ -1,0 +1,13 @@
+asset: social/pauta/ads-demo.jpg
+
+=== ANUNCIO ===
+Texto principal:
+Ya viste aleru — ahora pruébalo por dentro 👀
+
+La demo es abierta: entras, vendes, cuadras caja y ves los números con datos reales. Sin registro ni tarjeta.
+
+👉 Abre la demo en aleruapp.com
+
+Título: Prueba la demo gratis
+Descripción: Abierta — sin registro ni tarjeta
+CTA sugerido: Más información
