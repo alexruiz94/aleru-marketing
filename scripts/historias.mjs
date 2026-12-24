@@ -2,7 +2,7 @@
 // del feed: encuestas (pegar el sticker nativo encima), preguntas, datos y
 // tips. No requieren las apps dev — todo es HTML de marca puro.
 // Uso: node historias.mjs [--solo nombre[,nombre…]]
-// Salida: social/historias/story-{nombre}.png
+// Salida: social/historias/story-{nombre}.jpg
 import { chromium } from 'playwright-core';
 import { mkdirSync, existsSync } from 'node:fs';
 import { iniciarMedia, paso, flyerHTML } from './lib-social.mjs';
@@ -135,7 +135,7 @@ const { srv, url: base } = await iniciarMedia(docs);
 
 for (const h of HISTORIAS) {
 	if (solo && !solo.includes(h.nombre)) continue;
-	const nombre = `story-${h.nombre}.png`;
+	const nombre = `story-${h.nombre}.jpg`;
 	process.stdout.write(`${nombre} … `);
 	try {
 		const escena = `social/escenas/story-${h.nombre}.jpg`;
@@ -145,7 +145,7 @@ for (const h of HISTORIAS) {
 		await p.goto(`${base}/p/${h.nombre}`, { waitUntil: 'networkidle' });
 		await p.evaluate(() => document.fonts.ready);
 		await paso(p, 300);
-		await p.screenshot({ path: `${OUT}/${nombre}` });
+		await p.screenshot({ path: `${OUT}/${nombre}`, type: 'jpeg', quality: 92 });
 		await ctx.close();
 		console.log('ok');
 	} catch (e) {

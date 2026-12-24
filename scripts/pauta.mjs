@@ -3,7 +3,7 @@
 // y barra de marca. Uno por anuncio de pautas/*/ads-*.txt — se re-suben
 // al ad set correspondiente en Ads Manager.
 // Uso: node pauta.mjs [--solo nombre]
-// Salida: social/pauta/ads-<nombre>.png
+// Salida: social/pauta/ads-<nombre>.jpg
 import { chromium } from 'playwright-core';
 import { mkdirSync, readFileSync } from 'node:fs';
 import { iniciarMedia, paso, MARCA, TEMA } from './lib-social.mjs';
@@ -85,7 +85,7 @@ for (const nombre of Object.keys(ADS)) {
 		await p.goto(`${baseUrl}/p/${nombre}`, { waitUntil: 'networkidle' });
 		await p.evaluate(() => document.fonts.ready);
 		await paso(p, 250);
-		await p.screenshot({ path: `${OUT}/${nombre}.png` });
+		await p.screenshot({ path: `${OUT}/${nombre}.jpg`, type: 'jpeg', quality: 92 });
 		await ctx.close();
 		console.log('ok');
 	} catch (e) {
