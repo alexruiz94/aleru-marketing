@@ -10,7 +10,7 @@
     {
       "fecha": "2026-12-20T10:00:00",
       "pieza": "cuaderno-fiados",
-      "asset": "flyers/flyer-cuaderno-fiados.png",
+      "asset": "flyers/flyer-cuaderno-fiados.jpg",
       "copy": "cuaderno-fiados",
       "historia": null,
       "estado": "publicado"
@@ -20,13 +20,13 @@
       "pieza": "senales-sistema",
       "asset": "reels/ads-senales-voz.mp4",
       "copy": "senales-sistema",
-      "historia": "flyers/flyer-senales-sistema.png",
+      "historia": "flyers/flyer-senales-sistema.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2026-12-21T10:00:00",
       "pieza": "providencia-93",
-      "asset": "flyers/flyer-providencia-93.png",
+      "asset": "flyers/flyer-providencia-93.jpg",
       "copy": "providencia-93",
       "historia": null,
       "estado": "programado"
@@ -36,13 +36,13 @@
       "pieza": "factura-fiscal",
       "asset": "reels/factura-fiscal-voz.mp4",
       "copy": "factura-fiscal",
-      "historia": "historias/story-encuesta-fiados.png",
+      "historia": "historias/story-encuesta-fiados.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2026-12-22T10:00:00",
       "pieza": "planes",
-      "asset": "flyers/flyer-planes.png",
+      "asset": "flyers/flyer-planes.jpg",
       "copy": "planes",
       "historia": null,
       "estado": "programado"
@@ -52,13 +52,13 @@
       "pieza": "venta-rapida",
       "asset": "reels/venta-rapida-voz.mp4",
       "copy": "venta-rapida",
-      "historia": "historias/story-dato-8pm.png",
+      "historia": "historias/story-dato-8pm.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2026-12-23T10:00:00",
       "pieza": "errores-cuadre",
-      "asset": "flyers/flyer-errores-cuadre.png",
+      "asset": "flyers/flyer-errores-cuadre.jpg",
       "copy": "errores-cuadre",
       "historia": null,
       "estado": "programado"
@@ -68,13 +68,13 @@
       "pieza": "cobro-mixto",
       "asset": "reels/cobro-mixto-voz.mp4",
       "copy": "cobro-mixto",
-      "historia": "historias/story-pregunta-dolor.png",
+      "historia": "historias/story-pregunta-dolor.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2026-12-24T10:00:00",
       "pieza": "navidad-saludo",
-      "asset": "flyers/flyer-navidad-saludo.png",
+      "asset": "flyers/flyer-navidad-saludo.jpg",
       "copy": "navidad-saludo",
       "historia": null,
       "estado": "programado"
@@ -84,7 +84,7 @@
       "pieza": "navidad-cierre",
       "asset": "reels/ads-navidad-cierre-voz.mp4",
       "copy": "ads-navidad-cierre",
-      "historia": "historias/story-navidad-noche.png",
+      "historia": "historias/story-navidad-noche.jpg",
       "estado": "programado"
     },
     {
@@ -100,7 +100,7 @@
       "pieza": "link-cobro",
       "asset": "reels/link-cobro-voz.mp4",
       "copy": "link-cobro",
-      "historia": "historias/story-encuesta-moneda.png",
+      "historia": "historias/story-encuesta-moneda.jpg",
       "estado": "programado"
     },
     {
@@ -116,13 +116,13 @@
       "pieza": "ano-nuevo",
       "asset": "reels/ads-ano-nuevo-voz.mp4",
       "copy": "ads-ano-nuevo",
-      "historia": "historias/story-pregunta-fiado.png",
+      "historia": "historias/story-pregunta-fiado.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2026-12-27T10:00:00",
       "pieza": "tres-monedas",
-      "asset": "flyers/flyer-tres-monedas.png",
+      "asset": "flyers/flyer-tres-monedas.jpg",
       "copy": "tres-monedas",
       "historia": null,
       "estado": "programado"
@@ -132,13 +132,13 @@
       "pieza": "dashboard",
       "asset": "reels/dashboard-voz.mp4",
       "copy": "dashboard",
-      "historia": "historias/story-tip-tasa.png",
+      "historia": "historias/story-tip-tasa.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2026-12-28T10:00:00",
       "pieza": "factura-digital",
-      "asset": "flyers/flyer-factura-digital.png",
+      "asset": "flyers/flyer-factura-digital.jpg",
       "copy": "factura-digital",
       "historia": null,
       "estado": "programado"
@@ -148,13 +148,13 @@
       "pieza": "precio-abierto",
       "asset": "reels/precio-abierto-voz.mp4",
       "copy": "precio-abierto",
-      "historia": "historias/story-encuesta-internet.png",
+      "historia": "historias/story-encuesta-internet.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2026-12-29T10:00:00",
       "pieza": "imprenta-duda",
-      "asset": "flyers/flyer-imprenta-duda.png",
+      "asset": "flyers/flyer-imprenta-duda.jpg",
       "copy": "imprenta-duda",
       "historia": null,
       "estado": "programado"
@@ -162,15 +162,15 @@
     {
       "fecha": "2026-12-29T18:00:00",
       "pieza": "seniat-2026",
-      "asset": "flyers/flyer-seniat-2026.png",
+      "asset": "flyers/flyer-seniat-2026.jpg",
       "copy": "seniat-2026",
-      "historia": "historias/story-dato-cuaderno.png",
+      "historia": "historias/story-dato-cuaderno.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2026-12-30T10:00:00",
       "pieza": "cuadre-caja",
-      "asset": "flyers/flyer-cuadre-caja.png",
+      "asset": "flyers/flyer-cuadre-caja.jpg",
       "copy": "cuadre-caja",
       "historia": null,
       "estado": "programado"
@@ -180,13 +180,13 @@
       "pieza": "proveedores",
       "asset": "reels/proveedores-voz.mp4",
       "copy": "proveedores",
-      "historia": "historias/story-encuesta-cierre.png",
+      "historia": "historias/story-encuesta-cierre.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2026-12-31T10:00:00",
       "pieza": "ano-nuevo-saludo",
-      "asset": "flyers/flyer-ano-nuevo-saludo.png",
+      "asset": "flyers/flyer-ano-nuevo-saludo.jpg",
       "copy": "ano-nuevo-saludo",
       "historia": null,
       "estado": "programado"
@@ -196,13 +196,13 @@
       "pieza": "ano-nuevo-saludo",
       "asset": "reels/ano-nuevo-saludo-voz.mp4",
       "copy": "ano-nuevo-saludo",
-      "historia": "historias/story-ano-nuevo.png",
+      "historia": "historias/story-ano-nuevo.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2027-01-01T10:00:00",
       "pieza": "emprende-legal",
-      "asset": "flyers/flyer-emprende-legal.png",
+      "asset": "flyers/flyer-emprende-legal.jpg",
       "copy": "emprende-legal",
       "historia": null,
       "estado": "programado"
@@ -212,13 +212,13 @@
       "pieza": "venta-offline",
       "asset": "reels/venta-offline-voz.mp4",
       "copy": "venta-offline",
-      "historia": "historias/story-demo-ahora.png",
+      "historia": "historias/story-demo-ahora.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2027-01-02T10:00:00",
       "pieza": "checklist-pos",
-      "asset": "flyers/flyer-checklist-pos.png",
+      "asset": "flyers/flyer-checklist-pos.jpg",
       "copy": "checklist-pos",
       "historia": null,
       "estado": "programado"
@@ -226,15 +226,15 @@
     {
       "fecha": "2027-01-02T18:00:00",
       "pieza": "comandas-papel",
-      "asset": "flyers/flyer-comandas-papel.png",
+      "asset": "flyers/flyer-comandas-papel.jpg",
       "copy": "comandas-papel",
-      "historia": "historias/story-encuesta-mano.png",
+      "historia": "historias/story-encuesta-mano.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2027-01-03T10:00:00",
       "pieza": "sin-internet",
-      "asset": "flyers/flyer-sin-internet.png",
+      "asset": "flyers/flyer-sin-internet.jpg",
       "copy": "sin-internet",
       "historia": null,
       "estado": "programado"
@@ -242,15 +242,15 @@
     {
       "fecha": "2027-01-03T18:00:00",
       "pieza": "comparativa-planes",
-      "asset": "flyers/flyer-comparativa-planes.png",
+      "asset": "flyers/flyer-comparativa-planes.jpg",
       "copy": "comparativa-planes",
-      "historia": "historias/story-tip-cierre.png",
+      "historia": "historias/story-tip-cierre.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2027-01-04T10:00:00",
       "pieza": "dueño-tiempo",
-      "asset": "flyers/flyer-dueño-tiempo.png",
+      "asset": "flyers/flyer-dueño-tiempo.jpg",
       "copy": "dueño-tiempo",
       "historia": null,
       "estado": "programado"
@@ -260,13 +260,13 @@
       "pieza": "tasa-bcv",
       "asset": "reels/tasa-bcv-voz.mp4",
       "copy": "tasa-bcv",
-      "historia": "historias/story-encuesta-stock.png",
+      "historia": "historias/story-encuesta-stock.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2027-01-05T10:00:00",
       "pieza": "vuelta-trabajo",
-      "asset": "flyers/flyer-vuelta-trabajo.png",
+      "asset": "flyers/flyer-vuelta-trabajo.jpg",
       "copy": "vuelta-trabajo",
       "historia": null,
       "estado": "programado"
@@ -276,13 +276,13 @@
       "pieza": "vuelta-trabajo",
       "asset": "reels/ads-vuelta-voz.mp4",
       "copy": "ads-vuelta",
-      "historia": "flyers/flyer-vuelta-trabajo.png",
+      "historia": "flyers/flyer-vuelta-trabajo.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2027-01-06T10:00:00",
       "pieza": "propositos-negocio",
-      "asset": "flyers/flyer-propositos-negocio.png",
+      "asset": "flyers/flyer-propositos-negocio.jpg",
       "copy": "propositos-negocio",
       "historia": null,
       "estado": "programado"
@@ -292,13 +292,13 @@
       "pieza": "propositos-negocio",
       "asset": "reels/propositos-negocio-voz.mp4",
       "copy": "propositos-negocio",
-      "historia": "flyers/flyer-propositos-negocio.png",
+      "historia": "flyers/flyer-propositos-negocio.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2027-01-07T10:00:00",
       "pieza": "cuesta-enero",
-      "asset": "flyers/flyer-cuesta-enero.png",
+      "asset": "flyers/flyer-cuesta-enero.jpg",
       "copy": "cuesta-enero",
       "historia": null,
       "estado": "programado"
@@ -308,13 +308,13 @@
       "pieza": "cuesta-enero",
       "asset": "reels/ads-cuesta-enero-voz.mp4",
       "copy": "ads-cuesta-enero",
-      "historia": "flyers/flyer-cuesta-enero.png",
+      "historia": "flyers/flyer-cuesta-enero.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2027-01-08T10:00:00",
       "pieza": "inventario-enero",
-      "asset": "flyers/flyer-inventario-enero.png",
+      "asset": "flyers/flyer-inventario-enero.jpg",
       "copy": "inventario-enero",
       "historia": null,
       "estado": "programado"
@@ -324,13 +324,13 @@
       "pieza": "inventario-enero",
       "asset": "reels/inventario-enero-voz.mp4",
       "copy": "inventario-enero",
-      "historia": "flyers/flyer-inventario-enero.png",
+      "historia": "flyers/flyer-inventario-enero.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2027-01-09T10:00:00",
       "pieza": "hub-bolsillo",
-      "asset": "flyers/flyer-hub-bolsillo.png",
+      "asset": "flyers/flyer-hub-bolsillo.jpg",
       "copy": "hub-bolsillo",
       "historia": null,
       "estado": "programado"
@@ -340,13 +340,13 @@
       "pieza": "un-dia",
       "asset": "reels/ads-undia-voz.mp4",
       "copy": "ads-undia",
-      "historia": "flyers/flyer-hub-bolsillo.png",
+      "historia": "flyers/flyer-hub-bolsillo.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2027-01-10T10:00:00",
       "pieza": "precio-abierto",
-      "asset": "flyers/flyer-precio-abierto.png",
+      "asset": "flyers/flyer-precio-abierto.jpg",
       "copy": "precio-abierto",
       "historia": null,
       "estado": "programado"
@@ -356,13 +356,13 @@
       "pieza": "mito",
       "asset": "reels/ads-mito-voz.mp4",
       "copy": "ads-mito",
-      "historia": "flyers/flyer-precio-abierto.png",
+      "historia": "flyers/flyer-precio-abierto.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2027-01-11T10:00:00",
       "pieza": "dashboard",
-      "asset": "flyers/flyer-dashboard.png",
+      "asset": "flyers/flyer-dashboard.jpg",
       "copy": "dashboard",
       "historia": null,
       "estado": "programado"
@@ -372,13 +372,13 @@
       "pieza": "velocidad",
       "asset": "reels/ads-velocidad-voz.mp4",
       "copy": "ads-velocidad",
-      "historia": "flyers/flyer-dashboard.png",
+      "historia": "flyers/flyer-dashboard.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2027-01-12T10:00:00",
       "pieza": "fiados",
-      "asset": "flyers/flyer-fiados.png",
+      "asset": "flyers/flyer-fiados.jpg",
       "copy": "fiados",
       "historia": null,
       "estado": "programado"
@@ -388,13 +388,13 @@
       "pieza": "fiados",
       "asset": "reels/fiados-voz.mp4",
       "copy": "fiados",
-      "historia": "flyers/flyer-fiados.png",
+      "historia": "flyers/flyer-fiados.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2027-01-13T10:00:00",
       "pieza": "proveedores",
-      "asset": "flyers/flyer-proveedores.png",
+      "asset": "flyers/flyer-proveedores.jpg",
       "copy": "proveedores",
       "historia": null,
       "estado": "programado"
@@ -404,13 +404,13 @@
       "pieza": "compras",
       "asset": "reels/ads-compras-voz.mp4",
       "copy": "ads-compras",
-      "historia": "flyers/flyer-proveedores.png",
+      "historia": "flyers/flyer-proveedores.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2027-01-14T10:00:00",
       "pieza": "venta-offline",
-      "asset": "flyers/flyer-venta-offline.png",
+      "asset": "flyers/flyer-venta-offline.jpg",
       "copy": "venta-offline",
       "historia": null,
       "estado": "programado"
@@ -420,13 +420,13 @@
       "pieza": "offline",
       "asset": "reels/ads-offline-voz.mp4",
       "copy": "ads-offline",
-      "historia": "flyers/flyer-venta-offline.png",
+      "historia": "flyers/flyer-venta-offline.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2027-01-15T10:00:00",
       "pieza": "precios-mente",
-      "asset": "flyers/flyer-precios-mente.png",
+      "asset": "flyers/flyer-precios-mente.jpg",
       "copy": "precios-mente",
       "historia": null,
       "estado": "programado"
@@ -436,13 +436,13 @@
       "pieza": "precios-mente",
       "asset": "reels/ads-precios-mente-voz.mp4",
       "copy": "ads-precios-mente",
-      "historia": "flyers/flyer-precios-mente.png",
+      "historia": "flyers/flyer-precios-mente.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2027-01-16T10:00:00",
       "pieza": "comanda-cocina",
-      "asset": "flyers/flyer-comanda-cocina.png",
+      "asset": "flyers/flyer-comanda-cocina.jpg",
       "copy": "comanda-cocina",
       "historia": null,
       "estado": "programado"
@@ -452,13 +452,13 @@
       "pieza": "restaurante",
       "asset": "reels/ads-restaurante-voz.mp4",
       "copy": "ads-restaurante",
-      "historia": "flyers/flyer-comanda-cocina.png",
+      "historia": "flyers/flyer-comanda-cocina.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2027-01-17T10:00:00",
       "pieza": "tasa-bcv",
-      "asset": "flyers/flyer-tasa-bcv.png",
+      "asset": "flyers/flyer-tasa-bcv.jpg",
       "copy": "tasa-bcv",
       "historia": null,
       "estado": "programado"
@@ -468,7 +468,7 @@
       "pieza": "tasa",
       "asset": "reels/ads-tasa-voz.mp4",
       "copy": "ads-tasa",
-      "historia": "flyers/flyer-tasa-bcv.png",
+      "historia": "flyers/flyer-tasa-bcv.jpg",
       "estado": "programado"
     },
     {
@@ -490,7 +490,7 @@
     {
       "fecha": "2027-01-19T10:00:00",
       "pieza": "dato-fiado",
-      "asset": "flyers/flyer-dato-fiado.png",
+      "asset": "flyers/flyer-dato-fiado.jpg",
       "copy": "dato-fiado",
       "historia": null,
       "estado": "programado"
@@ -500,13 +500,13 @@
       "pieza": "fiados",
       "asset": "reels/fiados-voz.mp4",
       "copy": "fiados",
-      "historia": "historias/story-dato-8pm.png",
+      "historia": "historias/story-dato-8pm.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2027-01-20T10:00:00",
       "pieza": "dato-cuadre",
-      "asset": "flyers/flyer-dato-cuadre.png",
+      "asset": "flyers/flyer-dato-cuadre.jpg",
       "copy": "dato-cuadre",
       "historia": null,
       "estado": "programado"
@@ -516,13 +516,13 @@
       "pieza": "dueño",
       "asset": "reels/ads-dueno-voz.mp4",
       "copy": "ads-dueno",
-      "historia": "historias/story-dato-cuaderno.png",
+      "historia": "historias/story-dato-cuaderno.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2027-01-21T10:00:00",
       "pieza": "dato-igtf",
-      "asset": "flyers/flyer-dato-igtf.png",
+      "asset": "flyers/flyer-dato-igtf.jpg",
       "copy": "dato-igtf",
       "historia": null,
       "estado": "programado"
@@ -532,13 +532,13 @@
       "pieza": "igtf",
       "asset": "reels/ads-igtf-voz.mp4",
       "copy": "ads-igtf",
-      "historia": "historias/story-tip-tasa.png",
+      "historia": "historias/story-tip-tasa.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2027-01-22T10:00:00",
       "pieza": "dato-vencidos",
-      "asset": "flyers/flyer-dato-vencidos.png",
+      "asset": "flyers/flyer-dato-vencidos.jpg",
       "copy": "dato-vencidos",
       "historia": null,
       "estado": "programado"
@@ -548,13 +548,13 @@
       "pieza": "vencimiento",
       "asset": "reels/ads-vencimiento-voz.mp4",
       "copy": "ads-vencimiento",
-      "historia": "historias/story-encuesta-stock.png",
+      "historia": "historias/story-encuesta-stock.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2027-01-23T10:00:00",
       "pieza": "dato-margen",
-      "asset": "flyers/flyer-dato-margen.png",
+      "asset": "flyers/flyer-dato-margen.jpg",
       "copy": "dato-margen",
       "historia": null,
       "estado": "programado"
@@ -564,13 +564,13 @@
       "pieza": "precios",
       "asset": "reels/ads-precios-mente-voz.mp4",
       "copy": "ads-precios-mente",
-      "historia": "historias/story-tip-cierre.png",
+      "historia": "historias/story-tip-cierre.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2027-01-24T10:00:00",
       "pieza": "dato-precio",
-      "asset": "flyers/flyer-dato-precio.png",
+      "asset": "flyers/flyer-dato-precio.jpg",
       "copy": "dato-precio",
       "historia": null,
       "estado": "programado"
@@ -580,7 +580,7 @@
       "pieza": "planes",
       "asset": "reels/ads-planes-voz.mp4",
       "copy": "ads-planes",
-      "historia": "historias/story-demo-ahora.png",
+      "historia": "historias/story-demo-ahora.jpg",
       "estado": "programado"
     }
   ]
