@@ -41,10 +41,14 @@ const doc = (w, h, bg, cuerpo, extra = '') => `<!doctype html><html><head><meta 
 
 // ---------- avatar ----------
 // 1080×1080 — IG/FB/LinkedIn/TikTok recortan a círculo: la «a» va dentro
-// de la zona segura central. Baldosa esmeralda plana — resalta en feeds blancos
+// de la zona segura central. Esmeralda con gradiente + luz suave arriba:
+// sigue siendo solo la «a» pero deja de verse plano junto a las escenas
 const htmlAvatar = () => doc(1080, 1080, MARCA.esmeralda, `
+	<div style="position:absolute;inset:0;background:linear-gradient(140deg,#14BD85 0%,#0E9F6E 46%,#096E4C 100%)"></div>
+	<div style="position:absolute;inset:0;background:radial-gradient(circle at 32% 20%,rgba(255,255,255,.30),transparent 48%)"></div>
+	<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 118%,rgba(4,20,14,.38),transparent 60%)"></div>
 	<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;position:relative">
-		<div class="marca" style="position:relative;width:560px;height:560px">${marca(MARCA.bone)}</div>
+		<div class="marca" style="position:relative;width:560px;height:560px;filter:drop-shadow(0 14px 34px rgba(4,20,14,.35))">${marca('#FFFDF8')}</div>
 	</div>`);
 
 // ---------- portadas ----------
