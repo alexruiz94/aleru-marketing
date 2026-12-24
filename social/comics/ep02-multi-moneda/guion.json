@@ -1,0 +1,58 @@
+{
+  "titulo": "El Vuelto Cruzado que Descuadró la Caja",
+  "lineas": [
+    { "pagina": "01.png", "voz": "narrador", "emocion": "calma", "rect": [0.08, 0.02, 0.84, 0.27],
+      "texto": "En un bodegón venezolano, los precios se marcan en dólares, pero la caja maneja efectivo en dólares y bolívares." },
+    { "pagina": "01.png", "voz": "mateo", "emocion": "alegre", "rect": [0.02, 0.28, 0.48, 0.34],
+      "texto": "¡Buenas tardes! Su compra son ocho dólares con cincuenta." },
+    { "pagina": "01.png", "voz": "carmen", "emocion": "calma", "rect": [0.50, 0.28, 0.48, 0.34],
+      "texto": "Aquí tiene un billete de veinte, mijo. ¿Me da el vuelto en bolívares?" },
+    { "pagina": "01.png", "voz": "mateo", "emocion": "preocupado", "rect": [0.15, 0.61, 0.70, 0.38],
+      "texto": "¿Vuelto cruzado otra vez? ¡Y la fila creciendo!" },
+
+    { "pagina": "02.png", "voz": "narrador", "emocion": "seria", "rect": [0.02, 0.02, 0.48, 0.40],
+      "texto": "Para calcular el vuelto en bolívares, Mateo depende de la tasa BCV: el tipo de cambio oficial que cambia cada día." },
+    { "pagina": "02.png", "voz": "carmen", "emocion": "seria", "rect": [0.50, 0.02, 0.48, 0.30],
+      "texto": "¿Por qué tantos bolívares menos? Ayer me dieron más por ese mismo billete." },
+    { "pagina": "02.png", "voz": "mateo", "emocion": "culpa", "rect": [0.50, 0.30, 0.48, 0.33],
+      "texto": "Es que la tasa BCV subió esta mañana, señora. Déjeme sacar la cuenta otra vez..." },
+    { "pagina": "02.png", "voz": "mateo", "emocion": "preocupado", "rect": [0.15, 0.62, 0.70, 0.37],
+      "texto": "Ojalá no me falte plata al cerrar." },
+
+    { "pagina": "03.png", "voz": "narrador", "emocion": "seria", "rect": [0.02, 0.02, 0.46, 0.43],
+      "texto": "Al final de la jornada, el local queda en silencio y llega la hora de contar la caja." },
+    { "pagina": "03.png", "voz": "valeria", "emocion": "seria", "rect": [0.48, 0.02, 0.50, 0.43],
+      "texto": "Mateo, ¿por qué hay tantas tachaduras en este cuaderno?" },
+    { "pagina": "03.png", "voz": "mateo", "emocion": "culpa", "rect": [0.02, 0.45, 0.52, 0.55],
+      "texto": "Perdón, Valeria. Me apuré con el vuelto cruzado de la mañana y la caja tiene un descuadre. Falta dinero." },
+    { "pagina": "03.png", "voz": "valeria", "emocion": "calma", "rect": [0.48, 0.45, 0.50, 0.55],
+      "texto": "El problema no eres tú, Mateo. Es seguir cobrando a mano." },
+
+    { "pagina": "04.png", "voz": "valeria", "emocion": "calma", "rect": [0.02, 0.02, 0.48, 0.40],
+      "texto": "Mira cómo trabaja aleru. Es multi-moneda nativo: cobra en bolívares, dólares y euros al instante." },
+    { "pagina": "04.png", "voz": "narrador", "emocion": "neutral", "rect": [0.50, 0.02, 0.50, 0.62],
+      "texto": "La tasa del día ya viene cargada y el sistema convierte cada moneda automáticamente." },
+    { "pagina": "04.png", "voz": "mateo", "emocion": "sorpresa", "rect": [0.02, 0.40, 0.48, 0.24],
+      "texto": "¿O sea que ya no tengo que multiplicar ni adivinar el vuelto?" },
+    { "pagina": "04.png", "voz": "valeria", "emocion": "calma", "rect": [0.15, 0.62, 0.70, 0.37],
+      "texto": "Cero calculadora. Tú marcas lo que entrega el cliente y el sistema calcula el vuelto exacto." },
+
+    { "pagina": "05.png", "voz": "carmen", "emocion": "calma", "rect": [0.10, 0.02, 0.80, 0.38],
+      "texto": "Buenos días, Mateo. Esta cuenta es grande. ¿Puedo hacer un pago mixto, parte en dólares y parte en bolívares?" },
+    { "pagina": "05.png", "voz": "narrador", "emocion": "neutral", "rect": [0.02, 0.40, 0.50, 0.29],
+      "texto": "Con aleru, un pago mixto combina efectivo en distintas monedas dentro de un mismo ticket." },
+    { "pagina": "05.png", "voz": "mateo", "emocion": "alegre", "rect": [0.52, 0.40, 0.46, 0.29],
+      "texto": "Listo, Doña Carmen. Diez dólares más el resto en bolívares a la tasa de hoy, con su vuelto exacto." },
+    { "pagina": "05.png", "voz": "carmen", "emocion": "alivio", "rect": [0.52, 0.68, 0.46, 0.31],
+      "texto": "¡Qué maravilla y qué rápido! Así da gusto comprar con las cuentas claras." },
+
+    { "pagina": "06.png", "voz": "mateo", "emocion": "triunfo", "rect": [0.10, 0.02, 0.80, 0.28],
+      "texto": "Hasta nunca, calculadora." },
+    { "pagina": "06.png", "voz": "narrador", "emocion": "neutral", "rect": [0.02, 0.30, 0.60, 0.40],
+      "texto": "Al cerrar el turno, el cuadre automático compara cada moneda recibida contra las ventas registradas." },
+    { "pagina": "06.png", "voz": "mateo", "emocion": "triunfo", "rect": [0.50, 0.30, 0.48, 0.40],
+      "texto": "¡Mira eso! Cuadramos bolívares, dólares y euros sin perder un solo centavo." },
+    { "pagina": "06.png", "voz": "mateo", "emocion": "alegre", "rect": [0.02, 0.68, 0.60, 0.31],
+      "texto": "De cero control a cuadrar al centavo. ¡Mañana abrimos tranquilos!" }
+  ]
+}

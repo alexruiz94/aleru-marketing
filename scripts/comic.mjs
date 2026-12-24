@@ -49,7 +49,6 @@ const TEMP = './social/temp';
 const CIERRE = 'aleru, tu negocio en orden.';
 const W = 1080, H = 1920, FPS = 30, PAUSA = 0.22;
 const PAN_SEG = 0.55;          // duración del arrastre entre viñetas (seg)
-const DRIFT = 0.0007;          // zoom lento que sigue después del arrastre
 const AR_CAM = W / H;          // 9:16 — la ventana cubre todo el frame
 
 // locutor por personaje — edge: voz neural es-VE + pitch
@@ -110,9 +109,10 @@ const marcaHTML = `<!doctype html><html><head><meta charset="utf-8"><style>
 	* { margin:0; box-sizing:border-box }
 	body { width:160px; height:160px; background:transparent;
 		display:flex; align-items:center; justify-content:center }
-	.chip { width:132px; height:132px; border-radius:26px; background:rgba(255,255,255,.92);
-		box-shadow:0 12px 30px rgba(12,31,24,.18); display:flex; align-items:center; justify-content:center }
-	.chip svg { width:84px; display:block }
+	.chip { width:156px; height:156px; border-radius:32px; background:rgba(255,255,255,.96);
+		border:4px solid rgba(14,159,110,.85);
+		box-shadow:0 14px 38px rgba(12,31,24,.38); display:flex; align-items:center; justify-content:center }
+	.chip svg { width:96px; display:block }
 </style></head><body><div class="chip">${MARCA_A}</div></body></html>`;
 
 // tarjeta final — idéntica al cierre de los reels (.end de reels-ads)
@@ -177,8 +177,13 @@ const bboxBlanco = (src, w, h) => {
 		const o = (y * w + x) * 3;
 		return buf[o] > 242 && buf[o + 1] > 242 && buf[o + 2] > 242;
 	};
-	const filaVacia = (y) => { for (let x = 0; x < w; x += 4) if (!blanco(x, y)) return false; return true; };
-	const colVacia = (x) => { for (let y = 0; y < h; y += 4) if (!blanco(x, y)) return false; return true; };
+	// una fila/col es "vacía" si <3% de sus muestras son no-blancas —
+	// el borde del cómic es oscuro de punta a punta (>80%), mientras la
+	// marca de agua en el margen son trazos finos (~2%): no la detecta
+	// como contenido y el recorte la deja fuera
+	const umbral = (n) => Math.max(6, Math.round(n * 0.05));
+	const filaVacia = (y) => { let n = 0; for (let x = 0; x < w; x += 4) if (!blanco(x, y)) n++; return n < umbral(w / 4); };
+	const colVacia = (x) => { let n = 0; for (let y = 0; y < h; y += 4) if (!blanco(x, y)) n++; return n < umbral(h / 4); };
 	let top = 0, bot = h - 1, left = 0, right = w - 1;
 	while (top < h && filaVacia(top)) top++;
 	while (bot > top && filaVacia(bot)) bot--;
@@ -192,15 +197,21 @@ for (const [pagina, d0] of dimPag) {
 	const src = `${DIR}/${pagina}`;
 	const bb = bboxBlanco(src, d0.w, d0.h);
 	const out = `${TEMP}/comic/${EP}-${pagina.replace(/\W+/g, '')}-clean.png`;
-	ffmpeg(['-y', '-i', src, '-vf', `crop=w=${bb.w}:h=${bb.h}:x=${bb.x}:y=${bb.y}`, '-frames:v', '1', out]);
+	// padding blanco 4% por lado: la ventana de cámara puede pasar el
+	// borde del arte sin cortar globos/texto que tocan el filo
+	const pad = Math.round(bb.w * 0.04);
+	ffmpeg(['-y', '-i', src, '-vf',
+		`crop=w=${bb.w}:h=${bb.h}:x=${bb.x}:y=${bb.y},pad=w=${bb.w + pad * 2}:h=${bb.h + pad * 2}:x=${pad}:y=${pad}:color=white`,
+		'-frames:v', '1', out]);
 	const d = dimPng(out);
-	limpia.set(pagina, { src: out, w: d.w, h: d.h, ox: bb.x, oy: bb.y, ow: d0.w, oh: d0.h });
+	limpia.set(pagina, { src: out, w: d.w, h: d.h, ox: bb.x - pad, oy: bb.y - pad, ow: d0.w, oh: d0.h });
 	console.log(`${pagina} → margen ${d0.w - d.w}×${d0.h - d.h}px quitado`);
 }
 
-// vista de cámara por línea: ventana 9:16 sobre la página (px) que
-// cubre el frame completo — contiene el rect si cabe; si el rect es
-// más ancho que lo que da una ventana 9:16, centra el foco
+// vista de cámara por línea: ventana 9:16 que ABRAZA el cuadro —
+// llena el frame con la viñeta, no con la página. Si el cuadro es
+// más ancho/alto que la ventana, la cámara lo RECORRE (pan de
+// lectura estilo motion-comic) durante la línea.
 const views = guion.lineas.map((l) => {
 	const r0 = l.rect ?? [0, 0, 1, 1];
 	// rect de la página original → coords de la imagen limpia
@@ -209,25 +220,35 @@ const views = guion.lineas.map((l) => {
 	const { w: pw, h: ph, src } = L;
 	const rw = r[2] * pw, rh = r[3] * ph;
 	const cx = (r[0] + r[2] / 2) * pw, cy = (r[1] + r[3] / 2) * ph;
-	// altura necesaria para cubrir el ancho del rect en una ventana 9:16;
-	// si excede la página, la ventana toma toda la altura y recorta lados
-	const winH = Math.min(ph, Math.max(rh * 1.08, rw * 1.08 / AR_CAM));
+	// alto: cubre el ancho si cabe; si el cuadro es muy ancho se
+	// limita el zoom a ~2.4× su alto y se panifica el resto
+	const fitW = rw * 1.06 / AR_CAM;
+	const winH = Math.min(ph, Math.max(rh * 1.06, Math.min(fitW, rh * 2.4)));
 	const winW = winH * AR_CAM;
-	return {
-		pagina: l.pagina, winW, winH, cx, cy,
-		x: clamp(cx - winW / 2, 0, pw - winW),
-		y: clamp(cy - winH / 2, 0, ph - winH),
-		pw, ph, src,
-	};
+	let x = clamp(cx - winW / 2, 0, pw - winW), x2 = x;
+	let y = clamp(cy - winH / 2, 0, ph - winH), y2 = y;
+	// pan intra-cuadro: asienta en el borde de lectura y deriva al otro
+	if (winW < rw) {
+		const xl = clamp(r[0] * pw - rw * 0.02, 0, pw - winW);
+		const xr = clamp(r[0] * pw + rw - winW + rw * 0.02, 0, pw - winW);
+		if (xl < xr) { x = xl; x2 = xr; }
+	}
+	if (winH < rh) {
+		const yt = clamp(r[1] * ph - rh * 0.02, 0, ph - winH);
+		const yb = clamp(r[1] * ph + rh - winH + rh * 0.02, 0, ph - winH);
+		if (yt < yb) { y = yt; y2 = yb; }
+	}
+	return { pagina: l.pagina, winW, winH, cx, cy, x, y, x2, y2, pw, ph, src };
 });
 
-// vista de arranque de un segmento: misma página → arranca en la
-// viñeta anterior y arrastra (lerp de posición y zoom); cambio de
+// vista de arranque de un segmento: misma página → arranca donde
+// terminó la línea anterior y arrastra al nuevo cuadro; cambio de
 // página → arranca ya en la nueva (el parpadeo cubre el corte)
 const vistaInicio = (i) => {
 	const v = views[i];
 	if (i === 0 || views[i - 1].pagina !== v.pagina) return v;
-	return views[i - 1];
+	const p = views[i - 1];
+	return { ...p, x: p.x2, y: p.y2 };
 };
 
 // ---------- TTS ----------
@@ -284,7 +305,7 @@ const totalSeg = iniCierre + dCierre + 1.4;
 // ---------- segmentos ----------
 // cámara: easing smoothstep del arrastre (misma página) — el fundido a
 // blanco solo aparece cuando cambia de página (o entra la tarjeta)
-const segs = [], whooshTiempos = [];
+const segs = [], whooshTiempos = [], tickTiempos = [];
 let cursor = 0;
 const planos = pistas.map((p, i) => ({ i, ini: p.ini }));
 planos.push({ i: -1, ini: t }); // tarjeta
@@ -296,6 +317,7 @@ for (const [k, pl] of planos.entries()) {
 	const v = esCard ? null : views[pl.i];
 	const cambioPagina = esCard || pl.i === 0 || views[pl.i - 1].pagina !== v.pagina;
 	if (cambioPagina) whooshTiempos.push(cursor);
+	else tickTiempos.push(cursor);
 	const proxCambio = esCard ? false : (planos[k + 1]?.i === -1 || views[planos[k + 1].i].pagina !== v.pagina);
 
 	if (esCard) {
@@ -306,23 +328,20 @@ for (const [k, pl] of planos.entries()) {
 	} else {
 		const v0 = vistaInicio(pl.i);
 		const T = Math.min(Math.round(PAN_SEG * FPS), Math.round(frames * 0.55));
-		// easing smoothstep del arrastre + deriva lenta posterior (no se
-		// queda plano) — destino con 6% de overshoot para que siga vivo
-		const e = `pow(min(n/${T}\\,1)\\,2)*(3-2*min(n/${T}\\,1))+max(n-${T}\\,0)*${DRIFT}`;
-		const vt = {
-			winW: v.winW * 1.06, winH: v.winH * 1.06,
-			x: clamp(v.cx - v.winW * 1.06 / 2, 0, v.pw - v.winW * 1.06),
-			y: clamp(v.cy - v.winH * 1.06 / 2, 0, v.ph - v.winH * 1.06),
-		};
-		const lerp = (a, b) => `(${a.toFixed(1)}+(${(b - a).toFixed(1)})*${e})`;
+		// fase 1: easing smoothstep del arrastre al cuadro (v0 → vista);
+		// fase 2: pan de lectura intra-cuadro (vista → x2/y2) con leve
+		// push-in de zoom — el cuadro nunca queda plano
+		const e = `pow(min(n/${T}\\,1)\\,2)*(3-2*min(n/${T}\\,1))`;
+		const q = `min(max(n-${T}\\,0)/(${frames}-${T})\\,1)`;
+		const lerp3 = (a, b, c) => `(${a.toFixed(1)}+(${(b - a).toFixed(1)})*${e}+(${(c - b).toFixed(1)})*${q})`;
 		const fades = [
 			cambioPagina ? `fade=t=in:st=0:d=0.4:color=white` : '',
 			proxCambio || planos[k + 1]?.i === -1 ? `fade=t=out:st=${Math.max(0, segDur - 0.4).toFixed(2)}:d=0.4:color=white` : '',
 		].filter(Boolean).join(',');
 		ffmpeg(['-y', '-loop', '1', '-i', v.src, '-loop', '1', '-i', marcaPng, '-filter_complex',
-			`[0:v]crop=w='${lerp(v0.winW, vt.winW)}':h='${lerp(v0.winH, vt.winH)}':x='${lerp(v0.x, vt.x)}':y='${lerp(v0.y, vt.y)}',` +
-			`scale=${W}:${H},eq=saturation=1.06:contrast=1.02,vignette=angle=PI/7[win];` +
-			`[1:v]format=rgba[mk];[win][mk]overlay=x=W-w-44:y=44:shortest=1${fades ? `,${fades}` : ''}[o]`,
+			`[0:v]crop=w='${lerp3(v0.winW, v.winW, v.winW * 0.96)}':h='${lerp3(v0.winH, v.winH, v.winH * 0.96)}':x='${lerp3(v0.x, v.x, v.x2)}':y='${lerp3(v0.y, v.y, v.y2)}',` +
+			`scale=${W}:${H},eq=saturation=1.06:contrast=1.02,noise=alls=4:allf=t,vignette=angle=PI/7[win];` +
+			`[1:v]format=rgba[mk];[win][mk]overlay=x=W-w-40:y=40:shortest=1${fades ? `,${fades}` : ''}[o]`,
 			'-map', '[o]', '-t', segDur.toFixed(3), '-c:v', 'libx264', '-preset', 'fast', '-crf', '20',
 			'-pix_fmt', 'yuv420p', '-an', seg]);
 	}
@@ -340,15 +359,23 @@ if (!existsSync(whoosh)) ffmpeg(['-y', '-f', 'lavfi', '-i',
 	'anoisesrc=color=pink:d=0.45:sample_rate=44100', '-af',
 	'lowpass=f=700,afade=t=in:st=0:d=0.18:curve=tri,afade=t=out:st=0.18:d=0.27:curve=tri,volume=0.5', whoosh]);
 
+// tick suave al arrastrar entre viñetas de la misma página
+const tick = `${TEMP}/comic/tick.wav`;
+if (!existsSync(tick)) ffmpeg(['-y', '-f', 'lavfi', '-i',
+	'anoisesrc=color=pink:d=0.10:sample_rate=44100', '-af',
+	'highpass=f=900,lowpass=f=3200,afade=t=in:st=0:d=0.015:curve=tri,afade=t=out:st=0.03:d=0.07:curve=tri,volume=0.18', tick]);
+
 const musica = readdirSync('./social/audio').filter((f) => f.endsWith('.mp3'))[0];
 const inputs = ['-f', 'concat', '-safe', '0', '-i', lista];
 if (musica) inputs.push('-stream_loop', '-1', '-i', `./social/audio/${musica}`);
 for (const p of pistas) inputs.push('-i', p.mp3);
 inputs.push('-i', cierreMp3);
 if (whooshTiempos.length) inputs.push('-i', whoosh);
+if (tickTiempos.length) inputs.push('-i', tick);
 const baseIdx = musica ? 2 : 1;
 const idxCierre = baseIdx + pistas.length;
 const idxWhoosh = idxCierre + 1;
+const idxTick = idxWhoosh + (whooshTiempos.length ? 1 : 0);
 const filtros = [];
 if (musica) filtros.push(`[1:a]volume=0.10[mus]`);
 pistas.forEach((p, i) => filtros.push(`[${baseIdx + i}:a]adelay=${Math.round(p.ini * 1000)}|${Math.round(p.ini * 1000)}[l${i}]`));
@@ -358,7 +385,13 @@ if (whooshTiempos.length) {
 	filtros.push(`[${idxWhoosh}:a]asplit=${whooshTiempos.length}${whooshTags}`);
 	whooshTiempos.forEach((ti, i) => filtros.push(`[w${i}]adelay=${Math.round(ti * 1000)}|${Math.round(ti * 1000)}[wd${i}]`));
 }
-filtros.push(`${musica ? '[mus]' : ''}${pistas.map((_, i) => `[l${i}]`).join('')}[cie]${whooshTiempos.map((_, i) => `[wd${i}]`).join('')}amix=inputs=${pistas.length + 1 + whooshTiempos.length + (musica ? 1 : 0)}:duration=first:dropout_transition=2[a]`);
+const tickTags = tickTiempos.map((_, i) => `[t${i}]`).join('');
+if (tickTiempos.length) {
+	filtros.push(`[${idxTick}:a]asplit=${tickTiempos.length}${tickTags}`);
+	tickTiempos.forEach((ti, i) => filtros.push(`[t${i}]adelay=${Math.round(ti * 1000)}|${Math.round(ti * 1000)}[td${i}]`));
+}
+const mezcla = `${musica ? '[mus]' : ''}${pistas.map((_, i) => `[l${i}]`).join('')}[cie]${whooshTiempos.map((_, i) => `[wd${i}]`).join('')}${tickTiempos.map((_, i) => `[td${i}]`).join('')}`;
+filtros.push(`${mezcla}amix=inputs=${pistas.length + 1 + whooshTiempos.length + tickTiempos.length + (musica ? 1 : 0)}:duration=first:dropout_transition=2[a]`);
 
 if (conSubs) {
 	const srt = cues.map((c, i) => `${i + 1}\n${srtTime(c.ini)} --> ${srtTime(c.fin)}\n${c.texto}`).join('\n\n');
