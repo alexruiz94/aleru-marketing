@@ -1,1 +1,47 @@
-[]
+[
+  {
+    "fecha": "2026-12-25T15:00:00",
+    "pieza": "comic-cuaderno",
+    "tipo": "feed",
+    "info": {
+      "autoPublish": true,
+      "text": "LA ESQUINA — Cap. 1: \"El Cuaderno\" 🎬📓\n\nEl fiado de Chamo Carlos solo existía en el cuaderno… hasta que aleru mostró quién cobró, cuándo y cuánto queda ✅\n\nlink en la bio\n\n💚 Síguenos para tips de negocio en Venezuela\n\n#aleru #puntodeventa #pos #sistemaparanegocios #venezuela #comerciovenezuela #negociosvenezuela #emprendimientovenezuela #pyme #bodega",
+      "media": [
+        "https://raw.githubusercontent.com/alexruiz94/aleru-marketing/main/social/comics/ep01-el-cuaderno/ep01-el-cuaderno-capitulo.mp4"
+      ],
+      "providers": [
+        {
+          "network": "facebook"
+        },
+        {
+          "network": "instagram"
+        },
+        {
+          "network": "threads"
+        },
+        {
+          "network": "tiktok"
+        }
+      ],
+      "publicationDate": {
+        "dateTime": "2026-12-25T15:00:00",
+        "timezone": "America/Caracas"
+      },
+      "facebookData": {
+        "type": "REEL"
+      },
+      "instagramData": {
+        "type": "REEL",
+        "showReelOnFeed": true
+      },
+      "threadsData": {
+        "type": "POST"
+      },
+      "tiktokData": {
+        "privacyOption": "PUBLIC_TO_EVERYONE",
+        "title": "LA ESQUINA — Cap. 1: \"El Cuaderno\" 🎬📓",
+        "isAigc": false
+      }
+    }
+  }
+]

@@ -106,48 +106,100 @@ Lo que les rinde (datos MCP, últimos 30 días):
 4. **Series por capítulos** ("Cierre a la Fija" ep. 1-2-3) —
    retención. Nuestra versión: "Cuentas claras" 3 capítulos/mes.
 
-**Mezcla de pilares para febrero:** ~40% utilidad normativa/VE ·
-30% producto-demo · 20% humor/personaje (cómic + cuaderno) · 10% series.
+**Mezcla de pilares (25-dic, con founder-led):** ~30% utilidad
+normativa/VE · 25% producto-demo · 15% **founder-led** (build in
+public — ver §3.1) · 15% humor/personaje (cómic) · 15%
+series/comparativos/lead-magnet.
 
-### Formato cómic — "Mateo y Valeria" MINISERIE (pipeline nuevo, 24-dic)
+### 3.1 Founder-led — la marca con cara (nuevo pilar, 25-dic)
 
-El formato sellado desde ep03-nochebuena es **miniserie animada**
-(viñetas animadas por IA + voces con emoción), NO cámara sobre página
-ni slideshow — eso quedó descartado por recortes y marca de agua.
+El fundador documenta el producto en primera persona — nadie del rubro
+POS en Venezuela lo hace; es el diferenciador que no se puede copiar.
 
-- **Prerequisito:** crédito en fal.ai (i2v ~$0.40/clip 768p·5s +
-  TTS ~$0.08/1000c — episodio de 12 clips ≈ **$5**). La clave ya está
-  en el MCP de fal; verificar saldo antes de producir.
-- **Arte — NotebookLM** (manual, no scriptable): mismo cuaderno,
-  fuente aleruapp.com. Pedir **páginas verticales 9:16**; los globos
-  y viñetas múltiples son inevitables (es cómic) — se resuelven
-  recortando cada viñeta como PNG (`social/comics/epNN/paneles/`).
-- **Animación — fal `minimax/h3-max/image-to-video`**: un clip de 5s
-  por viñeta clave (~12 por episodio), prompt "animate this
-  hand-drawn comic panel… preserve style and drawn text",
-  `generate_audio:false`, 768P. Los PNG se suben al repo y se
-  referencia la URL raw de GitHub (o `upload_file` con PUT firmada).
-- **Voces — fal `elevenlabs/tts/eleven-v4`**: `language_code:"es"`,
-  stability 0.3-0.4, **audio tags** `[panicked]/[joyful]/…`,
-  "aleru" siempre como IPA `/aˈleɾu/`. Reparto sellado:
-  **Brian=narrador · Will=Mateo · Laura=Valeria · Rachel=Carmen**.
-  Ojo: revisar qué personaje dice cada globo — en ep03 una línea de
-  Carmen salió narrada por error.
-- **Montaje — `python scripts/miniserie.py`**: normaliza cada clip a
-  1080×1920 (blur-pad), extiende el último frame si la voz es más
-  larga, fade a ink entre cortes, bug avatar arriba-derecha, cama
-  musical (navidad: `lets-all-dance-this-christmas`) y tarjeta final
-  ink con wordmark **blanco** (`logo-wordmark-dark.png` — la otra
-  variante es tinta, invisible) + pill `aleruapp.com`.
-- **ep01/ep02 quedan descontinuados** en formato viejo — sus páginas
-  PNG siguen en `social/comics/` para re-animarlos con este pipeline.
-- **Publicación:** reel feed (75s cabe en reels/TikTok — NUNCA en
-  historia, límite 60s). La versión carrusel opcional sigue vía
-  `assets:[...]`.
-- **Temas por episodio:** fiados, tasa BCV/multi-moneda, IGTF,
-  comandas, cierre de caja, venta offline, especiales de temporada.
-- **Pauta:** formato candidato a creativo de la campaña de
-  Interacción — medir eng antes de pautarlo.
+- **Cadencia:** 1-2 piezas/semana (slot de 10am). Voz: Alejandro en
+  primera persona, sin corporativo, tú al comerciante.
+- **Qué se publica:** lo construido esta semana (screenshot real del
+  código/UI en progreso o la feature viva), decisiones de producto y
+  su porqué, bugs/hallazgos honestos, números reales cuando haya
+  ("la demo tuvo X registros"). Aciertos Y tropiezos — la
+  vulnerabilidad es lo que construye afinidad.
+- **Producción:** captura real de pantalla como fondo/asset +
+  copy personal en `copys.mjs` (piezas `dev-*`). Nada de stock ni
+  mockups — si no es real, no entra.
+- **Jamás:** promesas de roadmap con fecha, números inflados,
+  lenguaje de marca ("estamos emocionados de anunciar…").
+- Bonus: las mismas piezas sirven para LinkedIn cuando se abra.
+
+### Formato cómic — "Mateo y Valeria" (25-dic)
+
+Las historias del comerciante venezolano se cuentan por **capítulos
+de cómic** — video narrado por viñetas, NO serie animada. El formato
+de video con personajes IA hablando quedó **descartado (25-dic)**:
+desfase de labios/roles imposible de controlar a este presupuesto —
+no reintentar generadores de video con diálogo para la marca.
+
+- **Canon LA ESQUINA:** Mateo (bodega), Valeria (restaurante El
+  Fogón), Doña Carmen (farmacia, escéptica), Don Ramón (ferretería,
+  rival cómico), Yeison (cajero joven), Chamo Carlos (el fiado
+  eterno). El Cuaderno de fiados es el gag recurrente.
+- **Guion OBLIGATORIO primero:** `social/comics/epNN-slug/guion.json`
+  ```json
+  { "titulo": "...", "lineas": [
+    { "pagina": "paneles/c01-final.png", "voz": "mateo",
+      "emocion": "preocupado", "rect": [0.4,0,0.42,0.48],
+      "texto": "…", "globo": "texto del bocadillo",
+      "pos": "tl", "cola": "abajo-izq" } ] }
+  ```
+  El guion se escribe ANTES de generar los cuadros — define cuántos
+  hacen falta y qué dice cada globo. Campos: `texto` = lo que dice la
+  voz · `globo` = lo que se lee (opcional, defecto = texto) · `pos` =
+  esquina del splash (tl/tr/bl/br) · `cola` = dirección hacia quién
+  habla · `rect` = viñeta que habla (para el modo página de comic.mjs)
+  · `captura` = PNG real del producto (opcional — ver abajo).
+  Voces válidas: las claves de `VOCES` en `voces.mjs`/`comic.mjs`.
+- **Arte — fal `nano-banana-3/edit`** con las fichas de
+  `social/comics/assets/` como `image_urls` (estilo 3D sellado en
+  BIBLIA.md — el system prompt completo va en cada prompt). Dos sets
+  por capítulo, **siempre SIN texto ni globos** (el arte jamás lleva
+  letras — los globos son overlay editable):
+  - `paneles/cNN.png` — 4:5, para el carrusel
+  - `paneles-v/cNN.png` — 9:16, para el video
+- **Globos — `node scripts/globos.mjs epNN-slug`**: compone
+  `cNN-final.png` (carrusel). `--overlay` → `paneles/overlay-NN.png`,
+  splash transparente 1080×1920 **por línea** para el video.
+- **Voces — `node scripts/voces.mjs epNN-slug`**: edge-tts es-VE por
+  línea → `voces/vNN-<personaje>.mp3` + `v99-cierre.mp3`. **Regla:
+  "aleru" se escribe normal — JAMÁS respell con guiones** (los lee
+  como deletreo); solo nombres propios de personajes se respellan.
+- **Video — `python scripts/capitulo.py epNN-slug`** (montaje gratis,
+  ffmpeg local): por cada línea toma, en orden: `captura` del guion
+  (zoompan + blur-pad de la UI real) → `clips/cNN.mp4` (i2v fal,
+  opcional — upgrade cuando haya saldo) → `paneles-v/cNN.png` (Ken
+  Burns gratis). Segmento por línea con su splash + voz, fades a ink,
+  bug de marca, música de cama y tarjeta final + voz de cierre.
+- **Mención del producto OBLIGATORIA por capítulo:** al menos un
+  segmento con captura real de la suite (`flyers.mjs --solo` genera
+  `social/temp/shots/suite-*.png` con fixtures — no hace falta
+  backend) + el narrador o un personaje nombrando aleru. La captura
+  se copia a `epNN/capturas/` y se referencia con `"captura"` en la
+  línea del guion.
+- **Carrusel:** los `paneles/cNN-final.png` salen como carrusel
+  (`assets` en el slot) — dos piezas por capítulo con un solo arte.
+- **Publicación:** el video va como reel al feed (NUNCA historia —
+  >60s). Revisar cada episodio completo antes de programar.
+- **Regla de verdad:** solo se cuenta lo que aleru hace HOY —
+  cada capítulo se valida contra el estado real del producto.
+- **Pauta:** formato candidato a creativo de Interacción — medir
+  engagement orgánico antes de pautar.
+
+**Mapa de capítulos (dolor → módulo aleru):** fiados→CxC ·
+multi-moneda/dos calculadoras→tasas+equivalencias · cuadre a las
+8pm→conciliación de jornada · el camión del proveedor→órdenes de
+compra/CxP · vencidos en la farmacia→FEFO/lotes · papelitos de la
+cocina→comandas/estaciones · "se fue el internet"→TPV offline ·
+el pago por WhatsApp→link de cobro · "¿dónde está la plata?"→cuentas
+bancarias/gastos · llegó el contador→fiscal/SENIAT · el cliente que
+devuelve→devoluciones · el rival del Excel→humor/producto.
 
 ## 4. Perfil = landing (revisar 1 vez al mes)
 

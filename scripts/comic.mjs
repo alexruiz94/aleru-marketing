@@ -57,8 +57,11 @@ const VOCES = {
 	valeria: { voz: 'es-VE-PaolaNeural', pitch: '+0Hz', fal: 'Wise_Woman' },
 	mateo: { voz: 'es-VE-SebastianNeural', pitch: '+0Hz', fal: 'Casual_Guy' },
 	carmen: { voz: 'es-VE-PaolaNeural', pitch: '-8Hz', fal: 'Abbess' },
+	carlos: { voz: 'es-VE-SebastianNeural', pitch: '+15Hz', fal: 'Friendly_Person' },
+	yeison: { voz: 'es-VE-SebastianNeural', pitch: '+30Hz', fal: 'Decent_Boy' },
+	ramon: { voz: 'es-VE-SebastianNeural', pitch: '-15Hz', fal: 'Patient_Grandpa' },
 };
-const ETIQUETA = { narrador: '', valeria: 'Valeria: ', mateo: 'Mateo: ', carmen: 'Doña Carmen: ' };
+const ETIQUETA = { narrador: '', valeria: 'Valeria: ', mateo: 'Mateo: ', carmen: 'Doña Carmen: ', carlos: 'Carlos: ', yeison: 'Yeison: ', ramon: 'Don Ramón: ' };
 
 // emoción por línea → prosodia edge-tts (rate/pitch/volume)
 const EMOCION = {

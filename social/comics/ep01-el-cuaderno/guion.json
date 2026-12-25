@@ -1,0 +1,188 @@
+{
+  "titulo": "El Cuaderno",
+  "capitulo": 1,
+  "lineas": [
+    {
+      "pagina": "paneles/c01-final.png",
+      "voz": "narrador",
+      "emocion": "calma",
+      "pos": "tl",
+      "rect": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "texto": "En la cuadra de siempre, la bodega de Mateo abre con el ritual de todos los días."
+    },
+    {
+      "pagina": "paneles/c02-final.png",
+      "voz": "mateo",
+      "emocion": "preocupado",
+      "pos": "tr",
+      "rect": [
+        0.05,
+        0.15,
+        0.65,
+        0.7
+      ],
+      "texto": "Denme un segundito, mi gente…",
+      "cola": "b20-15"
+    },
+    {
+      "pagina": "paneles/c03-final.png",
+      "voz": "narrador",
+      "emocion": "seria",
+      "pos": "tl",
+      "rect": [
+        0.1,
+        0.15,
+        0.8,
+        0.7
+      ],
+      "texto": "El Cuaderno lleva la cuenta de todo el barrio. Más o menos."
+    },
+    {
+      "pagina": "paneles/c04-final.png",
+      "voz": "carlos",
+      "emocion": "alegre",
+      "pos": "tl",
+      "rect": [
+        0.35,
+        0.1,
+        0.65,
+        0.85
+      ],
+      "texto": "¡Ma-té-o, hermano! Anótamelo ahí — esta semana sí te pago.",
+      "globo": "¡Mateo, hermano! Anótamelo ahí — esta semana sí te pago.",
+      "cola": "b85+22"
+    },
+    {
+      "pagina": "paneles/c05-final.png",
+      "voz": "mateo",
+      "emocion": "seria",
+      "pos": "tr",
+      "rect": [
+        0.2,
+        0.1,
+        0.65,
+        0.75
+      ],
+      "texto": "¿Completo? Aquí dice que debes cuarenta y siete…",
+      "cola": "b30-15"
+    },
+    {
+      "pagina": "paneles/c06-final.png",
+      "voz": "carlos",
+      "emocion": "sorpresa",
+      "pos": "tl",
+      "rect": [
+        0.2,
+        0.15,
+        0.6,
+        0.7
+      ],
+      "texto": "¡Pero si yo pagué el martes! Se lo di a la muchacha que estaba aquí, pregúntale.",
+      "cola": "b75+15"
+    },
+    {
+      "pagina": "paneles/c07-final.png",
+      "voz": "mateo",
+      "emocion": "preocupado",
+      "pos": "tr",
+      "rect": [
+        0.15,
+        0.1,
+        0.7,
+        0.65
+      ],
+      "texto": "¿A cuál muchacha?…",
+      "cola": "b30-12"
+    },
+    {
+      "pagina": "paneles/c07-final.png",
+      "voz": "narrador",
+      "emocion": "seria",
+      "pos": "bl",
+      "rect": [
+        0.15,
+        0.45,
+        0.7,
+        0.5
+      ],
+      "texto": "El Cuaderno no dice ni quién cobró, ni cuándo."
+    },
+    {
+      "pagina": "paneles/c08-final.png",
+      "voz": "yeison",
+      "emocion": "calma",
+      "pos": "tl",
+      "rect": [
+        0.3,
+        0.1,
+        0.6,
+        0.8
+      ],
+      "texto": "Gefe, eso ya está en aleru. Mire.",
+      "globo": "Jefe, eso ya está en aleru. Mire.",
+      "cola": "b75+15"
+    },
+    {
+      "pagina": "paneles/c09-final.png",
+      "voz": "narrador",
+      "emocion": "calma",
+      "pos": "tl",
+      "rect": [
+        0.15,
+        0.15,
+        0.7,
+        0.7
+      ],
+      "texto": "En aleru: pagó el martes a las cuatro y doce, le quedan ocho con veinte — y dice quién cobró.",
+      "captura": "capturas/c09-real.png",
+      "globo": "En aleru: pagó el martes a las 4:12. Le quedan $8.20. Y dice quién cobró."
+    },
+    {
+      "pagina": "paneles/c10-final.png",
+      "voz": "carlos",
+      "emocion": "alivio",
+      "pos": "tl",
+      "rect": [
+        0.15,
+        0.15,
+        0.7,
+        0.7
+      ],
+      "texto": "Toma, pues. Al menos aquí sí llevan cuenta.",
+      "cola": "b65+10"
+    },
+    {
+      "pagina": "paneles/c11-final.png",
+      "voz": "narrador",
+      "emocion": "seria",
+      "pos": "tl",
+      "rect": [
+        0.1,
+        0.2,
+        0.8,
+        0.6
+      ],
+      "texto": "Esa noche, el Cuaderno perdió su primer round."
+    },
+    {
+      "pagina": "paneles/c12-final.png",
+      "voz": "mateo",
+      "emocion": "susurro",
+      "pos": "tr",
+      "rect": [
+        0.15,
+        0.1,
+        0.7,
+        0.8
+      ],
+      "texto": "Igual todavía sirves pa' algo, bale…",
+      "globo": "Igual todavía sirves pa' algo, vale…",
+      "cola": "b35-10"
+    }
+  ]
+}

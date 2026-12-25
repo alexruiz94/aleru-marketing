@@ -143,6 +143,12 @@ const COPYS = {
 		li: `Las cuentas por cobrar informales son el agujero silencioso del retail venezolano.\n\naleru las registra en la misma venta: saldo vivo, abonos parciales y límite de crédito por cliente.\n\naleruapp.com`,
 		tagsIg: `${IG_BASE} #Fiados #CuentasPorCobrar #BodegaVenezuela ${IG_EMPRENDE}`, tagsFb: `${FB_BASE} #Fiados`, tagsLi: LI_BASE
 	},
+	'comic-cuaderno': {
+		ig: `LA ESQUINA — Cap. 1: "El Cuaderno" 🎬📓\n\nChamo Carlos juró que había pagado. El Cuaderno no decía ni quién cobró, ni cuándo 😩\n\nHasta que Yeison abrió aleru: pagó el martes a las 4:12, le quedan $8.20 — y dice quién cobró ✅\n\n¿Tu cuaderno también se acuerda de quién cobró? 😅👇\n\n👉 aleruapp.com`,
+		fb: `LA ESQUINA — Cap. 1: "El Cuaderno" 🎬📓\n\nEl fiado de Chamo Carlos solo existía en el cuaderno… hasta que aleru mostró quién cobró, cuándo y cuánto queda ✅\n\naleruapp.com`,
+		li: `Las cuentas por cobrar informales son el agujero silencioso del comercio venezolano — esta es la historia de una bodega real y su cuaderno.\n\naleru registra el fiado en la misma venta: saldo vivo, abonos y quién cobró.\n\naleruapp.com`,
+		tagsIg: `${IG_BASE} #LaEsquina #Fiados #BodegaVenezuela ${IG_EMPRENDE}`, tagsFb: `${FB_BASE} #LaEsquina`, tagsLi: LI_BASE
+	},
 	'link-cobro': {
 		ig: `Cobra sin que el cliente esté frente a ti 🔗💸\n\n1️⃣ Generas el link de cobro\n2️⃣ Lo mandas por WhatsApp 📲\n3️⃣ El cliente paga y reporta\n✅ Tú confirmas en un toque\n\nPerfecto para delivery, apartados y ventas por encargo 🛵\n\n👉 aleruapp.com\n\n¿Cuántas ventas por WhatsApp haces a la semana? 👇`,
 		fb: `El link de cobro 🔗 lo mandas por WhatsApp, el cliente paga y reporta, tú confirmas ✅\n\nPara delivery y ventas por encargo.\n\naleruapp.com`,
