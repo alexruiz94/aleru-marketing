@@ -262,11 +262,6 @@ Una campaña, una audiencia, un mensaje. Con $5-7/día se compra
   de marca "aleru, tu negocio en orden" como audio aparte al final —
   reels cortos se extienden con tpad para que nunca se corte.
   `--solo`, `--voz`, `--rate` (def. -8%), `--sin-subs`.
-- **`animar.mjs` — flyer → video Ken Burns**: cualquier flyer 4:5 →
-  mp4 9:16 de ~7s (flyer íntegro centrado sobre fondo difuso de sí
-  mismo, zoom in/out alternado + pista rotada de `social/audio/`).
-  Salida: `social/animados/<slug>-anim.mp4` — duplica el inventario
-  de video sin diseñar nada. `--solo`, `--seg`, `--audio`.
 - **`escenas.mjs` — fondos fotorrealistas con fal.ai** (Flux Schnell,
   ~$0.003/imagen): key en `.env` (`FAL_KEY`, gitignored). Genera
   escenas de bodega/mostrador VE reales que `flyerHTML` usa como
