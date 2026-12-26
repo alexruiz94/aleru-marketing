@@ -132,6 +132,8 @@ POS en Venezuela lo hace; es el diferenciador que no se puede copiar.
 
 ### Formato cómic — "Mateo y Valeria" (25-dic)
 
+**Runbook de producción paso a paso: `social/comics/COMO-PRODUCIR.md`**
+
 Las historias del comerciante venezolano se cuentan por **capítulos
 de cómic** — video narrado por viñetas, NO serie animada. El formato
 de video con personajes IA hablando quedó **descartado (25-dic)**:
