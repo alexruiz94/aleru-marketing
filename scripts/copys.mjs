@@ -741,9 +741,9 @@ const CAMPAÑAS = {
 		estado: 'activa (Ads Manager — reels no van por Metricool)',
 		nota: '732 conversiones al 23-dic — referencia del test estático',
 		creativos: [
-			{ slug: 'ads-whatsapp', asset: 'social/reels/ads-whatsapp-reel.mp4' },
-			{ slug: 'ads-gancho', asset: 'social/reels/ads-gancho-reel.mp4' },
-			{ slug: 'ads-senales', asset: 'social/reels/ads-senales-reel.mp4' },
+			{ slug: 'ads-whatsapp', asset: 'social/tiktok-meta/whatsapp.mp4' },
+			{ slug: 'ads-gancho', asset: 'social/tiktok-meta/gancho.mp4' },
+			{ slug: 'ads-senales', asset: 'social/tiktok-meta/senales.mp4' },
 		],
 	},
 	'estatico-test': {
@@ -755,7 +755,7 @@ const CAMPAÑAS = {
 		segmentacion: 'Venezuela · 25-55 · FB+IG feed+stories',
 		pagador: 'Alejandro Ruiz', beneficiario: 'aleru',
 		estado: 'activa',
-		creativos: [{ slug: 'ads-fiados', asset: 'social/flyers/flyer-fiados.png' }],
+		creativos: [{ slug: 'ads-fiados', asset: 'social/ig-fb/flyers/flyer-fiados.png' }],
 	},
 	'interaccion-enero': {
 		nombre: 'aleru — Interacción · Enero',
@@ -771,9 +771,9 @@ const CAMPAÑAS = {
 		pagador: 'Alejandro Ruiz', beneficiario: 'aleru',
 		estado: 'planeada',
 		creativos: [
-			{ slug: 'ads-senales', asset: 'social/reels/ads-senales-reel.mp4' },
-			{ slug: 'ads-gancho', asset: 'social/reels/ads-gancho-reel.mp4' },
-			{ slug: 'ads-dueno', asset: 'social/reels/ads-dueno-reel.mp4' },
+			{ slug: 'ads-senales', asset: 'social/tiktok-meta/senales.mp4' },
+			{ slug: 'ads-gancho', asset: 'social/tiktok-meta/gancho.mp4' },
+			{ slug: 'ads-dueno', asset: 'social/tiktok-meta/dueno.mp4' },
 		],
 	},
 	'trafico-enero': {
@@ -787,8 +787,8 @@ const CAMPAÑAS = {
 		pagador: 'Alejandro Ruiz', beneficiario: 'aleru',
 		estado: 'planeada — agregar también el ganador de diciembre por CPC',
 		creativos: [
-			{ slug: 'ads-vuelta', asset: 'social/reels/ads-vuelta-reel.mp4' },
-			{ slug: 'ads-cuesta-enero', asset: 'social/reels/ads-cuesta-enero-reel.mp4' },
+			{ slug: 'ads-vuelta', asset: 'social/tiktok-meta/vuelta.mp4' },
+			{ slug: 'ads-cuesta-enero', asset: 'social/tiktok-meta/cuesta-enero.mp4' },
 		],
 	},
 };

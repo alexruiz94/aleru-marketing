@@ -6,7 +6,7 @@
 // La página misma ejecuta el timeline con animation-delays absolutos;
 // se graba con el chromium bundled (channel:'chrome' congela video/anims).
 // Uso: node reels-ads.mjs [--solo ads-gancho] [--audio pista.mp3]
-// Salida: social/reels/{nombre}-reel.mp4 (1080×1920 H.264 + música)
+// Salida: social/fuentes/{nombre}-reel.mp4 (1080×1920 H.264 + música)
 import { chromium } from 'playwright-core';
 import { mkdirSync, readFileSync, readdirSync, renameSync, existsSync, unlinkSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -969,7 +969,7 @@ for (const [nombre, reel] of Object.entries(REELS)) {
 		const escena = `${TEMP}/.ads-${nombre}.webm`;
 		for (const n of nuevos) renameSync(`${TEMP}/${n}`, escena);
 
-		const reelMp4 = `${OUT}/reels/${nombre}-reel.mp4`;
+		const reelMp4 = `${OUT}/fuentes/${nombre}-reel.mp4`;
 		const durSalida = (dur + 3.8).toFixed(2);
 		const pista = audioArg ?? `social/audio/${reel.audio}`;
 		const conAudio = pista && existsSync(pista);
@@ -990,4 +990,4 @@ for (const [nombre, reel] of Object.entries(REELS)) {
 }
 await browserEscena.close();
 srv.close();
-console.log('listo → social/reels/');
+console.log('listo → social/fuentes/');

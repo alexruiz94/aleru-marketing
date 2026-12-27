@@ -7,7 +7,7 @@ import { chromium } from 'playwright-core';
 import { mkdirSync, existsSync } from 'node:fs';
 import { iniciarMedia, paso, flyerHTML } from './lib-social.mjs';
 
-const OUT = './social/historias';
+const OUT = './social/ig-fb/historias';
 mkdirSync(OUT, { recursive: true });
 
 const W = 1080, H = 1920;
@@ -155,4 +155,4 @@ for (const h of HISTORIAS) {
 
 await browser.close();
 srv.close();
-console.log('listo → social/historias/');
+console.log('listo → social/ig-fb/historias/');

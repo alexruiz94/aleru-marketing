@@ -1,6 +1,6 @@
 // avatar-portadas.mjs — portada animada única por reel (1080×1920).
 // 1) nano-banana-3/edit pone al avatar 3D (referencia) dramatizando el
-//    dolor del tema del reel → imagen base en social/temp/
+//    dolor del tema del reel → imagen base en social/fuentes/
 // 2) overlay por código (playwright recordVideo): Ken Burns sobre la
 //    escena + marca aleru + TÍTULO del tema animado →
 //    social/portadas/<slug>.mp4 (~2.4s — apertura del reel) + .png
@@ -15,7 +15,7 @@ import { FFMPEG } from './lib-social.mjs';
 
 const OUT = './social';
 const TEMP = `${OUT}/temp`;
-const PORTADAS = `${OUT}/portadas`;
+const PORTADAS = `${OUT}/tiktok-meta/portadas`;
 mkdirSync(PORTADAS, { recursive: true });
 mkdirSync(TEMP, { recursive: true });
 
@@ -39,64 +39,66 @@ const soloVideo = args.includes('--solo-video'); // salta la gen IA, rehace el v
 // ---------- escenarios: el avatar dramatiza el DOLOR del tema ----------
 const BASE = `Place this 3D avatar character — same face, same emerald sweater with the small "a" logo — into the scene described. Keep him stylized 3D render (Pixar-like, same look). Vertical 9:16 cover image, dramatic light, Venezuelan neighborhood business. `;
 const ESCENARIOS = {
-	'ads-gancho': BASE + 'He sits exhausted at his shop counter late at night, head resting on one hand, calculator and a pile of handwritten paper receipts in front of him, a wall clock showing 8 pm, dim warm light.',
-	'ads-velocidad': BASE + 'He rushes at the cash register serving a long queue of impatient customers, groceries piled on the counter, energetic motion, daytime.',
-	'ads-fiscal': BASE + 'He looks worried holding a long thermal printed receipt and a stack of official stamped fiscal documents at his counter.',
-	'ads-offline': BASE + 'He holds up a dead wifi router and a phone with no signal, frustrated, while a customer waits at the counter.',
-	'ads-dueno': BASE + 'Overwhelmed owner juggling a phone, a notebook, a calculator and shop keys all at once inside his small store, comedic stress.',
-	'ads-fiados': BASE + 'Frustrated holding a worn messy notebook full of handwritten debt records, loose pages falling out, at his shop counter.',
-	'ads-tasa': BASE + 'Confused between two calculators on the counter, one labeled Bs and one labeled $, scratching his head over exchange rates.',
-	'ads-whatsapp': BASE + 'Skeptical looking at his smartphone with chat message bubbles floating around, selling through messages at his shop.',
-	'ads-precios-mente': BASE + 'Sweating doing mental math, floating numbers and a stressed expression at the register, customers waiting.',
-	'ads-senales': BASE + 'Worried inspecting his disorganized shop holding a clipboard checklist, boxes and papers out of place.',
-	'ads-restaurante': BASE + 'In a small restaurant kitchen buried in flying paper order tickets, overwhelmed among pots and pans.',
-	'ads-precio-abierto': BASE + 'Hesitant quoting a price on a calculator to a waiting delivery customer at the counter.',
-	'ads-compras': BASE + 'Counting cardboard boxes in a messy storage room with a clipboard, tired from taking inventory of purchases.',
-	'ads-planes': BASE + 'Thoughtful comparing two price tags floating over his hands at his shop, choosing between options.',
-	'ads-demo': BASE + 'Skeptical arms crossed looking at a large computer monitor, curious about trying software, at his desk.',
-	'ads-cedula': BASE + 'Typing an ID card number into a point-of-sale terminal while a customer waits, paperwork on the counter.',
-	'ads-igtf': BASE + 'Confused holding US dollar bills and a receipt with a big percent symbol, tax calculation stress at the counter.',
-	'ads-ticket': BASE + 'Holding an absurdly long printed thermal receipt that unrolls to the floor, surprised at his register.',
-	'ads-undia': BASE + 'Opening the metal shutter of his small shop at sunrise, determined start of a long day, warm morning light.',
-	'ads-mito': BASE + 'Skeptical arms crossed in front of a complicated expensive-looking server rack and tangled cables in his shop.',
-	'ads-vencimiento': BASE + 'Worried checking expiration date labels on products on his shop shelves, about to throw spoiled goods away.',
-	'ads-vuelta': BASE + 'Reopening his shop door after the holidays, cardboard boxes and new merchandise, hopeful January morning.',
-	'ads-cuesta-enero': BASE + 'At his desk buried in a pile of bills and invoices, stressed face, January expenses.',
+	'gancho': BASE + 'He sits exhausted at his shop counter late at night, head resting on one hand, calculator and a pile of handwritten paper receipts in front of him, a wall clock showing 8 pm, dim warm light.',
+	'velocidad': BASE + 'He rushes at the cash register serving a long queue of impatient customers, groceries piled on the counter, energetic motion, daytime.',
+	'fiscal': BASE + 'He looks worried holding a long thermal printed receipt and a stack of official stamped fiscal documents at his counter.',
+	'offline': BASE + 'He holds up a dead wifi router and a phone with no signal, frustrated, while a customer waits at the counter.',
+	'dueno': BASE + 'Overwhelmed owner juggling a phone, a notebook, a calculator and shop keys all at once inside his small store, comedic stress.',
+	'fiados': BASE + 'Frustrated holding a worn messy notebook full of handwritten debt records, loose pages falling out, at his shop counter.',
+	'tasa': BASE + 'Confused between two calculators on the counter, one labeled Bs and one labeled $, scratching his head over exchange rates.',
+	'whatsapp': BASE + 'Skeptical looking at his smartphone with chat message bubbles floating around, selling through messages at his shop.',
+	'precios-mente': BASE + 'Sweating doing mental math, floating numbers and a stressed expression at the register, customers waiting.',
+	'senales': BASE + 'Worried inspecting his disorganized shop holding a clipboard checklist, boxes and papers out of place.',
+	'restaurante': BASE + 'In a small restaurant kitchen buried in flying paper order tickets, overwhelmed among pots and pans.',
+	'precio-abierto': BASE + 'Hesitant quoting a price on a calculator to a waiting delivery customer at the counter.',
+	'compras': BASE + 'Counting cardboard boxes in a messy storage room with a clipboard, tired from taking inventory of purchases.',
+	'planes': BASE + 'Thoughtful comparing two price tags floating over his hands at his shop, choosing between options.',
+	'demo': BASE + 'Skeptical arms crossed looking at a large computer monitor, curious about trying software, at his desk.',
+	'cedula': BASE + 'Typing an ID card number into a point-of-sale terminal while a customer waits, paperwork on the counter.',
+	'igtf': BASE + 'Confused holding US dollar bills and a receipt with a big percent symbol, tax calculation stress at the counter.',
+	'ticket': BASE + 'Holding an absurdly long printed thermal receipt that unrolls to the floor, surprised at his register.',
+	'undia': BASE + 'Opening the metal shutter of his small shop at sunrise, determined start of a long day, warm morning light.',
+	'mito': BASE + 'Skeptical arms crossed in front of a complicated expensive-looking server rack and tangled cables in his shop.',
+	'vencimiento': BASE + 'Worried checking expiration date labels on products on his shop shelves, about to throw spoiled goods away.',
+	'vuelta': BASE + 'Reopening his shop door after the holidays, cardboard boxes and new merchandise, hopeful January morning.',
+	'cuesta-enero': BASE + 'At his desk buried in a pile of bills and invoices, stressed face, January expenses.',
 	'propositos-negocio': BASE + 'Writing goals on a whiteboard list in his shop, determined expression, new year resolutions for his business.',
 	'inventario-enero': BASE + 'Counting products on shop shelves with a clipboard doing the annual inventory, focused.',
 	'saldo': BASE + 'Holding his smartphone like a wallet with golden coins floating out of it, relaxed smile, topping up credit like a phone recharge.',
 	'prueba-gratis': BASE + 'Welcoming open-hand gesture pointing at a laptop on the counter showing a clean app screen, friendly inviting smile.'
 };
 
-// ---------- títulos de apertura (el gancho del tema, corto) ----------
+// ---------- títulos de apertura (SIEMPRE el problema/dolor — el intro
+// pregunta "¿tu negocio todavía enfrenta este problema?" y la solución
+// la desarrolla el reel; nunca títulos de feature ni promesa) ----------
 const TITULOS = {
-	'ads-gancho': 'Cuadrar caja a las 8 pm',
-	'ads-velocidad': 'Una venta en 20 segundos',
-	'ads-fiscal': 'Factura fiscal legal',
-	'ads-offline': 'Sin internet,\nvende igual',
-	'ads-dueno': 'Todo tu negocio\nen un solo sistema',
-	'ads-fiados': 'El cuaderno de fiados',
-	'ads-tasa': '¿A qué tasa vendiste hoy?',
-	'ads-whatsapp': 'Vende y cobra\npor WhatsApp',
-	'ads-precios-mente': 'Los precios\n"de mente"',
-	'ads-senales': '5 señales de que\nnecesitas un sistema',
-	'ads-restaurante': 'Comandas directo\na cocina',
-	'ads-precio-abierto': 'Precio abierto:\ntú pones el monto',
-	'ads-compras': 'El stock\nno se adivina',
-	'ads-planes': 'Suscripción\no saldo prepago',
-	'ads-demo': 'Míralo funcionando',
-	'ads-cedula': 'Teclea la cédula\ny listo',
-	'ads-igtf': 'El IGTF\nse calcula solo',
-	'ads-ticket': 'Ticket térmico\nal instante',
-	'ads-undia': 'Un día entero\ncon aleru',
-	'ads-mito': '¿Los sistemas son\ncaros y enredados?',
-	'ads-vencimiento': 'Nada se vence\nsin avisar',
-	'ads-vuelta': 'La vuelta de enero',
-	'ads-cuesta-enero': 'La cuesta de enero',
-	'propositos-negocio': 'Propósitos 2027\nque sí se cumplen',
-	'inventario-enero': 'El conteo general',
-	'saldo': 'Paga tu sistema\ncomo recargas',
-	'prueba-gratis': 'Pruébalo gratis\n7 días'
+	'gancho': 'Cuadrar caja\nte roba la noche',
+	'velocidad': 'Las colas\nespantan clientes',
+	'fiscal': 'El susto de la\nfactura fiscal',
+	'offline': 'Se cae el internet\ny paras de vender',
+	'dueno': 'Todo el negocio\nvive en tu cabeza',
+	'fiados': 'El cuaderno de fiados\nnunca cuadra',
+	'tasa': '¿A qué tasa\nvendiste hoy?',
+	'whatsapp': 'Ventas por WhatsApp\nque no se cobran',
+	'precios-mente': 'Los precios\n"de mente"',
+	'senales': '5 señales de que\nnecesitas un sistema',
+	'restaurante': 'Comandas que\nse pierden en cocina',
+	'precio-abierto': '¿A cómo le\nvendes eso?',
+	'compras': 'El stock\nno se adivina',
+	'planes': '¿Cuánto cuesta\nponer orden?',
+	'demo': '¿De verdad funciona\nen tu negocio?',
+	'cedula': 'El cliente que\nno trae datos',
+	'igtf': 'El 3% que\nnadie calcula bien',
+	'ticket': 'El cliente pide\nticket y no hay',
+	'undia': 'Un día sin saber\ncómo va el negocio',
+	'mito': '¿Los sistemas son\ncaros y enredados?',
+	'vencimiento': 'Se te vence\nla mercancía',
+	'vuelta': 'Volver y no saber\npor dónde empezar',
+	'cuesta-enero': 'La cuesta de enero',
+	'propositos-negocio': 'Propósitos que\nquedan en papel',
+	'inventario-enero': 'El conteo que\nnunca cuadra',
+	'saldo': 'Otro pago fijo\nque se acumula',
+	'prueba-gratis': 'Pagar por algo\nque no has visto'
 };
 
 // ---------- página animada (marca + título — el texto jamás lo genera IA) ----------
@@ -152,9 +154,10 @@ const browser = await chromium.launch({ headless: true });
 let hechos = 0;
 for (const [slug, prompt] of Object.entries(ESCENARIOS)) {
 	if (solo && !solo.includes(slug)) continue;
-	const destV = `${PORTADAS}/${slug}.mp4`;
-	const destP = `${PORTADAS}/${slug}.png`;
-	const basePng = `${TEMP}/portada-base-${slug}.png`;
+	const nombre = slug.replace(/^ads-/, '');
+	const destV = `${PORTADAS}/${nombre}.mp4`;
+	const destP = `${PORTADAS}/${nombre}.png`;
+	const basePng = `${OUT}/fuentes/portada-base-${slug}.png`;
 	if (existsSync(destV) && !forzar) { console.log(`· ${slug} — ya existe`); continue; }
 	try {
 		if (!existsSync(basePng)) {
@@ -190,4 +193,4 @@ for (const [slug, prompt] of Object.entries(ESCENARIOS)) {
 	}
 }
 await browser.close();
-console.log(`\n${hechos} portadas → social/portadas/`);
+console.log(`\n${hechos} portadas → social/tiktok-meta/portadas/`);

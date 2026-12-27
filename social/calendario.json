@@ -10,7 +10,7 @@
     {
       "fecha": "2026-12-20T10:00:00",
       "pieza": "cuaderno-fiados",
-      "asset": "flyers/flyer-cuaderno-fiados.jpg",
+      "asset": "ig-fb/flyers/flyer-cuaderno-fiados.jpg",
       "copy": "cuaderno-fiados",
       "historia": null,
       "estado": "publicado"
@@ -18,15 +18,15 @@
     {
       "fecha": "2026-12-20T18:00:00",
       "pieza": "senales-sistema",
-      "asset": "reels/ads-senales-voz.mp4",
+      "asset": "tiktok-meta/senales.mp4",
       "copy": "senales-sistema",
-      "historia": "flyers/flyer-senales-sistema.jpg",
+      "historia": "ig-fb/flyers/flyer-senales-sistema.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2026-12-21T10:00:00",
       "pieza": "providencia-93",
-      "asset": "flyers/flyer-providencia-93.jpg",
+      "asset": "ig-fb/flyers/flyer-providencia-93.jpg",
       "copy": "providencia-93",
       "historia": null,
       "estado": "programado"
@@ -34,15 +34,15 @@
     {
       "fecha": "2026-12-21T18:00:00",
       "pieza": "factura-fiscal",
-      "asset": "reels/factura-fiscal-voz.mp4",
+      "asset": "ig-fb/reels/factura-fiscal.mp4",
       "copy": "factura-fiscal",
-      "historia": "historias/story-encuesta-fiados.jpg",
+      "historia": "ig-fb/historias/story-encuesta-fiados.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2026-12-22T10:00:00",
       "pieza": "planes",
-      "asset": "flyers/flyer-planes.jpg",
+      "asset": "ig-fb/flyers/flyer-planes.jpg",
       "copy": "planes",
       "historia": null,
       "estado": "programado"
@@ -50,15 +50,15 @@
     {
       "fecha": "2026-12-22T18:00:00",
       "pieza": "venta-rapida",
-      "asset": "reels/venta-rapida-voz.mp4",
+      "asset": "ig-fb/reels/venta-rapida.mp4",
       "copy": "venta-rapida",
-      "historia": "historias/story-dato-8pm.jpg",
+      "historia": "ig-fb/historias/story-dato-8pm.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2026-12-23T10:00:00",
       "pieza": "errores-cuadre",
-      "asset": "flyers/flyer-errores-cuadre.jpg",
+      "asset": "ig-fb/flyers/flyer-errores-cuadre.jpg",
       "copy": "errores-cuadre",
       "historia": null,
       "estado": "programado"
@@ -66,15 +66,15 @@
     {
       "fecha": "2026-12-23T18:00:00",
       "pieza": "cobro-mixto",
-      "asset": "reels/cobro-mixto-voz.mp4",
+      "asset": "ig-fb/reels/cobro-mixto.mp4",
       "copy": "cobro-mixto",
-      "historia": "historias/story-pregunta-dolor.jpg",
+      "historia": "ig-fb/historias/story-pregunta-dolor.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2026-12-24T10:00:00",
       "pieza": "navidad-saludo",
-      "asset": "flyers/flyer-navidad-saludo.jpg",
+      "asset": "ig-fb/flyers/flyer-navidad-saludo.jpg",
       "copy": "navidad-saludo",
       "historia": null,
       "estado": "programado"
@@ -90,15 +90,15 @@
     {
       "fecha": "2026-12-24T18:00:00",
       "pieza": "navidad-cierre",
-      "asset": "reels/ads-navidad-cierre-voz.mp4",
+      "asset": "ig-fb/reels/ads-navidad-cierre.mp4",
       "copy": "ads-navidad-cierre",
-      "historia": "historias/story-navidad-noche.jpg",
+      "historia": "ig-fb/historias/story-navidad-noche.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2026-12-25T10:00:00",
       "pieza": "comanda-cocina",
-      "asset": "reels/comanda-cocina-voz.mp4",
+      "asset": "ig-fb/reels/comanda-cocina.mp4",
       "copy": "comanda-cocina",
       "historia": null,
       "estado": "programado"
@@ -114,15 +114,15 @@
     {
       "fecha": "2026-12-25T18:00:00",
       "pieza": "link-cobro",
-      "asset": "reels/link-cobro-voz.mp4",
+      "asset": "ig-fb/reels/link-cobro.mp4",
       "copy": "link-cobro",
-      "historia": "historias/story-encuesta-moneda.jpg",
+      "historia": "ig-fb/historias/story-encuesta-moneda.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2026-12-26T10:00:00",
       "pieza": "cuentas-abiertas",
-      "asset": "reels/cuentas-abiertas-voz.mp4",
+      "asset": "ig-fb/reels/cuentas-abiertas.mp4",
       "copy": "cuentas-abiertas",
       "historia": null,
       "estado": "programado"
@@ -130,15 +130,15 @@
     {
       "fecha": "2026-12-26T18:00:00",
       "pieza": "ano-nuevo",
-      "asset": "reels/ads-ano-nuevo-voz.mp4",
+      "asset": "ig-fb/reels/ads-ano-nuevo.mp4",
       "copy": "ads-ano-nuevo",
-      "historia": "historias/story-pregunta-fiado.jpg",
+      "historia": "ig-fb/historias/story-pregunta-fiado.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2026-12-27T10:00:00",
       "pieza": "tres-monedas",
-      "asset": "flyers/flyer-tres-monedas.jpg",
+      "asset": "ig-fb/flyers/flyer-tres-monedas.jpg",
       "copy": "tres-monedas",
       "historia": null,
       "estado": "programado"
@@ -146,15 +146,15 @@
     {
       "fecha": "2026-12-27T18:00:00",
       "pieza": "dashboard",
-      "asset": "reels/dashboard-voz.mp4",
+      "asset": "ig-fb/reels/dashboard.mp4",
       "copy": "dashboard",
-      "historia": "historias/story-tip-tasa.jpg",
+      "historia": "ig-fb/historias/story-tip-tasa.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2026-12-28T10:00:00",
       "pieza": "factura-digital",
-      "asset": "flyers/flyer-factura-digital.jpg",
+      "asset": "ig-fb/flyers/flyer-factura-digital.jpg",
       "copy": "factura-digital",
       "historia": null,
       "estado": "programado"
@@ -162,15 +162,15 @@
     {
       "fecha": "2026-12-28T18:00:00",
       "pieza": "precio-abierto",
-      "asset": "reels/precio-abierto-voz.mp4",
+      "asset": "ig-fb/reels/precio-abierto.mp4",
       "copy": "precio-abierto",
-      "historia": "historias/story-encuesta-internet.jpg",
+      "historia": "ig-fb/historias/story-encuesta-internet.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2026-12-29T10:00:00",
       "pieza": "imprenta-duda",
-      "asset": "flyers/flyer-imprenta-duda.jpg",
+      "asset": "ig-fb/flyers/flyer-imprenta-duda.jpg",
       "copy": "imprenta-duda",
       "historia": null,
       "estado": "programado"
@@ -178,15 +178,15 @@
     {
       "fecha": "2026-12-29T18:00:00",
       "pieza": "seniat-2026",
-      "asset": "flyers/flyer-seniat-2026.jpg",
+      "asset": "ig-fb/flyers/flyer-seniat-2026.jpg",
       "copy": "seniat-2026",
-      "historia": "historias/story-dato-cuaderno.jpg",
+      "historia": "ig-fb/historias/story-dato-cuaderno.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2026-12-30T10:00:00",
       "pieza": "cuadre-caja",
-      "asset": "flyers/flyer-cuadre-caja.jpg",
+      "asset": "ig-fb/flyers/flyer-cuadre-caja.jpg",
       "copy": "cuadre-caja",
       "historia": null,
       "estado": "programado"
@@ -194,15 +194,15 @@
     {
       "fecha": "2026-12-30T18:00:00",
       "pieza": "proveedores",
-      "asset": "reels/proveedores-voz.mp4",
+      "asset": "ig-fb/reels/proveedores.mp4",
       "copy": "proveedores",
-      "historia": "historias/story-encuesta-cierre.jpg",
+      "historia": "ig-fb/historias/story-encuesta-cierre.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2026-12-31T10:00:00",
       "pieza": "ano-nuevo-saludo",
-      "asset": "flyers/flyer-ano-nuevo-saludo.jpg",
+      "asset": "ig-fb/flyers/flyer-ano-nuevo-saludo.jpg",
       "copy": "ano-nuevo-saludo",
       "historia": null,
       "estado": "programado"
@@ -210,15 +210,15 @@
     {
       "fecha": "2026-12-31T18:00:00",
       "pieza": "ano-nuevo-saludo",
-      "asset": "reels/ano-nuevo-saludo-voz.mp4",
+      "asset": "ig-fb/reels/ano-nuevo-saludo.mp4",
       "copy": "ano-nuevo-saludo",
-      "historia": "historias/story-ano-nuevo.jpg",
+      "historia": "ig-fb/historias/story-ano-nuevo.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2027-01-01T10:00:00",
       "pieza": "emprende-legal",
-      "asset": "flyers/flyer-emprende-legal.jpg",
+      "asset": "ig-fb/flyers/flyer-emprende-legal.jpg",
       "copy": "emprende-legal",
       "historia": null,
       "estado": "programado"
@@ -226,15 +226,15 @@
     {
       "fecha": "2027-01-01T18:00:00",
       "pieza": "venta-offline",
-      "asset": "reels/venta-offline-voz.mp4",
+      "asset": "ig-fb/reels/venta-offline.mp4",
       "copy": "venta-offline",
-      "historia": "historias/story-demo-ahora.jpg",
+      "historia": "ig-fb/historias/story-demo-ahora.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2027-01-02T10:00:00",
       "pieza": "checklist-pos",
-      "asset": "flyers/flyer-checklist-pos.jpg",
+      "asset": "ig-fb/flyers/flyer-checklist-pos.jpg",
       "copy": "checklist-pos",
       "historia": null,
       "estado": "programado"
@@ -242,15 +242,15 @@
     {
       "fecha": "2027-01-02T18:00:00",
       "pieza": "comandas-papel",
-      "asset": "flyers/flyer-comandas-papel.jpg",
+      "asset": "ig-fb/flyers/flyer-comandas-papel.jpg",
       "copy": "comandas-papel",
-      "historia": "historias/story-encuesta-mano.jpg",
+      "historia": "ig-fb/historias/story-encuesta-mano.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2027-01-03T10:00:00",
       "pieza": "sin-internet",
-      "asset": "flyers/flyer-sin-internet.jpg",
+      "asset": "ig-fb/flyers/flyer-sin-internet.jpg",
       "copy": "sin-internet",
       "historia": null,
       "estado": "programado"
@@ -258,15 +258,15 @@
     {
       "fecha": "2027-01-03T18:00:00",
       "pieza": "comparativa-planes",
-      "asset": "flyers/flyer-comparativa-planes.jpg",
+      "asset": "ig-fb/flyers/flyer-comparativa-planes.jpg",
       "copy": "comparativa-planes",
-      "historia": "historias/story-tip-cierre.jpg",
+      "historia": "ig-fb/historias/story-tip-cierre.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2027-01-04T10:00:00",
       "pieza": "dueño-tiempo",
-      "asset": "flyers/flyer-dueño-tiempo.jpg",
+      "asset": "ig-fb/flyers/flyer-dueño-tiempo.jpg",
       "copy": "dueño-tiempo",
       "historia": null,
       "estado": "programado"
@@ -274,15 +274,15 @@
     {
       "fecha": "2027-01-04T18:00:00",
       "pieza": "tasa-bcv",
-      "asset": "reels/tasa-bcv-voz.mp4",
+      "asset": "ig-fb/reels/tasa-bcv.mp4",
       "copy": "tasa-bcv",
-      "historia": "historias/story-encuesta-stock.jpg",
+      "historia": "ig-fb/historias/story-encuesta-stock.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2027-01-05T10:00:00",
       "pieza": "vuelta-trabajo",
-      "asset": "flyers/flyer-vuelta-trabajo.jpg",
+      "asset": "ig-fb/flyers/flyer-vuelta-trabajo.jpg",
       "copy": "vuelta-trabajo",
       "historia": null,
       "estado": "programado"
@@ -290,15 +290,15 @@
     {
       "fecha": "2027-01-05T18:00:00",
       "pieza": "vuelta-trabajo",
-      "asset": "reels/ads-vuelta-voz.mp4",
+      "asset": "tiktok-meta/vuelta.mp4",
       "copy": "ads-vuelta",
-      "historia": "flyers/flyer-vuelta-trabajo.jpg",
+      "historia": "ig-fb/flyers/flyer-vuelta-trabajo.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2027-01-06T10:00:00",
       "pieza": "propositos-negocio",
-      "asset": "flyers/flyer-propositos-negocio.jpg",
+      "asset": "ig-fb/flyers/flyer-propositos-negocio.jpg",
       "copy": "propositos-negocio",
       "historia": null,
       "estado": "programado"
@@ -306,15 +306,15 @@
     {
       "fecha": "2027-01-06T18:00:00",
       "pieza": "propositos-negocio",
-      "asset": "reels/propositos-negocio-voz.mp4",
+      "asset": "ig-fb/reels/propositos-negocio.mp4",
       "copy": "propositos-negocio",
-      "historia": "flyers/flyer-propositos-negocio.jpg",
+      "historia": "ig-fb/flyers/flyer-propositos-negocio.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2027-01-07T10:00:00",
       "pieza": "cuesta-enero",
-      "asset": "flyers/flyer-cuesta-enero.jpg",
+      "asset": "ig-fb/flyers/flyer-cuesta-enero.jpg",
       "copy": "cuesta-enero",
       "historia": null,
       "estado": "programado"
@@ -322,15 +322,15 @@
     {
       "fecha": "2027-01-07T18:00:00",
       "pieza": "cuesta-enero",
-      "asset": "reels/ads-cuesta-enero-voz.mp4",
+      "asset": "tiktok-meta/cuesta-enero.mp4",
       "copy": "ads-cuesta-enero",
-      "historia": "flyers/flyer-cuesta-enero.jpg",
+      "historia": "ig-fb/flyers/flyer-cuesta-enero.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2027-01-08T10:00:00",
       "pieza": "inventario-enero",
-      "asset": "flyers/flyer-inventario-enero.jpg",
+      "asset": "ig-fb/flyers/flyer-inventario-enero.jpg",
       "copy": "inventario-enero",
       "historia": null,
       "estado": "programado"
@@ -338,15 +338,15 @@
     {
       "fecha": "2027-01-08T18:00:00",
       "pieza": "inventario-enero",
-      "asset": "reels/inventario-enero-voz.mp4",
+      "asset": "ig-fb/reels/inventario-enero.mp4",
       "copy": "inventario-enero",
-      "historia": "flyers/flyer-inventario-enero.jpg",
+      "historia": "ig-fb/flyers/flyer-inventario-enero.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2027-01-09T10:00:00",
       "pieza": "hub-bolsillo",
-      "asset": "flyers/flyer-hub-bolsillo.jpg",
+      "asset": "ig-fb/flyers/flyer-hub-bolsillo.jpg",
       "copy": "hub-bolsillo",
       "historia": null,
       "estado": "programado"
@@ -354,15 +354,15 @@
     {
       "fecha": "2027-01-09T18:00:00",
       "pieza": "un-dia",
-      "asset": "reels/ads-undia-voz.mp4",
+      "asset": "tiktok-meta/undia.mp4",
       "copy": "ads-undia",
-      "historia": "flyers/flyer-hub-bolsillo.jpg",
+      "historia": "ig-fb/flyers/flyer-hub-bolsillo.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2027-01-10T10:00:00",
       "pieza": "precio-abierto",
-      "asset": "flyers/flyer-precio-abierto.jpg",
+      "asset": "ig-fb/flyers/flyer-precio-abierto.jpg",
       "copy": "precio-abierto",
       "historia": null,
       "estado": "programado"
@@ -370,15 +370,15 @@
     {
       "fecha": "2027-01-10T18:00:00",
       "pieza": "mito",
-      "asset": "reels/ads-mito-voz.mp4",
+      "asset": "tiktok-meta/mito.mp4",
       "copy": "ads-mito",
-      "historia": "flyers/flyer-precio-abierto.jpg",
+      "historia": "ig-fb/flyers/flyer-precio-abierto.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2027-01-11T10:00:00",
       "pieza": "dashboard",
-      "asset": "flyers/flyer-dashboard.jpg",
+      "asset": "ig-fb/flyers/flyer-dashboard.jpg",
       "copy": "dashboard",
       "historia": null,
       "estado": "programado"
@@ -386,15 +386,15 @@
     {
       "fecha": "2027-01-11T18:00:00",
       "pieza": "velocidad",
-      "asset": "reels/ads-velocidad-voz.mp4",
+      "asset": "tiktok-meta/velocidad.mp4",
       "copy": "ads-velocidad",
-      "historia": "flyers/flyer-dashboard.jpg",
+      "historia": "ig-fb/flyers/flyer-dashboard.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2027-01-12T10:00:00",
       "pieza": "fiados",
-      "asset": "flyers/flyer-fiados.jpg",
+      "asset": "ig-fb/flyers/flyer-fiados.jpg",
       "copy": "fiados",
       "historia": null,
       "estado": "programado"
@@ -402,15 +402,15 @@
     {
       "fecha": "2027-01-12T18:00:00",
       "pieza": "fiados",
-      "asset": "reels/fiados-voz.mp4",
+      "asset": "ig-fb/reels/fiados.mp4",
       "copy": "fiados",
-      "historia": "flyers/flyer-fiados.jpg",
+      "historia": "ig-fb/flyers/flyer-fiados.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2027-01-13T10:00:00",
       "pieza": "proveedores",
-      "asset": "flyers/flyer-proveedores.jpg",
+      "asset": "ig-fb/flyers/flyer-proveedores.jpg",
       "copy": "proveedores",
       "historia": null,
       "estado": "programado"
@@ -418,15 +418,15 @@
     {
       "fecha": "2027-01-13T18:00:00",
       "pieza": "compras",
-      "asset": "reels/ads-compras-voz.mp4",
+      "asset": "tiktok-meta/compras.mp4",
       "copy": "ads-compras",
-      "historia": "flyers/flyer-proveedores.jpg",
+      "historia": "ig-fb/flyers/flyer-proveedores.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2027-01-14T10:00:00",
       "pieza": "venta-offline",
-      "asset": "flyers/flyer-venta-offline.jpg",
+      "asset": "ig-fb/flyers/flyer-venta-offline.jpg",
       "copy": "venta-offline",
       "historia": null,
       "estado": "programado"
@@ -434,15 +434,15 @@
     {
       "fecha": "2027-01-14T18:00:00",
       "pieza": "offline",
-      "asset": "reels/ads-offline-voz.mp4",
+      "asset": "tiktok-meta/offline.mp4",
       "copy": "ads-offline",
-      "historia": "flyers/flyer-venta-offline.jpg",
+      "historia": "ig-fb/flyers/flyer-venta-offline.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2027-01-15T10:00:00",
       "pieza": "precios-mente",
-      "asset": "flyers/flyer-precios-mente.jpg",
+      "asset": "ig-fb/flyers/flyer-precios-mente.jpg",
       "copy": "precios-mente",
       "historia": null,
       "estado": "programado"
@@ -450,15 +450,15 @@
     {
       "fecha": "2027-01-15T18:00:00",
       "pieza": "precios-mente",
-      "asset": "reels/ads-precios-mente-voz.mp4",
+      "asset": "tiktok-meta/precios-mente.mp4",
       "copy": "ads-precios-mente",
-      "historia": "flyers/flyer-precios-mente.jpg",
+      "historia": "ig-fb/flyers/flyer-precios-mente.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2027-01-16T10:00:00",
       "pieza": "comanda-cocina",
-      "asset": "flyers/flyer-comanda-cocina.jpg",
+      "asset": "ig-fb/flyers/flyer-comanda-cocina.jpg",
       "copy": "comanda-cocina",
       "historia": null,
       "estado": "programado"
@@ -466,15 +466,15 @@
     {
       "fecha": "2027-01-16T18:00:00",
       "pieza": "restaurante",
-      "asset": "reels/ads-restaurante-voz.mp4",
+      "asset": "tiktok-meta/restaurante.mp4",
       "copy": "ads-restaurante",
-      "historia": "flyers/flyer-comanda-cocina.jpg",
+      "historia": "ig-fb/flyers/flyer-comanda-cocina.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2027-01-17T10:00:00",
       "pieza": "tasa-bcv",
-      "asset": "flyers/flyer-tasa-bcv.jpg",
+      "asset": "ig-fb/flyers/flyer-tasa-bcv.jpg",
       "copy": "tasa-bcv",
       "historia": null,
       "estado": "programado"
@@ -482,15 +482,15 @@
     {
       "fecha": "2027-01-17T18:00:00",
       "pieza": "tasa",
-      "asset": "reels/ads-tasa-voz.mp4",
+      "asset": "tiktok-meta/tasa.mp4",
       "copy": "ads-tasa",
-      "historia": "flyers/flyer-tasa-bcv.jpg",
+      "historia": "ig-fb/flyers/flyer-tasa-bcv.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2027-01-18T10:00:00",
       "pieza": "ticket",
-      "asset": "reels/ads-ticket-voz.mp4",
+      "asset": "tiktok-meta/ticket.mp4",
       "copy": "ads-ticket",
       "historia": null,
       "estado": "programado"
@@ -498,7 +498,7 @@
     {
       "fecha": "2027-01-18T18:00:00",
       "pieza": "fiscal",
-      "asset": "reels/ads-fiscal-voz.mp4",
+      "asset": "tiktok-meta/fiscal.mp4",
       "copy": "ads-fiscal",
       "historia": null,
       "estado": "programado"
@@ -506,7 +506,7 @@
     {
       "fecha": "2027-01-19T10:00:00",
       "pieza": "dato-fiado",
-      "asset": "flyers/flyer-dato-fiado.jpg",
+      "asset": "ig-fb/flyers/flyer-dato-fiado.jpg",
       "copy": "dato-fiado",
       "historia": null,
       "estado": "programado"
@@ -514,15 +514,15 @@
     {
       "fecha": "2027-01-19T18:00:00",
       "pieza": "fiados",
-      "asset": "reels/fiados-voz.mp4",
+      "asset": "ig-fb/reels/fiados.mp4",
       "copy": "fiados",
-      "historia": "historias/story-dato-8pm.jpg",
+      "historia": "ig-fb/historias/story-dato-8pm.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2027-01-20T10:00:00",
       "pieza": "dato-cuadre",
-      "asset": "flyers/flyer-dato-cuadre.jpg",
+      "asset": "ig-fb/flyers/flyer-dato-cuadre.jpg",
       "copy": "dato-cuadre",
       "historia": null,
       "estado": "programado"
@@ -530,15 +530,15 @@
     {
       "fecha": "2027-01-20T18:00:00",
       "pieza": "dueño",
-      "asset": "reels/ads-dueno-voz.mp4",
+      "asset": "tiktok-meta/dueno.mp4",
       "copy": "ads-dueno",
-      "historia": "historias/story-dato-cuaderno.jpg",
+      "historia": "ig-fb/historias/story-dato-cuaderno.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2027-01-21T10:00:00",
       "pieza": "dato-igtf",
-      "asset": "flyers/flyer-dato-igtf.jpg",
+      "asset": "ig-fb/flyers/flyer-dato-igtf.jpg",
       "copy": "dato-igtf",
       "historia": null,
       "estado": "programado"
@@ -546,15 +546,15 @@
     {
       "fecha": "2027-01-21T18:00:00",
       "pieza": "igtf",
-      "asset": "reels/ads-igtf-voz.mp4",
+      "asset": "tiktok-meta/igtf.mp4",
       "copy": "ads-igtf",
-      "historia": "historias/story-tip-tasa.jpg",
+      "historia": "ig-fb/historias/story-tip-tasa.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2027-01-22T10:00:00",
       "pieza": "dato-vencidos",
-      "asset": "flyers/flyer-dato-vencidos.jpg",
+      "asset": "ig-fb/flyers/flyer-dato-vencidos.jpg",
       "copy": "dato-vencidos",
       "historia": null,
       "estado": "programado"
@@ -562,15 +562,15 @@
     {
       "fecha": "2027-01-22T18:00:00",
       "pieza": "vencimiento",
-      "asset": "reels/ads-vencimiento-voz.mp4",
+      "asset": "tiktok-meta/vencimiento.mp4",
       "copy": "ads-vencimiento",
-      "historia": "historias/story-encuesta-stock.jpg",
+      "historia": "ig-fb/historias/story-encuesta-stock.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2027-01-23T10:00:00",
       "pieza": "dato-margen",
-      "asset": "flyers/flyer-dato-margen.jpg",
+      "asset": "ig-fb/flyers/flyer-dato-margen.jpg",
       "copy": "dato-margen",
       "historia": null,
       "estado": "programado"
@@ -578,15 +578,15 @@
     {
       "fecha": "2027-01-23T18:00:00",
       "pieza": "precios",
-      "asset": "reels/ads-precios-mente-voz.mp4",
+      "asset": "tiktok-meta/precios-mente.mp4",
       "copy": "ads-precios-mente",
-      "historia": "historias/story-tip-cierre.jpg",
+      "historia": "ig-fb/historias/story-tip-cierre.jpg",
       "estado": "programado"
     },
     {
       "fecha": "2027-01-24T10:00:00",
       "pieza": "dato-precio",
-      "asset": "flyers/flyer-dato-precio.jpg",
+      "asset": "ig-fb/flyers/flyer-dato-precio.jpg",
       "copy": "dato-precio",
       "historia": null,
       "estado": "programado"
@@ -594,9 +594,9 @@
     {
       "fecha": "2027-01-24T18:00:00",
       "pieza": "planes",
-      "asset": "reels/ads-planes-voz.mp4",
+      "asset": "tiktok-meta/planes.mp4",
       "copy": "ads-planes",
-      "historia": "historias/story-demo-ahora.jpg",
+      "historia": "ig-fb/historias/story-demo-ahora.jpg",
       "estado": "programado"
     }
   ]

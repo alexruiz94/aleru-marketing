@@ -3,7 +3,7 @@
 // Uso: node social.mjs [--solo venta-rapida] [--audio pista.mp3] [--sin-clips]
 //      [--duracion 15]   (segundos de escena por pieza, máx = duración del clip)
 // Requiere las apps dev corriendo (tpv :38411, suite :38410, estaciones :38414, hub :38413)
-// Salida: social/reels/{nombre}-reel.mp4 (1080×1920 H.264)
+// Salida: social/fuentes/{nombre}-reel.mp4 (1080×1920 H.264)
 import { chromium } from 'playwright-core';
 import { mkdirSync, readdirSync, renameSync, existsSync, unlinkSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -330,7 +330,7 @@ for (const f of FLYERS) {
 		for (const n of nuevos2) renameSync(`${TEMP}/${n}`, escena);
 
 		// 3) mux — h.264 + audio opcional (escena = d + 4.5s con la end-card al final)
-		const reel = `${OUT}/reels/${f.nombre}-reel.mp4`;
+		const reel = `${OUT}/fuentes/${f.nombre}-reel.mp4`;
 		const durSalida = (d + 4.5).toFixed(2);
 		const pista = audioArg ?? (AUDIOS[f.nombre] ? `social/audio/${AUDIOS[f.nombre]}` : null);
 		const conAudio = pista && existsSync(pista);

@@ -1,7 +1,7 @@
 // Flyers publicitarios — captura pantallas limpias de las apps y las monta
 // en diseños HTML→PNG listos para redes.
 // Uso: node flyers.mjs [--solo venta-rapida] [--sin-shots]
-// Salida: social/flyers/flyer-{nombre}.jpg · shots en social/temp/shots/
+// Salida: social/flyers/flyer-{nombre}.jpg · shots en social/fuentes/shots/
 import { chromium } from 'playwright-core';
 import { mkdirSync, existsSync } from 'node:fs';
 import { APPS, iniciarMedia, interceptar, authInit, paso, flyerHTML } from './lib-social.mjs';
@@ -24,8 +24,8 @@ export async function presentarLinkPublico(p) {
 }
 const OUT = './social';
 const TEMP = `${OUT}/temp`;
-const SHOTS = `${TEMP}/shots`;
-mkdirSync(`${OUT}/flyers`, { recursive: true });
+const SHOTS = `${OUT}/fuentes/shots`;
+mkdirSync(`${OUT}/ig-fb/flyers`, { recursive: true });
 mkdirSync(SHOTS, { recursive: true });
 
 // ---------- pantallas que alimentan los mockups ----------
@@ -655,7 +655,7 @@ for (const nombre of ES_MAIN ? shotsNecesarios : []) {
 for (const f of ES_MAIN ? FLYERS : []) {
 	if (solo && !solo.includes(f.nombre)) continue;
 	const conShot = (f.estilo ?? 'mockup') === 'mockup';
-	const shotPath = `social/temp/shots/${f.shot}.png`;
+	const shotPath = `social/fuentes/shots/${f.shot}.png`;
 	if (conShot && !existsSync(shotPath)) { console.log(`${f.nombre} … SALTADO (falta shot ${f.shot})`); continue; }
 	const nombre = `flyer-${f.nombre}.jpg`;
 	process.stdout.write(`${nombre} … `);
@@ -666,7 +666,7 @@ for (const f of ES_MAIN ? FLYERS : []) {
 		await p.goto(`${base}/p/${f.nombre}`, { waitUntil: 'networkidle' });
 		await p.evaluate(() => document.fonts.ready);
 		await paso(p, 350);
-		await p.screenshot({ path: `${OUT}/flyers/${nombre}`, type: 'jpeg', quality: 92 });
+		await p.screenshot({ path: `${OUT}/ig-fb/flyers/${nombre}`, type: 'jpeg', quality: 92 });
 		await ctx.close();
 		console.log('ok');
 	} catch (e) {

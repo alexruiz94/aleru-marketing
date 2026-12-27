@@ -1,5 +1,5 @@
 // voz.mjs — narración es-VE sobre reels (edge-tts, gratis).
-// Toma social/reels/<slug>-reel.mp4 (fuente muda de reels-ads.mjs) y
+// Toma social/fuentes/<slug>-reel.mp4 (fuente muda de reels-ads.mjs) y
 // genera <slug>-voz.mp4 — el ÚNICO formato publicable: el fuente se
 // elimina tras narrar, ya no existen reels sin voz en el inventario.
 // Requiere: pip install edge-tts · ffmpeg en scripts/tools/ffmpeg.
@@ -86,8 +86,8 @@ const srtTime = (ms) => {
 	return `${h}:${m}:${s},${String(Math.round(ms % 1000)).padStart(3, '0')}`;
 };
 
-const reels = existsSync(`${OUT}/reels`)
-	? (await import('node:fs')).readdirSync(`${OUT}/reels`)
+const reels = existsSync(`${OUT}/fuentes`)
+	? (await import('node:fs')).readdirSync(`${OUT}/fuentes`)
 		.filter((f) => f.endsWith('-reel.mp4') && !f.includes('-voz'))
 		.map((f) => f.replace('-reel.mp4', ''))
 	: [];
@@ -97,8 +97,8 @@ let hechos = 0;
 
 for (const slug of lista) {
 	const voz = vozArg || VOZ_DEF;
-	const src = `${OUT}/reels/${slug}-reel.mp4`;
-	const dest = `${OUT}/reels/${slug}-voz.mp4`;
+	const src = `${OUT}/fuentes/${slug}-reel.mp4`;
+	const dest = `${OUT}/fuentes/${slug}-voz.mp4`;
 	if (!existsSync(src)) { console.log(`· ${slug} — no existe ${src}`); continue; }
 	const guion = guionDe(slug);
 	if (!guion) { console.log(`· ${slug} — sin guion/copy, salto`); continue; }
@@ -166,4 +166,4 @@ for (const slug of lista) {
 		console.error(`✗ ${slug}: ffmpeg falló — ${String(e.stderr ?? e).slice(0, 300)}`);
 	}
 }
-console.log(`\n${hechos} reels narrados → social/reels/*-voz.mp4`);
+console.log(`\n${hechos} reels narrados → social/fuentes/*-voz.mp4`);
