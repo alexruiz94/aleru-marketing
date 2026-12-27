@@ -1,7 +1,7 @@
 # aleru — Tráfico · Enero
 
 objetivo: Tráfico → sitio web
-url: https://aleruapp.com
+url: https://aleruapp.com/empezar
 presupuesto: $5/día CBO · volumen más alto
 fechas: desde 1-ene-2027 (la de diciembre muere 31-dic)
 segmentacion: Venezuela · 25-55 · Advantage+ audience/ubicaciones

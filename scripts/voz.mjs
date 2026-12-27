@@ -17,11 +17,14 @@ const args = process.argv.slice(2);
 const solo = args.includes('--solo') ? args[args.indexOf('--solo') + 1] : null;
 const vozArg = args.includes('--voz') ? args[args.indexOf('--voz') + 1] : null;
 const sinSubs = args.includes('--sin-subs');
+// --sin-cierre: para el formato wrapper del avatar — el cierre "aleru,
+// tu negocio en orden" lo pone social/avatar/cierre-full.mp4 al montar
+const sinCierre = args.includes('--sin-cierre');
 const rate = args.includes('--rate') ? args[args.indexOf('--rate') + 1] : '-8%';
 
-// locutor por defecto: Paola (voz femenina — la de las presentaciones);
-// Sebastian queda disponible vía --voz para piezas puntuales
-const VOZ_DEF = 'es-VE-PaolaNeural';
+// locutor por defecto: Sebastián — la misma voz del avatar (intro/cierre);
+// Paola queda disponible vía --voz para piezas puntuales
+const VOZ_DEF = 'es-VE-SebastianNeural';
 
 // el locutor lee literal lo que ve — normalizar siglas y símbolos al
 // español hablado antes de mandar el texto a edge-tts
@@ -47,6 +50,8 @@ const normalizarParaVoz = (t) => t
 // copy (el gancho) + la 1ª línea del cuerpo — suficiente para reels cortos.
 const GUIONES = {
 	// overrides puntuales cuando el copy no se presta a leerse en voz alta
+	'saldo': 'Paga tu sistema como recargas tu teléfono. Recarga el saldo que quieras — pago móvil o débito inmediato. Se descuenta día a día, sin mensualidad amarrada.',
+	'prueba-gratis': 'Entra con Google, pon el nombre de tu negocio y listo — dos clics. Tienes siete días gratis para verlo funcionar en tu negocio. Sin tarjeta, sin compromiso.'
 };
 
 // cierre de marca — audio aparte, se coloca al FINAL del reel
@@ -113,13 +118,13 @@ for (const slug of lista) {
 	// es corto y el cierre no cabe, se extiende el último frame (tpad)
 	const durV = duracion(src);
 	const dCuerpo = duracion(vozMp3);
-	const dCierre = duracion(cierreMp3);
+	const dCierre = sinCierre ? 0 : duracion(cierreMp3);
 	const iniCuerpo = 500;
 	const iniCierre = Math.max(iniCuerpo + dCuerpo * 1000 + 600, Math.round((durV - dCierre) * 1000) - 400);
-	const padSeg = Math.max(0, (iniCierre + dCierre * 1000 + 300) / 1000 - durV);
+	const padSeg = sinCierre ? 0 : Math.max(0, (iniCierre + dCierre * 1000 + 300) / 1000 - durV);
 
 	// srt unido: cues del cuerpo + cue del cierre en su posición real
-	if (existsSync(vozSrt)) {
+	if (!sinCierre && existsSync(vozSrt)) {
 		const cues = readFileSync(vozSrt, 'utf8').trim().split(/\n\s*\n/).filter(Boolean);
 		const finCierre = iniCierre + dCierre * 1000;
 		cues.push(`${cues.length + 1}\n${srtTime(iniCierre)} --> ${srtTime(finCierre)}\n${CIERRE}`);
@@ -137,8 +142,13 @@ for (const slug of lista) {
 		vf.push(`subtitles='${vozSrt.replace(/\\/g, '/')}':force_style='FontSize=6.5,PrimaryColour=&HFFFFFF,BorderStyle=4,BackColour=&H96000000,Outline=0,Shadow=0,MarginV=38,Alignment=2'`);
 	}
 	const filtros = [`[0:a]apad=whole_dur=${totalSeg.toFixed(2)},volume=0.15[mus]`,
-		`[1:a]adelay=${iniCuerpo}|${iniCuerpo}[cuerpo]`, `[2:a]adelay=${iniCierre}|${iniCierre}[cierre]`];
-	filtros.push('[mus][cuerpo][cierre]amix=inputs=3:duration=first:dropout_transition=2[a]');
+		`[1:a]adelay=${iniCuerpo}|${iniCuerpo}[cuerpo]`];
+	if (sinCierre) {
+		filtros.push('[mus][cuerpo]amix=inputs=2:duration=first:dropout_transition=2[a]');
+	} else {
+		filtros.push(`[2:a]adelay=${iniCierre}|${iniCierre}[cierre]`,
+			'[mus][cuerpo][cierre]amix=inputs=3:duration=first:dropout_transition=2[a]');
+	}
 
 	const cmd = ['-y', '-i', src, '-i', vozMp3, '-i', cierreMp3, '-filter_complex', filtros.join(';')];
 	if (vf.length) {

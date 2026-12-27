@@ -49,6 +49,16 @@ te sigue. La gente llega cuando te ve en audiencias ajenas. Regla:
 
 - **Cadencia fija:** 10am flyer o reel · 12pm historia (IG+FB) ·
   6pm reel (movido de 7pm el 23-dic — pico TikTok 18h según getBestTimeToPostByNetwork). Todas las redes en todos los slots (regla de la casa).
+- **Formato avatar = estándar (27-dic):** todo reel publicable es
+  `<slug>-avatar.mp4` = `avatar/intro-full.mp4` + contenido +
+  `avatar/cierre-full.mp4`, montado por
+  `node scripts/avatar-wrap.mjs <slug|todos>` (entrada
+  `reels/<slug>-voz.mp4`; recorta la cola congelada con freezedetect).
+  **Pauta: solo reels-avatar. Orgánico: flyers + reels-avatar +
+  cómics, con MÁS reels-avatar. TikTok: solo video — nunca estáticos.**
+  Voz de todo: `es-VE-SebastianNeural` (la del avatar; Paola solo vía
+  `--voz` puntual). Para piezas envueltas: `voz.mjs --sin-cierre`
+  (el "aleru, tu negocio en orden" lo canta el cierre del avatar).
 - **La parrilla la programa Devin, no tú.** Metricool tiene servidor
   MCP (`ai.metricool.com/mcp`) gratis en cualquier plan — ya está
   conectado a Devin CLI (OAuth en `~/AppData/Roaming/devin/mcp_config.json`,
@@ -256,12 +266,24 @@ Una campaña, una audiencia, un mensaje. Con $5-7/día se compra
   toma `social/reels/<slug>-reel.mp4` (fuente de reels-ads.mjs) →
   `…-voz.mp4` con narración neural + subtítulos quemados + música al
   15% — **y elimina el fuente mudo: ya no existen reels sin voz**.
-  Voz: `es-VE-PaolaNeural` por defecto (`--voz es-VE-SebastianNeural`
-  para piezas puntuales). Guion del copy normalizado para TTS
-  (Bs→bolívares, $→dólares, BCV→Banco Central de Venezuela) y cierre
-  de marca "aleru, tu negocio en orden" como audio aparte al final —
-  reels cortos se extienden con tpad para que nunca se corte.
-  `--solo`, `--voz`, `--rate` (def. -8%), `--sin-subs`.
+  Voz: `es-VE-SebastianNeural` por defecto — la misma del avatar
+  (Paola queda vía `--voz` para piezas puntuales). Guion del copy
+  normalizado para TTS (Bs→bolívares, $→dólares, BCV→Banco Central de
+  Venezuela) y cierre de marca "aleru, tu negocio en orden" como audio
+  aparte al final — con `--sin-cierre` se omite (formato avatar: lo
+  canta `cierre-full.mp4`). Reels cortos se extienden con tpad.
+  `--solo`, `--voz`, `--rate` (def. -8%), `--sin-subs`, `--sin-cierre`.
+- **`avatar-wrap.mjs` — el reel publicable:** toma `…-voz.mp4` →
+  `…-avatar.mp4` = **portada animada** (`portadas/<slug>.mp4`, si
+  existe) + intro-full + contenido + cierre-full. El corte de cola es
+  `max(freeze visual, fin del audio)` — nunca trunca la narración.
+  `--margen` ajusta el corte.
+- **`avatar-portadas.mjs` — portada única por reel:** escena del dolor
+  con el avatar (nano-banana-3/edit sobre `avatar-3d-uniforme.png`,
+  escenarios y títulos en el script) + marca + título animado →
+  `portadas/<slug>.mp4` (2.4s) + `.png`. `--solo`, `--forzar`,
+  `--solo-video` (rehace el clip sin volver a llamar a fal).
+  **Reel nuevo ⇒ correr primero `avatar-portadas.mjs --solo <slug>`.**
 - **`escenas.mjs` — fondos fotorrealistas con fal.ai** (Flux Schnell,
   ~$0.003/imagen): key en `.env` (`FAL_KEY`, gitignored). Genera
   escenas de bodega/mostrador VE reales que `flyerHTML` usa como

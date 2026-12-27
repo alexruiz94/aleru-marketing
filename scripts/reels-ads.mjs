@@ -299,6 +299,26 @@ const REELS = {
 			{ t: 'split', d: 4.2, titAntes: 'La libreta', pieAntes: 'conteos que nadie vuelve a leer', titAhora: 'Inventario digital', antes: [72, 86, 64], ahora: ['Conteo por lotes', 'Diferencias automáticas', 'Averías registradas'], caption: 'El stock de enero empieza real' },
 			{ t: 'end', d: 3.2 }
 		]
+	},
+	// formato wrapper avatar: SIN escena 'end' — el cierre lo hace
+	// social/avatar/cierre-full.mp4 y la intro la hace intro-full.mp4
+	'saldo': {
+		audio: 'close-up-tech.mp3',
+		escenas: [
+			{ t: 'stat', d: 3.6, nums: ['$5', '$10', '$20'], paso: 0.9, lbl: 'recarga el saldo que quieras' },
+			{ t: 'flash', d: 3.0, items: ['*Pago móvil.*', '*Débito inmediato.*'] },
+			{ t: 'beats', d: 3.4, items: ['Se descuenta día a día', 'Sin mensualidad amarrada', 'Recargas y sigues — sin amarres'] },
+			{ t: 'sim', d: 3.6, sim: 'planes', caption: 'Suscripción o saldo — tú eliges' }
+		]
+	},
+	'prueba-gratis': {
+		audio: 'pop-track-03.mp3',
+		escenas: [
+			{ t: 'flash', d: 3.0, items: ['Entra con *Google.*', 'Nombre del *negocio.*', 'Listo — *2 clics.*'] },
+			{ t: 'sim', d: 3.8, sim: 'cobro', caption: 'Esto es lo que vas a probar — el TPV cobrando' },
+			{ t: 'beats', d: 3.2, items: ['7 días gratis completos', 'Sin tarjeta ni compromiso', 'Tu tienda lista de madrugada'] },
+			{ t: 'stat', d: 3.0, num: '7', pre: 'tienes', lbl: 'días para verlo funcionar en TU negocio' }
+		]
 	}
 };
 
@@ -913,7 +933,9 @@ const ANONUEVO_REEL = `<div style="position:absolute;inset:0;pointer-events:none
 
 function reelHtml(reel) {
 	let t = 0;
-	const partes = reel.escenas.map((e) => {
+	// la escena 'end' (wordmark+CTA) ya no se renderiza — formato avatar:
+	// el cierre lo pone avatar-wrap.mjs con avatar/cierre-full.mp4
+	const partes = reel.escenas.filter((e) => e.t !== 'end').map((e) => {
 		const html = escenaHtml(e, t, t + e.d);
 		t += e.d;
 		return html;

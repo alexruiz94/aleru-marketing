@@ -1,7 +1,9 @@
 # aleru — Retargeting · Conversión
 
 objetivo: Ventas / leads → sitio web
-url: https://aleruapp.com
+url: POR ANUNCIO — ads-planes → /precios · ads-demo → /demo
+  (los eventos de conversión ya están cableados: CompleteRegistration,
+  Lead, InitiateCheckout, Purchase)
 presupuesto: $2-3/día CBO · volumen más alto
 fechas: decidir ~2-5 ene-2027 — solo cuando el pixel `aleru-web` tenga
   ~2 semanas de PageViews y la data lo justifique
@@ -12,3 +14,6 @@ formato: 9:16 Original
 pagador: Alejandro Ruiz
 beneficiario: aleru
 estado: planeada — activar solo con data que lo justifique
+
+Mensaje retargeting: ya nos conocen → empujar el trial
+("gratis 7 días, sin tarjeta, entra con Google") no el precio.

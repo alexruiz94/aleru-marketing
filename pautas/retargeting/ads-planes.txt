@@ -1,13 +1,14 @@
 asset: social/pauta/ads-planes.jpg
+url: https://aleruapp.com/precios
 
 === ANUNCIO ===
 Texto principal:
-Tu negocio completo desde $29 al mes 💚
+Ya viste lo que hace — ahora pruébalo con TU negocio 💚
 
-Bodega, comercio o el negocio entero — ya viste lo que hace. 🎁 Pago anual = 2 meses de regalo.
+7 días gratis, sin tarjeta. Después eliges: suscripción desde $29/mes o saldo por días — pagas con pago móvil.
 
-👉 Mira los planes en aleruapp.com
+👉 Empieza tu prueba en aleruapp.com
 
-Título: Planes desde $29/mes
-Descripción: Anual = 2 meses regalo — empieza con la demo
+Título: Pruébalo gratis 7 días
+Descripción: Suscripción o saldo por días — sin tarjeta
 CTA sugerido: Más información

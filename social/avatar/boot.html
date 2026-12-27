@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+@font-face { font-family:'Outfit'; src:url('../../scripts/fixtures/Outfit-Bold.ttf'); font-weight:700 }
+* { margin:0; padding:0; box-sizing:border-box }
+body { width:1080px; height:1920px; overflow:hidden; background:#0C1F18;
+       font-family:'Outfit',sans-serif; display:flex; align-items:center; justify-content:center }
+#escena { width:1080px; height:1920px; display:flex; flex-direction:column;
+          align-items:center; justify-content:center;
+          background:radial-gradient(ellipse 70% 45% at 50% 46%, rgba(14,159,110,.28), transparent 70%);
+          animation: atravesar .55s cubic-bezier(.55,0,.9,.4) 2.05s forwards }
+#logo { font-size:190px; font-weight:700; color:#fff; letter-spacing:-4px;
+        opacity:0; transform:scale(.9);
+        animation: entrar .6s ease-out .1s forwards, pulso .5s ease-in-out 1.75s }
+#barra { width:340px; height:6px; margin-top:44px; border-radius:3px;
+         background:rgba(255,255,255,.12); overflow:hidden; opacity:0;
+         animation: aparecer .3s ease .45s forwards }
+#barra i { display:block; height:100%; width:0; border-radius:3px;
+           background:linear-gradient(90deg,#0E9F6E,#34d399);
+           box-shadow:0 0 18px rgba(14,159,110,.8);
+           animation: cargar 1.15s cubic-bezier(.3,.7,.4,1) .55s forwards }
+@keyframes entrar   { to { opacity:1; transform:scale(1) } }
+@keyframes aparecer { to { opacity:1 } }
+@keyframes cargar   { to { width:100% } }
+@keyframes pulso    { 50% { text-shadow:0 0 60px rgba(14,159,110,.95), 0 0 120px rgba(14,159,110,.5) } }
+@keyframes atravesar{ to { transform:scale(7); opacity:0 } }
+</style></head>
+<body><div id="escena"><div id="logo">aleru</div><div id="barra"><i></i></div></div></body></html>
