@@ -14,7 +14,7 @@
 // post aparte a las 12:00 solo FB+IG type STORY sin texto.
 //
 // Redes por slot (28-dic): `cal.redes` = defecto [fb, ig, threads]; un slot
-// puede llevar `redes` propio (p. ej. ["tiktok"] para el slot TikTok 19:00).
+// puede llevar `redes` propio (p. ej. ["tiktok"] para el slot TikTok 12:00).
 import { readFileSync, writeFileSync } from 'fs';
 import { resolve } from 'path';
 import { copyUniversal } from './copys.mjs';
@@ -38,9 +38,9 @@ const feedInfo = (slot, text) => {
 		media: assetsDe(slot).map((a) => `${MEDIA_BASE}${a}`),
 		providers: redes.map((n) => ({ network: n })),
 		publicationDate: { dateTime: slot.fecha, timezone: TZ },
-		facebookData: { type: esReel(slot) ? 'REEL' : 'POST' },
-		instagramData: { type: esReel(slot) ? 'REEL' : 'POST', showReelOnFeed: true },
-		threadsData: { type: 'POST' },
+		...(redes.includes('facebook') ? { facebookData: { type: esReel(slot) ? 'REEL' : 'POST' } } : {}),
+		...(redes.includes('instagram') ? { instagramData: { type: esReel(slot) ? 'REEL' : 'POST', showReelOnFeed: true } } : {}),
+		...(redes.includes('threads') ? { threadsData: { type: 'POST' } } : {}),
 		...(redes.includes('tiktok') ? {
 			tiktokData: {
 				privacyOption: 'PUBLIC_TO_EVERYONE',

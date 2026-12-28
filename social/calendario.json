@@ -1,910 +1,910 @@
 {
-  "tz": "America/Caracas",
-  "redes": [
-    "facebook",
-    "instagram",
-    "threads"
-  ],
-  "posts": [
-    {
-      "fecha": "2026-12-20T10:00:00",
-      "pieza": "cuaderno-fiados",
-      "asset": "ig-fb/flyers/flyer-cuaderno-fiados.jpg",
-      "copy": "cuaderno-fiados",
-      "historia": null,
-      "estado": "publicado"
-    },
-    {
-      "fecha": "2026-12-20T18:00:00",
-      "pieza": "senales-sistema",
-      "asset": "tiktok-meta/senales.mp4",
-      "copy": "senales-sistema",
-      "historia": "ig-fb/flyers/flyer-senales-sistema.jpg",
-      "estado": "programado"
-    },
-    {
-      "fecha": "2026-12-21T10:00:00",
-      "pieza": "providencia-93",
-      "asset": "ig-fb/flyers/flyer-providencia-93.jpg",
-      "copy": "providencia-93",
-      "historia": null,
-      "estado": "programado"
-    },
-    {
-      "fecha": "2026-12-21T18:00:00",
-      "pieza": "factura-fiscal",
-      "asset": "ig-fb/reels/factura-fiscal.mp4",
-      "copy": "factura-fiscal",
-      "historia": "ig-fb/historias/story-encuesta-fiados.jpg",
-      "estado": "programado"
-    },
-    {
-      "fecha": "2026-12-22T10:00:00",
-      "pieza": "planes",
-      "asset": "ig-fb/flyers/flyer-planes.jpg",
-      "copy": "planes",
-      "historia": null,
-      "estado": "programado"
-    },
-    {
-      "fecha": "2026-12-22T18:00:00",
-      "pieza": "venta-rapida",
-      "asset": "ig-fb/reels/venta-rapida.mp4",
-      "copy": "venta-rapida",
-      "historia": "ig-fb/historias/story-dato-8pm.jpg",
-      "estado": "programado"
-    },
-    {
-      "fecha": "2026-12-23T10:00:00",
-      "pieza": "errores-cuadre",
-      "asset": "ig-fb/flyers/flyer-errores-cuadre.jpg",
-      "copy": "errores-cuadre",
-      "historia": null,
-      "estado": "programado"
-    },
-    {
-      "fecha": "2026-12-23T18:00:00",
-      "pieza": "cobro-mixto",
-      "asset": "ig-fb/reels/cobro-mixto.mp4",
-      "copy": "cobro-mixto",
-      "historia": "ig-fb/historias/story-pregunta-dolor.jpg",
-      "estado": "programado"
-    },
-    {
-      "fecha": "2026-12-24T10:00:00",
-      "pieza": "navidad-saludo",
-      "asset": "ig-fb/flyers/flyer-navidad-saludo.jpg",
-      "copy": "navidad-saludo",
-      "historia": null,
-      "estado": "programado"
-    },
-    {
-      "fecha": "2026-12-24T14:30:00",
-      "pieza": "ep03-nochebuena",
-      "asset": "comics/ep03-nochebuena/ep03-nochebuena-miniserie.mp4",
-      "copy": "ep03-nochebuena",
-      "historia": null,
-      "estado": "programado"
-    },
-    {
-      "fecha": "2026-12-24T18:00:00",
-      "pieza": "navidad-cierre",
-      "asset": "ig-fb/reels/ads-navidad-cierre.mp4",
-      "copy": "ads-navidad-cierre",
-      "historia": "ig-fb/historias/story-navidad-noche.jpg",
-      "estado": "programado"
-    },
-    {
-      "fecha": "2026-12-25T10:00:00",
-      "pieza": "comanda-cocina",
-      "asset": "ig-fb/reels/comanda-cocina.mp4",
-      "copy": "comanda-cocina",
-      "historia": null,
-      "estado": "programado"
-    },
-    {
-      "fecha": "2026-12-25T15:00:00",
-      "pieza": "comic-cuaderno",
-      "asset": "comics/ep01-el-cuaderno/ep01-el-cuaderno-capitulo.mp4",
-      "copy": "comic-cuaderno",
-      "historia": null,
-      "estado": "programado"
-    },
-    {
-      "fecha": "2026-12-25T18:00:00",
-      "pieza": "link-cobro",
-      "asset": "ig-fb/reels/link-cobro.mp4",
-      "copy": "link-cobro",
-      "historia": "ig-fb/historias/story-encuesta-moneda.jpg",
-      "estado": "programado"
-    },
-    {
-      "fecha": "2026-12-26T10:00:00",
-      "pieza": "cuentas-abiertas",
-      "asset": "ig-fb/reels/cuentas-abiertas.mp4",
-      "copy": "cuentas-abiertas",
-      "historia": null,
-      "estado": "programado"
-    },
-    {
-      "fecha": "2026-12-26T18:00:00",
-      "pieza": "ano-nuevo",
-      "asset": "ig-fb/reels/ads-ano-nuevo.mp4",
-      "copy": "ads-ano-nuevo",
-      "historia": "ig-fb/historias/story-pregunta-fiado.jpg",
-      "estado": "programado"
-    },
-    {
-      "fecha": "2026-12-27T10:00:00",
-      "pieza": "tres-monedas",
-      "asset": "ig-fb/flyers/flyer-tres-monedas.jpg",
-      "copy": "tres-monedas",
-      "historia": null,
-      "estado": "programado"
-    },
-    {
-      "fecha": "2026-12-27T18:00:00",
-      "pieza": "dashboard",
-      "asset": "ig-fb/reels/dashboard.mp4",
-      "copy": "dashboard",
-      "historia": "ig-fb/historias/story-tip-tasa.jpg",
-      "estado": "programado"
-    },
-    {
-      "fecha": "2026-12-28T10:00:00",
-      "pieza": "multimoneda",
-      "asset": "ig-fb/flyers/flyer-multimoneda.jpg",
-      "copy": "multimoneda",
-      "historia": "ig-fb/historias/story-multimoneda.mp4",
-      "estado": "programado"
-    },
-    {
-      "fecha": "2026-12-28T18:00:00",
-      "pieza": "multimoneda",
-      "asset": "ig-fb/reels/multimoneda.mp4",
-      "copy": "multimoneda",
-      "historia": null,
-      "estado": "programado"
-    },
-    {
-      "fecha": "2026-12-28T19:00:00",
-      "pieza": "tt-fiscal",
-      "asset": "tiktok-meta/fiscal.mp4",
-      "copy": "ads-fiscal",
-      "historia": null,
-      "estado": "pendiente",
-      "redes": [
-        "tiktok"
-      ]
-    },
-    {
-      "fecha": "2026-12-29T10:00:00",
-      "pieza": "fiscal",
-      "asset": "ig-fb/flyers/flyer-fiscal.jpg",
-      "copy": "fiscal",
-      "historia": "ig-fb/historias/story-fiscal.mp4",
-      "estado": "programado"
-    },
-    {
-      "fecha": "2026-12-29T18:00:00",
-      "pieza": "fiscal",
-      "asset": "ig-fb/reels/fiscal.mp4",
-      "copy": "fiscal",
-      "historia": null,
-      "estado": "programado"
-    },
-    {
-      "fecha": "2026-12-29T19:00:00",
-      "pieza": "tt-ticket",
-      "asset": "tiktok-meta/ticket.mp4",
-      "copy": "ads-ticket",
-      "historia": null,
-      "estado": "pendiente",
-      "redes": [
-        "tiktok"
-      ]
-    },
-    {
-      "fecha": "2026-12-30T10:00:00",
-      "pieza": "seniat-2026",
-      "asset": "ig-fb/flyers/flyer-seniat-2026.jpg",
-      "copy": "seniat-2026",
-      "historia": "ig-fb/historias/story-seniat-2026.mp4",
-      "estado": "programado"
-    },
-    {
-      "fecha": "2026-12-30T18:00:00",
-      "pieza": "proveedores",
-      "asset": "ig-fb/reels/proveedores.mp4",
-      "copy": "proveedores",
-      "historia": null,
-      "estado": "programado"
-    },
-    {
-      "fecha": "2026-12-30T19:00:00",
-      "pieza": "tt-senales",
-      "asset": "tiktok-meta/senales.mp4",
-      "copy": "ads-senales",
-      "historia": null,
-      "estado": "pendiente",
-      "redes": [
-        "tiktok"
-      ]
-    },
-    {
-      "fecha": "2026-12-31T10:00:00",
-      "pieza": "ano-nuevo-saludo",
-      "asset": "ig-fb/flyers/flyer-ano-nuevo-saludo.jpg",
-      "copy": "ano-nuevo-saludo",
-      "historia": "ig-fb/historias/story-ano-nuevo.jpg",
-      "estado": "programado"
-    },
-    {
-      "fecha": "2026-12-31T18:00:00",
-      "pieza": "ano-nuevo-saludo",
-      "asset": "ig-fb/reels/ano-nuevo-saludo.mp4",
-      "copy": "ano-nuevo-saludo",
-      "historia": null,
-      "estado": "programado"
-    },
-    {
-      "fecha": "2026-12-31T19:00:00",
-      "pieza": "tt-gancho",
-      "asset": "tiktok-meta/gancho.mp4",
-      "copy": "ads-gancho",
-      "historia": null,
-      "estado": "pendiente",
-      "redes": [
-        "tiktok"
-      ]
-    },
-    {
-      "fecha": "2027-01-01T10:00:00",
-      "pieza": "emprende-legal",
-      "asset": "ig-fb/flyers/flyer-emprende-legal.jpg",
-      "copy": "emprende-legal",
-      "historia": "ig-fb/historias/story-demo-ahora.jpg",
-      "estado": "programado"
-    },
-    {
-      "fecha": "2027-01-01T18:00:00",
-      "pieza": "venta-offline",
-      "asset": "ig-fb/reels/venta-offline.mp4",
-      "copy": "venta-offline",
-      "historia": null,
-      "estado": "programado"
-    },
-    {
-      "fecha": "2027-01-01T19:00:00",
-      "pieza": "tt-offline",
-      "asset": "tiktok-meta/offline.mp4",
-      "copy": "ads-offline",
-      "historia": null,
-      "estado": "pendiente",
-      "redes": [
-        "tiktok"
-      ]
-    },
-    {
-      "fecha": "2027-01-02T10:00:00",
-      "pieza": "checklist-pos",
-      "asset": "ig-fb/flyers/flyer-checklist-pos.jpg",
-      "copy": "checklist-pos",
-      "historia": "ig-fb/historias/story-encuesta-mano.jpg",
-      "estado": "programado"
-    },
-    {
-      "fecha": "2027-01-02T18:00:00",
-      "pieza": "comanda-cocina",
-      "asset": "ig-fb/reels/comanda-cocina.mp4",
-      "copy": "comanda-cocina",
-      "historia": null,
-      "estado": "programado"
-    },
-    {
-      "fecha": "2027-01-02T19:00:00",
-      "pieza": "tt-restaurante",
-      "asset": "tiktok-meta/restaurante.mp4",
-      "copy": "ads-restaurante",
-      "historia": null,
-      "estado": "pendiente",
-      "redes": [
-        "tiktok"
-      ]
-    },
-    {
-      "fecha": "2027-01-03T10:00:00",
-      "pieza": "sin-internet",
-      "asset": "ig-fb/flyers/flyer-sin-internet.jpg",
-      "copy": "sin-internet",
-      "historia": "ig-fb/historias/story-sin-internet.mp4",
-      "estado": "programado"
-    },
-    {
-      "fecha": "2027-01-03T18:00:00",
-      "pieza": "sin-internet",
-      "asset": "ig-fb/reels/sin-internet.mp4",
-      "copy": "sin-internet",
-      "historia": null,
-      "estado": "programado"
-    },
-    {
-      "fecha": "2027-01-03T19:00:00",
-      "pieza": "tt-whatsapp",
-      "asset": "tiktok-meta/whatsapp.mp4",
-      "copy": "ads-whatsapp",
-      "historia": null,
-      "estado": "pendiente",
-      "redes": [
-        "tiktok"
-      ]
-    },
-    {
-      "fecha": "2027-01-04T10:00:00",
-      "pieza": "dueño-tiempo",
-      "asset": "ig-fb/flyers/flyer-dueño-tiempo.jpg",
-      "copy": "dueño-tiempo",
-      "historia": "ig-fb/historias/story-encuesta-stock.jpg",
-      "estado": "programado"
-    },
-    {
-      "fecha": "2027-01-04T18:00:00",
-      "pieza": "tasa-bcv",
-      "asset": "ig-fb/reels/tasa-bcv.mp4",
-      "copy": "tasa-bcv",
-      "historia": null,
-      "estado": "programado"
-    },
-    {
-      "fecha": "2027-01-04T19:00:00",
-      "pieza": "tt-tasa",
-      "asset": "tiktok-meta/tasa.mp4",
-      "copy": "ads-tasa",
-      "historia": null,
-      "estado": "pendiente",
-      "redes": [
-        "tiktok"
-      ]
-    },
-    {
-      "fecha": "2027-01-05T10:00:00",
-      "pieza": "vuelta-trabajo",
-      "asset": "ig-fb/flyers/flyer-vuelta-trabajo.jpg",
-      "copy": "vuelta-trabajo",
-      "historia": "ig-fb/historias/story-vuelta-trabajo.mp4",
-      "estado": "programado"
-    },
-    {
-      "fecha": "2027-01-05T18:00:00",
-      "pieza": "venta-rapida",
-      "asset": "ig-fb/reels/venta-rapida.mp4",
-      "copy": "venta-rapida",
-      "historia": null,
-      "estado": "programado"
-    },
-    {
-      "fecha": "2027-01-05T19:00:00",
-      "pieza": "tt-vuelta",
-      "asset": "tiktok-meta/vuelta.mp4",
-      "copy": "ads-vuelta",
-      "historia": null,
-      "estado": "pendiente",
-      "redes": [
-        "tiktok"
-      ]
-    },
-    {
-      "fecha": "2027-01-06T10:00:00",
-      "pieza": "propositos-negocio",
-      "asset": "ig-fb/flyers/flyer-propositos-negocio.jpg",
-      "copy": "propositos-negocio",
-      "historia": "ig-fb/historias/story-propositos-negocio.mp4",
-      "estado": "programado"
-    },
-    {
-      "fecha": "2027-01-06T18:00:00",
-      "pieza": "propositos-negocio",
-      "asset": "ig-fb/reels/propositos-negocio.mp4",
-      "copy": "propositos-negocio",
-      "historia": null,
-      "estado": "programado"
-    },
-    {
-      "fecha": "2027-01-06T19:00:00",
-      "pieza": "tt-dueno",
-      "asset": "tiktok-meta/dueno.mp4",
-      "copy": "ads-dueno",
-      "historia": null,
-      "estado": "pendiente",
-      "redes": [
-        "tiktok"
-      ]
-    },
-    {
-      "fecha": "2027-01-07T10:00:00",
-      "pieza": "cuesta-enero",
-      "asset": "ig-fb/flyers/flyer-cuesta-enero.jpg",
-      "copy": "cuesta-enero",
-      "historia": "ig-fb/historias/story-cuesta-enero.mp4",
-      "estado": "programado"
-    },
-    {
-      "fecha": "2027-01-07T18:00:00",
-      "pieza": "prueba-gratis",
-      "asset": "ig-fb/reels/prueba-gratis.mp4",
-      "copy": "prueba-gratis",
-      "historia": null,
-      "estado": "programado"
-    },
-    {
-      "fecha": "2027-01-07T19:00:00",
-      "pieza": "tt-cuesta-enero",
-      "asset": "tiktok-meta/cuesta-enero.mp4",
-      "copy": "ads-cuesta-enero",
-      "historia": null,
-      "estado": "pendiente",
-      "redes": [
-        "tiktok"
-      ]
-    },
-    {
-      "fecha": "2027-01-08T10:00:00",
-      "pieza": "inventario-enero",
-      "asset": "ig-fb/flyers/flyer-inventario-enero.jpg",
-      "copy": "inventario-enero",
-      "historia": "ig-fb/historias/story-inventario-enero.mp4",
-      "estado": "programado"
-    },
-    {
-      "fecha": "2027-01-08T18:00:00",
-      "pieza": "inventario-enero",
-      "asset": "ig-fb/reels/inventario-enero.mp4",
-      "copy": "inventario-enero",
-      "historia": null,
-      "estado": "programado"
-    },
-    {
-      "fecha": "2027-01-08T19:00:00",
-      "pieza": "tt-vencimiento",
-      "asset": "tiktok-meta/vencimiento.mp4",
-      "copy": "ads-vencimiento",
-      "historia": null,
-      "estado": "pendiente",
-      "redes": [
-        "tiktok"
-      ]
-    },
-    {
-      "fecha": "2027-01-09T10:00:00",
-      "pieza": "hub-bolsillo",
-      "asset": "ig-fb/flyers/flyer-hub-bolsillo.jpg",
-      "copy": "hub-bolsillo",
-      "historia": "ig-fb/historias/story-hub-bolsillo.mp4",
-      "estado": "programado"
-    },
-    {
-      "fecha": "2027-01-09T18:00:00",
-      "pieza": "dashboard",
-      "asset": "ig-fb/reels/dashboard.mp4",
-      "copy": "dashboard",
-      "historia": null,
-      "estado": "programado"
-    },
-    {
-      "fecha": "2027-01-09T19:00:00",
-      "pieza": "tt-undia",
-      "asset": "tiktok-meta/undia.mp4",
-      "copy": "ads-undia",
-      "historia": null,
-      "estado": "pendiente",
-      "redes": [
-        "tiktok"
-      ]
-    },
-    {
-      "fecha": "2027-01-10T10:00:00",
-      "pieza": "precio-abierto",
-      "asset": "ig-fb/flyers/flyer-precio-abierto.jpg",
-      "copy": "precio-abierto",
-      "historia": "ig-fb/historias/story-precio-abierto.mp4",
-      "estado": "programado"
-    },
-    {
-      "fecha": "2027-01-10T18:00:00",
-      "pieza": "precio-abierto",
-      "asset": "ig-fb/reels/precio-abierto.mp4",
-      "copy": "precio-abierto",
-      "historia": null,
-      "estado": "programado"
-    },
-    {
-      "fecha": "2027-01-10T19:00:00",
-      "pieza": "tt-mito",
-      "asset": "tiktok-meta/mito.mp4",
-      "copy": "ads-mito",
-      "historia": null,
-      "estado": "pendiente",
-      "redes": [
-        "tiktok"
-      ]
-    },
-    {
-      "fecha": "2027-01-11T10:00:00",
-      "pieza": "dashboard",
-      "asset": "ig-fb/flyers/flyer-dashboard.jpg",
-      "copy": "dashboard",
-      "historia": "ig-fb/historias/story-dashboard.mp4",
-      "estado": "programado"
-    },
-    {
-      "fecha": "2027-01-11T18:00:00",
-      "pieza": "cuentas-abiertas",
-      "asset": "ig-fb/reels/cuentas-abiertas.mp4",
-      "copy": "cuentas-abiertas",
-      "historia": null,
-      "estado": "programado"
-    },
-    {
-      "fecha": "2027-01-11T19:00:00",
-      "pieza": "tt-velocidad",
-      "asset": "tiktok-meta/velocidad.mp4",
-      "copy": "ads-velocidad",
-      "historia": null,
-      "estado": "pendiente",
-      "redes": [
-        "tiktok"
-      ]
-    },
-    {
-      "fecha": "2027-01-12T10:00:00",
-      "pieza": "fiados",
-      "asset": "ig-fb/flyers/flyer-fiados.jpg",
-      "copy": "fiados",
-      "historia": "ig-fb/historias/story-fiados.mp4",
-      "estado": "programado"
-    },
-    {
-      "fecha": "2027-01-12T18:00:00",
-      "pieza": "fiados",
-      "asset": "ig-fb/reels/fiados.mp4",
-      "copy": "fiados",
-      "historia": null,
-      "estado": "programado"
-    },
-    {
-      "fecha": "2027-01-12T19:00:00",
-      "pieza": "tt-fiados",
-      "asset": "tiktok-meta/fiados.mp4",
-      "copy": "ads-fiados",
-      "historia": null,
-      "estado": "pendiente",
-      "redes": [
-        "tiktok"
-      ]
-    },
-    {
-      "fecha": "2027-01-13T10:00:00",
-      "pieza": "proveedores",
-      "asset": "ig-fb/flyers/flyer-proveedores.jpg",
-      "copy": "proveedores",
-      "historia": "ig-fb/historias/story-proveedores.mp4",
-      "estado": "programado"
-    },
-    {
-      "fecha": "2027-01-13T18:00:00",
-      "pieza": "proveedores",
-      "asset": "ig-fb/reels/proveedores.mp4",
-      "copy": "proveedores",
-      "historia": null,
-      "estado": "programado"
-    },
-    {
-      "fecha": "2027-01-13T19:00:00",
-      "pieza": "tt-compras",
-      "asset": "tiktok-meta/compras.mp4",
-      "copy": "ads-compras",
-      "historia": null,
-      "estado": "pendiente",
-      "redes": [
-        "tiktok"
-      ]
-    },
-    {
-      "fecha": "2027-01-14T10:00:00",
-      "pieza": "venta-offline",
-      "asset": "ig-fb/flyers/flyer-venta-offline.jpg",
-      "copy": "venta-offline",
-      "historia": "ig-fb/historias/story-venta-offline.mp4",
-      "estado": "programado"
-    },
-    {
-      "fecha": "2027-01-14T18:00:00",
-      "pieza": "venta-offline",
-      "asset": "ig-fb/reels/venta-offline.mp4",
-      "copy": "venta-offline",
-      "historia": null,
-      "estado": "programado"
-    },
-    {
-      "fecha": "2027-01-14T19:00:00",
-      "pieza": "tt-demo",
-      "asset": "tiktok-meta/demo.mp4",
-      "copy": "ads-demo",
-      "historia": null,
-      "estado": "pendiente",
-      "redes": [
-        "tiktok"
-      ]
-    },
-    {
-      "fecha": "2027-01-15T10:00:00",
-      "pieza": "precios-mente",
-      "asset": "ig-fb/flyers/flyer-precios-mente.jpg",
-      "copy": "precios-mente",
-      "historia": "ig-fb/historias/story-precios-mente.mp4",
-      "estado": "programado"
-    },
-    {
-      "fecha": "2027-01-15T18:00:00",
-      "pieza": "cuadre-caja",
-      "asset": "ig-fb/reels/cuadre-caja.mp4",
-      "copy": "cuadre-caja",
-      "historia": null,
-      "estado": "programado"
-    },
-    {
-      "fecha": "2027-01-15T19:00:00",
-      "pieza": "tt-precios-mente",
-      "asset": "tiktok-meta/precios-mente.mp4",
-      "copy": "ads-precios-mente",
-      "historia": null,
-      "estado": "pendiente",
-      "redes": [
-        "tiktok"
-      ]
-    },
-    {
-      "fecha": "2027-01-16T10:00:00",
-      "pieza": "comanda-cocina",
-      "asset": "ig-fb/flyers/flyer-comanda-cocina.jpg",
-      "copy": "comanda-cocina",
-      "historia": "ig-fb/historias/story-encuesta-mano.jpg",
-      "estado": "programado"
-    },
-    {
-      "fecha": "2027-01-16T18:00:00",
-      "pieza": "comanda-cocina",
-      "asset": "ig-fb/reels/comanda-cocina.mp4",
-      "copy": "comanda-cocina",
-      "historia": null,
-      "estado": "programado"
-    },
-    {
-      "fecha": "2027-01-16T19:00:00",
-      "pieza": "tt-cedula",
-      "asset": "tiktok-meta/cedula.mp4",
-      "copy": "ads-cedula",
-      "historia": null,
-      "estado": "pendiente",
-      "redes": [
-        "tiktok"
-      ]
-    },
-    {
-      "fecha": "2027-01-17T10:00:00",
-      "pieza": "tasa-bcv",
-      "asset": "ig-fb/flyers/flyer-tasa-bcv.jpg",
-      "copy": "tasa-bcv",
-      "historia": "ig-fb/historias/story-tasa-bcv.mp4",
-      "estado": "programado"
-    },
-    {
-      "fecha": "2027-01-17T18:00:00",
-      "pieza": "tasa-bcv",
-      "asset": "ig-fb/reels/tasa-bcv.mp4",
-      "copy": "tasa-bcv",
-      "historia": null,
-      "estado": "programado"
-    },
-    {
-      "fecha": "2027-01-17T19:00:00",
-      "pieza": "tt-planes",
-      "asset": "tiktok-meta/planes.mp4",
-      "copy": "ads-planes",
-      "historia": null,
-      "estado": "pendiente",
-      "redes": [
-        "tiktok"
-      ]
-    },
-    {
-      "fecha": "2027-01-18T10:00:00",
-      "pieza": "factura-digital",
-      "asset": "ig-fb/flyers/flyer-factura-digital.jpg",
-      "copy": "factura-digital",
-      "historia": "ig-fb/historias/story-factura-digital.mp4",
-      "estado": "programado"
-    },
-    {
-      "fecha": "2027-01-18T18:00:00",
-      "pieza": "factura-fiscal",
-      "asset": "ig-fb/reels/factura-fiscal.mp4",
-      "copy": "factura-fiscal",
-      "historia": null,
-      "estado": "programado"
-    },
-    {
-      "fecha": "2027-01-18T19:00:00",
-      "pieza": "tt-ticket",
-      "asset": "tiktok-meta/ticket.mp4",
-      "copy": "ads-ticket",
-      "historia": null,
-      "estado": "pendiente",
-      "redes": [
-        "tiktok"
-      ]
-    },
-    {
-      "fecha": "2027-01-19T10:00:00",
-      "pieza": "dato-fiado",
-      "asset": "ig-fb/flyers/flyer-dato-fiado.jpg",
-      "copy": "dato-fiado",
-      "historia": "ig-fb/historias/story-dato-8pm.jpg",
-      "estado": "programado"
-    },
-    {
-      "fecha": "2027-01-19T18:00:00",
-      "pieza": "fiados",
-      "asset": "ig-fb/reels/fiados.mp4",
-      "copy": "fiados",
-      "historia": null,
-      "estado": "programado"
-    },
-    {
-      "fecha": "2027-01-19T19:00:00",
-      "pieza": "tt-precio-abierto",
-      "asset": "tiktok-meta/precio-abierto.mp4",
-      "copy": "ads-precio-abierto",
-      "historia": null,
-      "estado": "pendiente",
-      "redes": [
-        "tiktok"
-      ]
-    },
-    {
-      "fecha": "2027-01-20T10:00:00",
-      "pieza": "dato-cuadre",
-      "asset": "ig-fb/flyers/flyer-dato-cuadre.jpg",
-      "copy": "dato-cuadre",
-      "historia": "ig-fb/historias/story-dato-cuaderno.jpg",
-      "estado": "programado"
-    },
-    {
-      "fecha": "2027-01-20T18:00:00",
-      "pieza": "cuadre-caja",
-      "asset": "ig-fb/reels/cuadre-caja.mp4",
-      "copy": "cuadre-caja",
-      "historia": null,
-      "estado": "programado"
-    },
-    {
-      "fecha": "2027-01-20T19:00:00",
-      "pieza": "tt-igtf",
-      "asset": "tiktok-meta/igtf.mp4",
-      "copy": "ads-igtf",
-      "historia": null,
-      "estado": "pendiente",
-      "redes": [
-        "tiktok"
-      ]
-    },
-    {
-      "fecha": "2027-01-21T10:00:00",
-      "pieza": "dato-igtf",
-      "asset": "ig-fb/flyers/flyer-dato-igtf.jpg",
-      "copy": "dato-igtf",
-      "historia": "ig-fb/historias/story-tip-tasa.jpg",
-      "estado": "programado"
-    },
-    {
-      "fecha": "2027-01-21T18:00:00",
-      "pieza": "dato-igtf",
-      "asset": "ig-fb/reels/dato-igtf.mp4",
-      "copy": "dato-igtf",
-      "historia": null,
-      "estado": "programado"
-    },
-    {
-      "fecha": "2027-01-21T19:00:00",
-      "pieza": "tt-tasa",
-      "asset": "tiktok-meta/tasa.mp4",
-      "copy": "ads-tasa",
-      "historia": null,
-      "estado": "pendiente",
-      "redes": [
-        "tiktok"
-      ]
-    },
-    {
-      "fecha": "2027-01-22T10:00:00",
-      "pieza": "dato-vencidos",
-      "asset": "ig-fb/flyers/flyer-dato-vencidos.jpg",
-      "copy": "dato-vencidos",
-      "historia": "ig-fb/historias/story-encuesta-stock.jpg",
-      "estado": "programado"
-    },
-    {
-      "fecha": "2027-01-22T18:00:00",
-      "pieza": "saldo",
-      "asset": "ig-fb/reels/saldo.mp4",
-      "copy": "saldo",
-      "historia": null,
-      "estado": "programado"
-    },
-    {
-      "fecha": "2027-01-22T19:00:00",
-      "pieza": "tt-vencimiento",
-      "asset": "tiktok-meta/vencimiento.mp4",
-      "copy": "ads-vencimiento",
-      "historia": null,
-      "estado": "pendiente",
-      "redes": [
-        "tiktok"
-      ]
-    },
-    {
-      "fecha": "2027-01-23T10:00:00",
-      "pieza": "dato-margen",
-      "asset": "ig-fb/flyers/flyer-dato-margen.jpg",
-      "copy": "dato-margen",
-      "historia": "ig-fb/historias/story-tip-cierre.jpg",
-      "estado": "programado"
-    },
-    {
-      "fecha": "2027-01-23T18:00:00",
-      "pieza": "cuentas-abiertas",
-      "asset": "ig-fb/reels/cuentas-abiertas.mp4",
-      "copy": "cuentas-abiertas",
-      "historia": null,
-      "estado": "programado"
-    },
-    {
-      "fecha": "2027-01-23T19:00:00",
-      "pieza": "tt-mito",
-      "asset": "tiktok-meta/mito.mp4",
-      "copy": "ads-mito",
-      "historia": null,
-      "estado": "pendiente",
-      "redes": [
-        "tiktok"
-      ]
-    },
-    {
-      "fecha": "2027-01-24T10:00:00",
-      "pieza": "dato-precio",
-      "asset": "ig-fb/flyers/flyer-dato-precio.jpg",
-      "copy": "dato-precio",
-      "historia": "ig-fb/historias/story-demo-ahora.jpg",
-      "estado": "programado"
-    },
-    {
-      "fecha": "2027-01-24T18:00:00",
-      "pieza": "link-cobro",
-      "asset": "ig-fb/reels/link-cobro.mp4",
-      "copy": "link-cobro",
-      "historia": null,
-      "estado": "programado"
-    },
-    {
-      "fecha": "2027-01-24T19:00:00",
-      "pieza": "tt-whatsapp",
-      "asset": "tiktok-meta/whatsapp.mp4",
-      "copy": "ads-whatsapp",
-      "historia": null,
-      "estado": "pendiente",
-      "redes": [
-        "tiktok"
-      ]
-    }
-  ]
+ "tz": "America/Caracas",
+ "redes": [
+  "facebook",
+  "instagram",
+  "threads"
+ ],
+ "posts": [
+  {
+   "fecha": "2026-12-20T10:00:00",
+   "pieza": "cuaderno-fiados",
+   "asset": "ig-fb/flyers/flyer-cuaderno-fiados.jpg",
+   "copy": "cuaderno-fiados",
+   "historia": null,
+   "estado": "publicado"
+  },
+  {
+   "fecha": "2026-12-20T18:00:00",
+   "pieza": "senales-sistema",
+   "asset": "tiktok-meta/senales.mp4",
+   "copy": "senales-sistema",
+   "historia": "ig-fb/flyers/flyer-senales-sistema.jpg",
+   "estado": "programado"
+  },
+  {
+   "fecha": "2026-12-21T10:00:00",
+   "pieza": "providencia-93",
+   "asset": "ig-fb/flyers/flyer-providencia-93.jpg",
+   "copy": "providencia-93",
+   "historia": null,
+   "estado": "programado"
+  },
+  {
+   "fecha": "2026-12-21T18:00:00",
+   "pieza": "factura-fiscal",
+   "asset": "ig-fb/reels/factura-fiscal.mp4",
+   "copy": "factura-fiscal",
+   "historia": "ig-fb/historias/story-encuesta-fiados.jpg",
+   "estado": "programado"
+  },
+  {
+   "fecha": "2026-12-22T10:00:00",
+   "pieza": "planes",
+   "asset": "ig-fb/flyers/flyer-planes.jpg",
+   "copy": "planes",
+   "historia": null,
+   "estado": "programado"
+  },
+  {
+   "fecha": "2026-12-22T18:00:00",
+   "pieza": "venta-rapida",
+   "asset": "ig-fb/reels/venta-rapida.mp4",
+   "copy": "venta-rapida",
+   "historia": "ig-fb/historias/story-dato-8pm.jpg",
+   "estado": "programado"
+  },
+  {
+   "fecha": "2026-12-23T10:00:00",
+   "pieza": "errores-cuadre",
+   "asset": "ig-fb/flyers/flyer-errores-cuadre.jpg",
+   "copy": "errores-cuadre",
+   "historia": null,
+   "estado": "programado"
+  },
+  {
+   "fecha": "2026-12-23T18:00:00",
+   "pieza": "cobro-mixto",
+   "asset": "ig-fb/reels/cobro-mixto.mp4",
+   "copy": "cobro-mixto",
+   "historia": "ig-fb/historias/story-pregunta-dolor.jpg",
+   "estado": "programado"
+  },
+  {
+   "fecha": "2026-12-24T10:00:00",
+   "pieza": "navidad-saludo",
+   "asset": "ig-fb/flyers/flyer-navidad-saludo.jpg",
+   "copy": "navidad-saludo",
+   "historia": null,
+   "estado": "programado"
+  },
+  {
+   "fecha": "2026-12-24T14:30:00",
+   "pieza": "ep03-nochebuena",
+   "asset": "comics/ep03-nochebuena/ep03-nochebuena-miniserie.mp4",
+   "copy": "ep03-nochebuena",
+   "historia": null,
+   "estado": "programado"
+  },
+  {
+   "fecha": "2026-12-24T18:00:00",
+   "pieza": "navidad-cierre",
+   "asset": "ig-fb/reels/ads-navidad-cierre.mp4",
+   "copy": "ads-navidad-cierre",
+   "historia": "ig-fb/historias/story-navidad-noche.jpg",
+   "estado": "programado"
+  },
+  {
+   "fecha": "2026-12-25T10:00:00",
+   "pieza": "comanda-cocina",
+   "asset": "ig-fb/reels/comanda-cocina.mp4",
+   "copy": "comanda-cocina",
+   "historia": null,
+   "estado": "programado"
+  },
+  {
+   "fecha": "2026-12-25T15:00:00",
+   "pieza": "comic-cuaderno",
+   "asset": "comics/ep01-el-cuaderno/ep01-el-cuaderno-capitulo.mp4",
+   "copy": "comic-cuaderno",
+   "historia": null,
+   "estado": "programado"
+  },
+  {
+   "fecha": "2026-12-25T18:00:00",
+   "pieza": "link-cobro",
+   "asset": "ig-fb/reels/link-cobro.mp4",
+   "copy": "link-cobro",
+   "historia": "ig-fb/historias/story-encuesta-moneda.jpg",
+   "estado": "programado"
+  },
+  {
+   "fecha": "2026-12-26T10:00:00",
+   "pieza": "cuentas-abiertas",
+   "asset": "ig-fb/reels/cuentas-abiertas.mp4",
+   "copy": "cuentas-abiertas",
+   "historia": null,
+   "estado": "programado"
+  },
+  {
+   "fecha": "2026-12-26T18:00:00",
+   "pieza": "ano-nuevo",
+   "asset": "ig-fb/reels/ads-ano-nuevo.mp4",
+   "copy": "ads-ano-nuevo",
+   "historia": "ig-fb/historias/story-pregunta-fiado.jpg",
+   "estado": "programado"
+  },
+  {
+   "fecha": "2026-12-27T10:00:00",
+   "pieza": "tres-monedas",
+   "asset": "ig-fb/flyers/flyer-tres-monedas.jpg",
+   "copy": "tres-monedas",
+   "historia": null,
+   "estado": "programado"
+  },
+  {
+   "fecha": "2026-12-27T18:00:00",
+   "pieza": "dashboard",
+   "asset": "ig-fb/reels/dashboard.mp4",
+   "copy": "dashboard",
+   "historia": "ig-fb/historias/story-tip-tasa.jpg",
+   "estado": "programado"
+  },
+  {
+   "fecha": "2026-12-28T10:00:00",
+   "pieza": "multimoneda",
+   "asset": "ig-fb/flyers/flyer-multimoneda.jpg",
+   "copy": "multimoneda",
+   "historia": "ig-fb/historias/story-multimoneda.mp4",
+   "estado": "programado"
+  },
+  {
+   "fecha": "2026-12-28T18:00:00",
+   "pieza": "multimoneda",
+   "asset": "ig-fb/reels/multimoneda.mp4",
+   "copy": "multimoneda",
+   "historia": null,
+   "estado": "programado"
+  },
+  {
+   "fecha": "2026-12-28T12:00:00",
+   "pieza": "tt-fiscal",
+   "asset": "tiktok-meta/fiscal.mp4",
+   "copy": "ads-fiscal",
+   "historia": null,
+   "estado": "programado",
+   "redes": [
+    "tiktok"
+   ]
+  },
+  {
+   "fecha": "2026-12-29T10:00:00",
+   "pieza": "fiscal",
+   "asset": "ig-fb/flyers/flyer-fiscal.jpg",
+   "copy": "fiscal",
+   "historia": "ig-fb/historias/story-fiscal.mp4",
+   "estado": "programado"
+  },
+  {
+   "fecha": "2026-12-29T18:00:00",
+   "pieza": "fiscal",
+   "asset": "ig-fb/reels/fiscal.mp4",
+   "copy": "fiscal",
+   "historia": null,
+   "estado": "programado"
+  },
+  {
+   "fecha": "2026-12-29T12:00:00",
+   "pieza": "tt-ticket",
+   "asset": "tiktok-meta/ticket.mp4",
+   "copy": "ads-ticket",
+   "historia": null,
+   "estado": "programado",
+   "redes": [
+    "tiktok"
+   ]
+  },
+  {
+   "fecha": "2026-12-30T10:00:00",
+   "pieza": "seniat-2026",
+   "asset": "ig-fb/flyers/flyer-seniat-2026.jpg",
+   "copy": "seniat-2026",
+   "historia": "ig-fb/historias/story-seniat-2026.mp4",
+   "estado": "programado"
+  },
+  {
+   "fecha": "2026-12-30T18:00:00",
+   "pieza": "proveedores",
+   "asset": "ig-fb/reels/proveedores.mp4",
+   "copy": "proveedores",
+   "historia": null,
+   "estado": "programado"
+  },
+  {
+   "fecha": "2026-12-30T12:00:00",
+   "pieza": "tt-senales",
+   "asset": "tiktok-meta/senales.mp4",
+   "copy": "ads-senales",
+   "historia": null,
+   "estado": "programado",
+   "redes": [
+    "tiktok"
+   ]
+  },
+  {
+   "fecha": "2026-12-31T10:00:00",
+   "pieza": "ano-nuevo-saludo",
+   "asset": "ig-fb/flyers/flyer-ano-nuevo-saludo.jpg",
+   "copy": "ano-nuevo-saludo",
+   "historia": "ig-fb/historias/story-ano-nuevo.jpg",
+   "estado": "programado"
+  },
+  {
+   "fecha": "2026-12-31T18:00:00",
+   "pieza": "ano-nuevo-saludo",
+   "asset": "ig-fb/reels/ano-nuevo-saludo.mp4",
+   "copy": "ano-nuevo-saludo",
+   "historia": null,
+   "estado": "programado"
+  },
+  {
+   "fecha": "2026-12-31T12:00:00",
+   "pieza": "tt-gancho",
+   "asset": "tiktok-meta/gancho.mp4",
+   "copy": "ads-gancho",
+   "historia": null,
+   "estado": "programado",
+   "redes": [
+    "tiktok"
+   ]
+  },
+  {
+   "fecha": "2027-01-01T10:00:00",
+   "pieza": "emprende-legal",
+   "asset": "ig-fb/flyers/flyer-emprende-legal.jpg",
+   "copy": "emprende-legal",
+   "historia": "ig-fb/historias/story-demo-ahora.jpg",
+   "estado": "programado"
+  },
+  {
+   "fecha": "2027-01-01T18:00:00",
+   "pieza": "venta-offline",
+   "asset": "ig-fb/reels/venta-offline.mp4",
+   "copy": "venta-offline",
+   "historia": null,
+   "estado": "programado"
+  },
+  {
+   "fecha": "2027-01-01T12:00:00",
+   "pieza": "tt-offline",
+   "asset": "tiktok-meta/offline.mp4",
+   "copy": "ads-offline",
+   "historia": null,
+   "estado": "programado",
+   "redes": [
+    "tiktok"
+   ]
+  },
+  {
+   "fecha": "2027-01-02T10:00:00",
+   "pieza": "checklist-pos",
+   "asset": "ig-fb/flyers/flyer-checklist-pos.jpg",
+   "copy": "checklist-pos",
+   "historia": "ig-fb/historias/story-encuesta-mano.jpg",
+   "estado": "programado"
+  },
+  {
+   "fecha": "2027-01-02T18:00:00",
+   "pieza": "comanda-cocina",
+   "asset": "ig-fb/reels/comanda-cocina.mp4",
+   "copy": "comanda-cocina",
+   "historia": null,
+   "estado": "programado"
+  },
+  {
+   "fecha": "2027-01-02T12:00:00",
+   "pieza": "tt-restaurante",
+   "asset": "tiktok-meta/restaurante.mp4",
+   "copy": "ads-restaurante",
+   "historia": null,
+   "estado": "programado",
+   "redes": [
+    "tiktok"
+   ]
+  },
+  {
+   "fecha": "2027-01-03T10:00:00",
+   "pieza": "sin-internet",
+   "asset": "ig-fb/flyers/flyer-sin-internet.jpg",
+   "copy": "sin-internet",
+   "historia": "ig-fb/historias/story-sin-internet.mp4",
+   "estado": "programado"
+  },
+  {
+   "fecha": "2027-01-03T18:00:00",
+   "pieza": "sin-internet",
+   "asset": "ig-fb/reels/sin-internet.mp4",
+   "copy": "sin-internet",
+   "historia": null,
+   "estado": "programado"
+  },
+  {
+   "fecha": "2027-01-03T12:00:00",
+   "pieza": "tt-whatsapp",
+   "asset": "tiktok-meta/whatsapp.mp4",
+   "copy": "ads-whatsapp",
+   "historia": null,
+   "estado": "programado",
+   "redes": [
+    "tiktok"
+   ]
+  },
+  {
+   "fecha": "2027-01-04T10:00:00",
+   "pieza": "dueño-tiempo",
+   "asset": "ig-fb/flyers/flyer-dueño-tiempo.jpg",
+   "copy": "dueño-tiempo",
+   "historia": "ig-fb/historias/story-encuesta-stock.jpg",
+   "estado": "programado"
+  },
+  {
+   "fecha": "2027-01-04T18:00:00",
+   "pieza": "tasa-bcv",
+   "asset": "ig-fb/reels/tasa-bcv.mp4",
+   "copy": "tasa-bcv",
+   "historia": null,
+   "estado": "programado"
+  },
+  {
+   "fecha": "2027-01-04T12:00:00",
+   "pieza": "tt-tasa",
+   "asset": "tiktok-meta/tasa.mp4",
+   "copy": "ads-tasa",
+   "historia": null,
+   "estado": "programado",
+   "redes": [
+    "tiktok"
+   ]
+  },
+  {
+   "fecha": "2027-01-05T10:00:00",
+   "pieza": "vuelta-trabajo",
+   "asset": "ig-fb/flyers/flyer-vuelta-trabajo.jpg",
+   "copy": "vuelta-trabajo",
+   "historia": "ig-fb/historias/story-vuelta-trabajo.mp4",
+   "estado": "programado"
+  },
+  {
+   "fecha": "2027-01-05T18:00:00",
+   "pieza": "venta-rapida",
+   "asset": "ig-fb/reels/venta-rapida.mp4",
+   "copy": "venta-rapida",
+   "historia": null,
+   "estado": "programado"
+  },
+  {
+   "fecha": "2027-01-05T12:00:00",
+   "pieza": "tt-vuelta",
+   "asset": "tiktok-meta/vuelta.mp4",
+   "copy": "ads-vuelta",
+   "historia": null,
+   "estado": "programado",
+   "redes": [
+    "tiktok"
+   ]
+  },
+  {
+   "fecha": "2027-01-06T10:00:00",
+   "pieza": "propositos-negocio",
+   "asset": "ig-fb/flyers/flyer-propositos-negocio.jpg",
+   "copy": "propositos-negocio",
+   "historia": "ig-fb/historias/story-propositos-negocio.mp4",
+   "estado": "programado"
+  },
+  {
+   "fecha": "2027-01-06T18:00:00",
+   "pieza": "propositos-negocio",
+   "asset": "ig-fb/reels/propositos-negocio.mp4",
+   "copy": "propositos-negocio",
+   "historia": null,
+   "estado": "programado"
+  },
+  {
+   "fecha": "2027-01-06T12:00:00",
+   "pieza": "tt-dueno",
+   "asset": "tiktok-meta/dueno.mp4",
+   "copy": "ads-dueno",
+   "historia": null,
+   "estado": "programado",
+   "redes": [
+    "tiktok"
+   ]
+  },
+  {
+   "fecha": "2027-01-07T10:00:00",
+   "pieza": "cuesta-enero",
+   "asset": "ig-fb/flyers/flyer-cuesta-enero.jpg",
+   "copy": "cuesta-enero",
+   "historia": "ig-fb/historias/story-cuesta-enero.mp4",
+   "estado": "programado"
+  },
+  {
+   "fecha": "2027-01-07T18:00:00",
+   "pieza": "prueba-gratis",
+   "asset": "ig-fb/reels/prueba-gratis.mp4",
+   "copy": "prueba-gratis",
+   "historia": null,
+   "estado": "programado"
+  },
+  {
+   "fecha": "2027-01-07T12:00:00",
+   "pieza": "tt-cuesta-enero",
+   "asset": "tiktok-meta/cuesta-enero.mp4",
+   "copy": "ads-cuesta-enero",
+   "historia": null,
+   "estado": "programado",
+   "redes": [
+    "tiktok"
+   ]
+  },
+  {
+   "fecha": "2027-01-08T10:00:00",
+   "pieza": "inventario-enero",
+   "asset": "ig-fb/flyers/flyer-inventario-enero.jpg",
+   "copy": "inventario-enero",
+   "historia": "ig-fb/historias/story-inventario-enero.mp4",
+   "estado": "programado"
+  },
+  {
+   "fecha": "2027-01-08T18:00:00",
+   "pieza": "inventario-enero",
+   "asset": "ig-fb/reels/inventario-enero.mp4",
+   "copy": "inventario-enero",
+   "historia": null,
+   "estado": "programado"
+  },
+  {
+   "fecha": "2027-01-08T12:00:00",
+   "pieza": "tt-vencimiento",
+   "asset": "tiktok-meta/vencimiento.mp4",
+   "copy": "ads-vencimiento",
+   "historia": null,
+   "estado": "programado",
+   "redes": [
+    "tiktok"
+   ]
+  },
+  {
+   "fecha": "2027-01-09T10:00:00",
+   "pieza": "hub-bolsillo",
+   "asset": "ig-fb/flyers/flyer-hub-bolsillo.jpg",
+   "copy": "hub-bolsillo",
+   "historia": "ig-fb/historias/story-hub-bolsillo.mp4",
+   "estado": "programado"
+  },
+  {
+   "fecha": "2027-01-09T18:00:00",
+   "pieza": "dashboard",
+   "asset": "ig-fb/reels/dashboard.mp4",
+   "copy": "dashboard",
+   "historia": null,
+   "estado": "programado"
+  },
+  {
+   "fecha": "2027-01-09T12:00:00",
+   "pieza": "tt-undia",
+   "asset": "tiktok-meta/undia.mp4",
+   "copy": "ads-undia",
+   "historia": null,
+   "estado": "programado",
+   "redes": [
+    "tiktok"
+   ]
+  },
+  {
+   "fecha": "2027-01-10T10:00:00",
+   "pieza": "precio-abierto",
+   "asset": "ig-fb/flyers/flyer-precio-abierto.jpg",
+   "copy": "precio-abierto",
+   "historia": "ig-fb/historias/story-precio-abierto.mp4",
+   "estado": "programado"
+  },
+  {
+   "fecha": "2027-01-10T18:00:00",
+   "pieza": "precio-abierto",
+   "asset": "ig-fb/reels/precio-abierto.mp4",
+   "copy": "precio-abierto",
+   "historia": null,
+   "estado": "programado"
+  },
+  {
+   "fecha": "2027-01-10T12:00:00",
+   "pieza": "tt-mito",
+   "asset": "tiktok-meta/mito.mp4",
+   "copy": "ads-mito",
+   "historia": null,
+   "estado": "programado",
+   "redes": [
+    "tiktok"
+   ]
+  },
+  {
+   "fecha": "2027-01-11T10:00:00",
+   "pieza": "dashboard",
+   "asset": "ig-fb/flyers/flyer-dashboard.jpg",
+   "copy": "dashboard",
+   "historia": "ig-fb/historias/story-dashboard.mp4",
+   "estado": "programado"
+  },
+  {
+   "fecha": "2027-01-11T18:00:00",
+   "pieza": "cuentas-abiertas",
+   "asset": "ig-fb/reels/cuentas-abiertas.mp4",
+   "copy": "cuentas-abiertas",
+   "historia": null,
+   "estado": "programado"
+  },
+  {
+   "fecha": "2027-01-11T12:00:00",
+   "pieza": "tt-velocidad",
+   "asset": "tiktok-meta/velocidad.mp4",
+   "copy": "ads-velocidad",
+   "historia": null,
+   "estado": "programado",
+   "redes": [
+    "tiktok"
+   ]
+  },
+  {
+   "fecha": "2027-01-12T10:00:00",
+   "pieza": "fiados",
+   "asset": "ig-fb/flyers/flyer-fiados.jpg",
+   "copy": "fiados",
+   "historia": "ig-fb/historias/story-fiados.mp4",
+   "estado": "programado"
+  },
+  {
+   "fecha": "2027-01-12T18:00:00",
+   "pieza": "fiados",
+   "asset": "ig-fb/reels/fiados.mp4",
+   "copy": "fiados",
+   "historia": null,
+   "estado": "programado"
+  },
+  {
+   "fecha": "2027-01-12T12:00:00",
+   "pieza": "tt-fiados",
+   "asset": "tiktok-meta/fiados.mp4",
+   "copy": "ads-fiados",
+   "historia": null,
+   "estado": "programado",
+   "redes": [
+    "tiktok"
+   ]
+  },
+  {
+   "fecha": "2027-01-13T10:00:00",
+   "pieza": "proveedores",
+   "asset": "ig-fb/flyers/flyer-proveedores.jpg",
+   "copy": "proveedores",
+   "historia": "ig-fb/historias/story-proveedores.mp4",
+   "estado": "programado"
+  },
+  {
+   "fecha": "2027-01-13T18:00:00",
+   "pieza": "proveedores",
+   "asset": "ig-fb/reels/proveedores.mp4",
+   "copy": "proveedores",
+   "historia": null,
+   "estado": "programado"
+  },
+  {
+   "fecha": "2027-01-13T12:00:00",
+   "pieza": "tt-compras",
+   "asset": "tiktok-meta/compras.mp4",
+   "copy": "ads-compras",
+   "historia": null,
+   "estado": "programado",
+   "redes": [
+    "tiktok"
+   ]
+  },
+  {
+   "fecha": "2027-01-14T10:00:00",
+   "pieza": "venta-offline",
+   "asset": "ig-fb/flyers/flyer-venta-offline.jpg",
+   "copy": "venta-offline",
+   "historia": "ig-fb/historias/story-venta-offline.mp4",
+   "estado": "programado"
+  },
+  {
+   "fecha": "2027-01-14T18:00:00",
+   "pieza": "venta-offline",
+   "asset": "ig-fb/reels/venta-offline.mp4",
+   "copy": "venta-offline",
+   "historia": null,
+   "estado": "programado"
+  },
+  {
+   "fecha": "2027-01-14T12:00:00",
+   "pieza": "tt-demo",
+   "asset": "tiktok-meta/demo.mp4",
+   "copy": "ads-demo",
+   "historia": null,
+   "estado": "programado",
+   "redes": [
+    "tiktok"
+   ]
+  },
+  {
+   "fecha": "2027-01-15T10:00:00",
+   "pieza": "precios-mente",
+   "asset": "ig-fb/flyers/flyer-precios-mente.jpg",
+   "copy": "precios-mente",
+   "historia": "ig-fb/historias/story-precios-mente.mp4",
+   "estado": "programado"
+  },
+  {
+   "fecha": "2027-01-15T18:00:00",
+   "pieza": "cuadre-caja",
+   "asset": "ig-fb/reels/cuadre-caja.mp4",
+   "copy": "cuadre-caja",
+   "historia": null,
+   "estado": "programado"
+  },
+  {
+   "fecha": "2027-01-15T12:00:00",
+   "pieza": "tt-precios-mente",
+   "asset": "tiktok-meta/precios-mente.mp4",
+   "copy": "ads-precios-mente",
+   "historia": null,
+   "estado": "programado",
+   "redes": [
+    "tiktok"
+   ]
+  },
+  {
+   "fecha": "2027-01-16T10:00:00",
+   "pieza": "comanda-cocina",
+   "asset": "ig-fb/flyers/flyer-comanda-cocina.jpg",
+   "copy": "comanda-cocina",
+   "historia": "ig-fb/historias/story-encuesta-mano.jpg",
+   "estado": "programado"
+  },
+  {
+   "fecha": "2027-01-16T18:00:00",
+   "pieza": "comanda-cocina",
+   "asset": "ig-fb/reels/comanda-cocina.mp4",
+   "copy": "comanda-cocina",
+   "historia": null,
+   "estado": "programado"
+  },
+  {
+   "fecha": "2027-01-16T12:00:00",
+   "pieza": "tt-cedula",
+   "asset": "tiktok-meta/cedula.mp4",
+   "copy": "ads-cedula",
+   "historia": null,
+   "estado": "programado",
+   "redes": [
+    "tiktok"
+   ]
+  },
+  {
+   "fecha": "2027-01-17T10:00:00",
+   "pieza": "tasa-bcv",
+   "asset": "ig-fb/flyers/flyer-tasa-bcv.jpg",
+   "copy": "tasa-bcv",
+   "historia": "ig-fb/historias/story-tasa-bcv.mp4",
+   "estado": "programado"
+  },
+  {
+   "fecha": "2027-01-17T18:00:00",
+   "pieza": "tasa-bcv",
+   "asset": "ig-fb/reels/tasa-bcv.mp4",
+   "copy": "tasa-bcv",
+   "historia": null,
+   "estado": "programado"
+  },
+  {
+   "fecha": "2027-01-17T12:00:00",
+   "pieza": "tt-planes",
+   "asset": "tiktok-meta/planes.mp4",
+   "copy": "ads-planes",
+   "historia": null,
+   "estado": "programado",
+   "redes": [
+    "tiktok"
+   ]
+  },
+  {
+   "fecha": "2027-01-18T10:00:00",
+   "pieza": "factura-digital",
+   "asset": "ig-fb/flyers/flyer-factura-digital.jpg",
+   "copy": "factura-digital",
+   "historia": "ig-fb/historias/story-factura-digital.mp4",
+   "estado": "programado"
+  },
+  {
+   "fecha": "2027-01-18T18:00:00",
+   "pieza": "factura-fiscal",
+   "asset": "ig-fb/reels/factura-fiscal.mp4",
+   "copy": "factura-fiscal",
+   "historia": null,
+   "estado": "programado"
+  },
+  {
+   "fecha": "2027-01-18T12:00:00",
+   "pieza": "tt-ticket",
+   "asset": "tiktok-meta/ticket.mp4",
+   "copy": "ads-ticket",
+   "historia": null,
+   "estado": "programado",
+   "redes": [
+    "tiktok"
+   ]
+  },
+  {
+   "fecha": "2027-01-19T10:00:00",
+   "pieza": "dato-fiado",
+   "asset": "ig-fb/flyers/flyer-dato-fiado.jpg",
+   "copy": "dato-fiado",
+   "historia": "ig-fb/historias/story-dato-8pm.jpg",
+   "estado": "programado"
+  },
+  {
+   "fecha": "2027-01-19T18:00:00",
+   "pieza": "fiados",
+   "asset": "ig-fb/reels/fiados.mp4",
+   "copy": "fiados",
+   "historia": null,
+   "estado": "programado"
+  },
+  {
+   "fecha": "2027-01-19T12:00:00",
+   "pieza": "tt-precio-abierto",
+   "asset": "tiktok-meta/precio-abierto.mp4",
+   "copy": "ads-precio-abierto",
+   "historia": null,
+   "estado": "programado",
+   "redes": [
+    "tiktok"
+   ]
+  },
+  {
+   "fecha": "2027-01-20T10:00:00",
+   "pieza": "dato-cuadre",
+   "asset": "ig-fb/flyers/flyer-dato-cuadre.jpg",
+   "copy": "dato-cuadre",
+   "historia": "ig-fb/historias/story-dato-cuaderno.jpg",
+   "estado": "programado"
+  },
+  {
+   "fecha": "2027-01-20T18:00:00",
+   "pieza": "cuadre-caja",
+   "asset": "ig-fb/reels/cuadre-caja.mp4",
+   "copy": "cuadre-caja",
+   "historia": null,
+   "estado": "programado"
+  },
+  {
+   "fecha": "2027-01-20T12:00:00",
+   "pieza": "tt-igtf",
+   "asset": "tiktok-meta/igtf.mp4",
+   "copy": "ads-igtf",
+   "historia": null,
+   "estado": "programado",
+   "redes": [
+    "tiktok"
+   ]
+  },
+  {
+   "fecha": "2027-01-21T10:00:00",
+   "pieza": "dato-igtf",
+   "asset": "ig-fb/flyers/flyer-dato-igtf.jpg",
+   "copy": "dato-igtf",
+   "historia": "ig-fb/historias/story-tip-tasa.jpg",
+   "estado": "programado"
+  },
+  {
+   "fecha": "2027-01-21T18:00:00",
+   "pieza": "dato-igtf",
+   "asset": "ig-fb/reels/dato-igtf.mp4",
+   "copy": "dato-igtf",
+   "historia": null,
+   "estado": "programado"
+  },
+  {
+   "fecha": "2027-01-21T12:00:00",
+   "pieza": "tt-tasa",
+   "asset": "tiktok-meta/tasa.mp4",
+   "copy": "ads-tasa",
+   "historia": null,
+   "estado": "programado",
+   "redes": [
+    "tiktok"
+   ]
+  },
+  {
+   "fecha": "2027-01-22T10:00:00",
+   "pieza": "dato-vencidos",
+   "asset": "ig-fb/flyers/flyer-dato-vencidos.jpg",
+   "copy": "dato-vencidos",
+   "historia": "ig-fb/historias/story-encuesta-stock.jpg",
+   "estado": "programado"
+  },
+  {
+   "fecha": "2027-01-22T18:00:00",
+   "pieza": "saldo",
+   "asset": "ig-fb/reels/saldo.mp4",
+   "copy": "saldo",
+   "historia": null,
+   "estado": "programado"
+  },
+  {
+   "fecha": "2027-01-22T12:00:00",
+   "pieza": "tt-vencimiento",
+   "asset": "tiktok-meta/vencimiento.mp4",
+   "copy": "ads-vencimiento",
+   "historia": null,
+   "estado": "programado",
+   "redes": [
+    "tiktok"
+   ]
+  },
+  {
+   "fecha": "2027-01-23T10:00:00",
+   "pieza": "dato-margen",
+   "asset": "ig-fb/flyers/flyer-dato-margen.jpg",
+   "copy": "dato-margen",
+   "historia": "ig-fb/historias/story-tip-cierre.jpg",
+   "estado": "programado"
+  },
+  {
+   "fecha": "2027-01-23T18:00:00",
+   "pieza": "cuentas-abiertas",
+   "asset": "ig-fb/reels/cuentas-abiertas.mp4",
+   "copy": "cuentas-abiertas",
+   "historia": null,
+   "estado": "programado"
+  },
+  {
+   "fecha": "2027-01-23T12:00:00",
+   "pieza": "tt-mito",
+   "asset": "tiktok-meta/mito.mp4",
+   "copy": "ads-mito",
+   "historia": null,
+   "estado": "programado",
+   "redes": [
+    "tiktok"
+   ]
+  },
+  {
+   "fecha": "2027-01-24T10:00:00",
+   "pieza": "dato-precio",
+   "asset": "ig-fb/flyers/flyer-dato-precio.jpg",
+   "copy": "dato-precio",
+   "historia": "ig-fb/historias/story-demo-ahora.jpg",
+   "estado": "programado"
+  },
+  {
+   "fecha": "2027-01-24T18:00:00",
+   "pieza": "link-cobro",
+   "asset": "ig-fb/reels/link-cobro.mp4",
+   "copy": "link-cobro",
+   "historia": null,
+   "estado": "programado"
+  },
+  {
+   "fecha": "2027-01-24T12:00:00",
+   "pieza": "tt-whatsapp",
+   "asset": "tiktok-meta/whatsapp.mp4",
+   "copy": "ads-whatsapp",
+   "historia": null,
+   "estado": "programado",
+   "redes": [
+    "tiktok"
+   ]
+  }
+ ]
 }

@@ -51,13 +51,13 @@ te sigue. La gente llega cuando te ve en audiencias ajenas. Regla:
   todas las redes. Cada día hay **dos publicaciones**:
   - `18:00` → **IG + FB + Threads** (un solo post multi-red, asset
     de `ig-fb/`)
-  - `19:00` → **TikTok solo** (siempre +1h, asset de
-    `tiktok-meta/` — reel avatar)
-  - `12:00` → **historia animada** (solo IG + FB, type STORY, mp4)
+  - `12:00` → **TikTok solo** (asset de `tiktok-meta/` — reel
+    avatar) + **historia animada** (solo IG + FB, type STORY, mp4) —
+    misma hora, redes distintas
   - Slots de 10am (flyer/documento o reel) también solo IG+FB+Threads.
   En `calendario.json` cada slot puede llevar `redes` (defecto
   `facebook,instagram,threads`); el slot de TikTok lleva
-  `redes:["tiktok"]` y fecha 1h después.
+  `redes:["tiktok"]` y fecha a las 12:00.
 - **Formatos por canal — qué es cada pieza (27-dic):**
   - **Flyer/documento** (`ig-fb/flyers/*.jpg`, 1080×1350): póster
     corporativo oscuro — `documentoHTML` en `lib-social.mjs`. Ink
@@ -113,7 +113,7 @@ te sigue. La gente llega cuando te ve en audiencias ajenas. Regla:
   `America/Caracas`, TikTok exige `tiktokData.title` (primera línea
   del copy), historias = solo FB+IG type STORY, reels = REEL en
   FB/IG + POST con video en Threads; el post de TikTok va aparte
-  (slot propio +1h, `providers:[{network:'tiktok'}]`).
+  (slot propio 12:00, `providers:[{network:'tiktok'}]`).
 - **Flujo completo de una pieza nueva:** pedir a Devin "agrega pieza X
   al calendario para el día N" → genera flyer/reel/copy + agrega el
   slot a `calendario.json` (`estado:"pendiente"`) + `programar.mjs` +
