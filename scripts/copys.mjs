@@ -750,7 +750,7 @@ const CAMPAÑAS = {
 		segmentacion: 'Venezuela · Comercios · 25-55 · Advantage+ audience/ubicaciones',
 		cta: 'Más información', formato: '9:16 Original',
 		pagador: 'Alejandro Ruiz', beneficiario: 'aleru',
-		estado: 'activa (Ads Manager — reels no van por Metricool)',
+		estado: 'muere 31-dic — NO tocar (editarla reinicia el aprendizaje)',
 		nota: '732 conversiones al 23-dic — referencia del test estático',
 		creativos: [
 			{ slug: 'ads-whatsapp', asset: 'social/tiktok-meta/whatsapp.mp4' },
@@ -766,15 +766,15 @@ const CAMPAÑAS = {
 		fechas: '23 dic → 7 ene (test estático vs reels)',
 		segmentacion: 'Venezuela · 25-55 · FB+IG feed+stories',
 		pagador: 'Alejandro Ruiz', beneficiario: 'aleru',
-		estado: 'activa',
+		estado: 'eliminada 28-dic (estático confirmó menor rendimiento)',
 		creativos: [{ slug: 'ads-fiados', asset: 'social/ig-fb/flyers/flyer-fiados.png' }],
 	},
 	'interaccion-enero': {
 		nombre: 'aleru — Interacción · Enero',
 		objetivo: 'Interacción (Engagement) — seguidores, visitas a perfil, likes/comentarios',
 		nota_objetivo: 'NO es tráfico: no lleva URL de destino, optimiza para gente que interactúa',
-		presupuesto: '$2/día (reemplaza al Estático Test que muere el 7-ene)',
-		fechas: 'desde 7-ene-2027 · revisar a las 2 semanas',
+		presupuesto: '$2/día — SUSTITUIDA por boost de IG ($5/día, prueba del usuario desde 28-dic)',
+		fechas: 'en pausa — el boost de IG cubre el objetivo; evaluar a las 2 semanas',
 		segmentacion: 'Venezuela · 25-55 · Advantage+ (misma audiencia que tráfico)',
 		donde: 'Ads Manager — Metricool Anuncios solo admite IMAGEN; el creativo es reel 9:16',
 		placements: 'Advantage+ (que Meta incluya Reels/Stories — ahí está la audiencia)',
@@ -788,19 +788,21 @@ const CAMPAÑAS = {
 			{ slug: 'ads-dueno', asset: 'social/tiktok-meta/dueno.mp4' },
 		],
 	},
-	'trafico-enero': {
-		nombre: 'aleru — Tráfico · Enero',
+	'trafico-avatar': {
+		nombre: 'aleru — Tráfico · Avatar',
 		objetivo: 'Tráfico → sitio web',
-		url: 'https://aleruapp.com/empezar',
+		url: 'POR ANUNCIO — cada creativo aterriza en su landing de ángulo',
 		presupuesto: '$5/día CBO · volumen más alto',
-		fechas: 'desde 1-ene-2027 (la de diciembre muere 31-dic)',
+		fechas: 'desde 28-dic-2026 → fin de enero 2027',
 		segmentacion: 'Venezuela · 25-55 · Advantage+ audience/ubicaciones',
 		cta: 'Más información', formato: '9:16 Original',
 		pagador: 'Alejandro Ruiz', beneficiario: 'aleru',
-		estado: 'planeada — agregar también el ganador de diciembre por CPC',
+		estado: 'activa',
+		nota: 'Fórmula Venko: reel avatar UGC que nombra la fricción → landing del ángulo. Rotar creativos por CPC ≥1 semana.',
 		creativos: [
-			{ slug: 'ads-vuelta', asset: 'social/tiktok-meta/vuelta.mp4' },
-			{ slug: 'ads-cuesta-enero', asset: 'social/tiktok-meta/cuesta-enero.mp4' },
+			{ slug: 'ads-fiados', asset: 'social/tiktok-meta/fiados.mp4', url: 'https://aleruapp.com/empezar/cuaderno' },
+			{ slug: 'ads-offline', asset: 'social/tiktok-meta/offline.mp4', url: 'https://aleruapp.com/empezar/internet' },
+			{ slug: 'ads-tasa', asset: 'social/tiktok-meta/tasa.mp4', url: 'https://aleruapp.com/empezar/vuelto' },
 		],
 	},
 };
@@ -820,7 +822,7 @@ if (esMain) {
 			const ad = anuncio(cr.slug);
 			if (!ad) { console.warn(`  ⚠ ${cr.slug} no tiene bloque ad`); continue; }
 			writeFileSync(`${dir}/${cr.slug}.txt`,
-				`asset: ${cr.asset}\n\n=== ANUNCIO ===\nTexto principal:\n${ad.principal}\n\nTítulo: ${ad.titulo}\nDescripción: ${ad.descripcion}\nCTA sugerido: ${ad.cta}\n`);
+				`asset: ${cr.asset}\nurl: ${cr.url || camp.url || '—'}\n\n=== ANUNCIO ===\nTexto principal:\n${ad.principal}\n\nTítulo: ${ad.titulo}\nDescripción: ${ad.descripcion}\nCTA sugerido: ${ad.cta}\n`);
 			n++;
 		}
 	}

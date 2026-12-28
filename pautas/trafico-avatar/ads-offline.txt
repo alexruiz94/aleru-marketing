@@ -1,0 +1,14 @@
+asset: social/tiktok-meta/offline.mp4
+url: https://aleruapp.com/empezar/internet
+
+=== ANUNCIO ===
+Texto principal:
+Se fue el internet. ¿Cierras? 🔌
+
+Con aleru no: 🛒 vendes, 💵 cobras y 🧾 facturas sin red. Todo se sincroniza solo cuando vuelve.
+
+0 ventas perdidas. 👉 Pruébalo gratis 7 días — sin tarjeta
+
+Título: Vende hasta sin internet
+Descripción: 7 días gratis — sin tarjeta
+CTA sugerido: Más información

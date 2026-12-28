@@ -1,0 +1,14 @@
+asset: social/tiktok-meta/tasa.mp4
+url: https://aleruapp.com/empezar/vuelto
+
+=== ANUNCIO ===
+Texto principal:
+¿A qué tasa vendiste hoy? 💱
+
+aleru trae la tasa del día y recalcula todos los precios en Bs, $ y € — solos. Mezcla monedas en la misma venta 💵
+
+👉 Pruébalo gratis 7 días — sin tarjeta
+
+Título: Tasa del día, siempre al día
+Descripción: 7 días gratis — sin tarjeta
+CTA sugerido: Más información
