@@ -245,7 +245,9 @@ const PIEZAS = [
 			'Cobrar todos los fiados|Saldo por cliente, al día, sin papel',
 			'Cerrar a las 8 y salir|La caja se cuadra sola en un minuto'
 		],
-		fondo: 'social/escenas/propositos-negocio.jpg'
+		fondo: 'social/escenas/propositos-negocio.jpg',
+		guion: 'Tres propósitos que este año sí se cumplen: saber cuánto vendiste sin contar billetes, cobrar cada fiado con su saldo al día, y cerrar a las ocho sin quedarte cuadrando.',
+		anclas: { x0: 'vendiste', x1: 'fiado', x2: 'ocho', pie: 'cuadrando' }
 	},
 	{
 		slug: 'cuesta-enero',
@@ -273,7 +275,9 @@ const PIEZAS = [
 			'Conteo sin cerrar|se verifica por partes, vendiendo',
 			'**Día perdido por conteo|0'
 		],
-		fondo: 'social/escenas/inventario-enero.jpg'
+		fondo: 'social/escenas/inventario-enero.jpg',
+		guion: 'El inventario de enero ya no cierra la tienda. Cada venta descuenta el stock sola, las alertas avisan antes del quiebre y el conteo se hace por partes, vendiendo. Así arranca el año.',
+		anclas: { f0: 'venta', f1: 'alertas', f2: 'conteo', f3: 'vendiendo', pie: 'año' }
 	},
 	{
 		slug: 'hub-bolsillo',
@@ -295,7 +299,9 @@ const PIEZAS = [
 			'En cualquier moneda|Bs, $ o €, a la tasa del día',
 			'**En el cuadre|todo cuadra'
 		],
-		fondo: 'social/escenas/precio-abierto.jpg'
+		fondo: 'social/escenas/precio-abierto.jpg',
+		guion: 'El precio abierto no es improvisación: cobras el monto del momento, queda en el ticket, en cualquier moneda — y en el cuadre todo cuadra.',
+		anclas: { f0: 'precio', f1: 'ticket', f2: 'moneda', f3: 'cuadre', pie: 'cuadra' }
 	},
 	{
 		slug: 'dashboard',
@@ -303,7 +309,14 @@ const PIEZAS = [
 		titulo: 'Tu negocio en un vistazo, no en un cuaderno',
 		acento: 'en un vistazo',
 		sub: 'Ventas, fiados, caja e inventario — el tablero responde antes de que preguntes.',
-		fondo: 'social/escenas/dashboard.jpg'
+		filas: [
+			'Ventas del día|al instante',
+			'Fiados pendientes|por cliente',
+			'**Todo el negocio|en un vistazo'
+		],
+		fondo: 'social/escenas/dashboard.jpg',
+		guion: 'Tu negocio en un vistazo: las ventas del día al instante, los fiados pendientes por cliente, la caja y el stock. Todo desde el teléfono, estés donde estés.',
+		anclas: { f0: 'ventas', f1: 'fiados', f2: 'teléfono', pie: 'estés' }
 	},
 	{
 		slug: 'proveedores',
@@ -316,7 +329,9 @@ const PIEZAS = [
 			'Lo que se quedó quieto|deja de comprar lo que no rota',
 			'Lo que ya falta|alertas de mínimo antes del quiebre'
 		],
-		fondo: 'social/escenas/proveedores.jpg'
+		fondo: 'social/escenas/proveedores.jpg',
+		guion: 'Comprar a ciegas sale caro. aleru te dice qué se vende más, qué mercancía se quedó quieta y qué ya hace falta — compras con datos, no con memoria.',
+		anclas: { x0: 'vende', x1: 'quieta', x2: 'falta', pie: 'memoria' }
 	},
 	{
 		slug: 'venta-offline',
@@ -324,7 +339,14 @@ const PIEZAS = [
 		titulo: 'Se fue la luz y la venta no se detuvo',
 		acento: 'no se detuvo',
 		sub: 'aleru vende sin internet y sincroniza cuando vuelve — la hora pico no perdona y el sistema tampoco.',
-		fondo: 'social/escenas/venta-offline.jpg'
+		filas: [
+			'Venta sin señal|se guarda en el equipo',
+			'Vuelve el internet|sincroniza sola',
+			'**Tickets perdidos|0'
+		],
+		fondo: 'social/escenas/venta-offline.jpg',
+		guion: 'Se fue el internet a mitad de la tarde. Con aleru la venta siguió igual — cada ticket se guardó en el equipo y cuando volvió la señal todo se sincronizó solo. Cero ventas perdidas.',
+		anclas: { f0: 'tarde', f1: 'ticket', f2: 'sincronizó', pie: 'perdidas' }
 	},
 	{
 		slug: 'precios-mente',
@@ -389,8 +411,108 @@ const PIEZAS = [
 		stat: '301,80',
 		statPie: 'Bs por dólar hoy — si tu precio en Bs no se movió, la diferencia la pagas tú.',
 		fondo: 'social/escenas/dato-precio.jpg'
+	},
+	{
+		slug: 'ano-nuevo-saludo',
+		serie: 'Año Nuevo', num: 'N° 29',
+		titulo: 'Que el 2027 te encuentre vendiendo',
+		acento: 'vendiendo',
+		sub: 'Feliz Año Nuevo — este año la caja cuadra sola, el inventario se actualiza solo y la factura sale sola.',
+		fondo: 'social/escenas/ano-nuevo-saludo.jpg',
+		guion: 'Feliz año nuevo. Que el dos mil veintisiete te encuentre vendiendo: con la caja cuadrada, el inventario al día y la factura lista. aleru, tu negocio en orden.',
+		anclas: { pie: 'orden' }
+	},
+	{
+		slug: 'venta-rapida',
+		serie: 'Velocidad de venta', num: 'N° 30',
+		titulo: 'De catálogo a factura en veinte segundos',
+		acento: 'veinte segundos',
+		sub: 'Buscar, cobrar en dos monedas, emitir — sin pantallas extra ni cuentas aparte.',
+		filas: [
+			'Buscar producto|2 s',
+			'Cobro mixto|Bs + $ en la misma venta',
+			'Factura emitida|al instante',
+			'**Venta completa|~20 s'
+		],
+		fondo: 'social/escenas/venta-rapida.jpg',
+		guion: '¿Cuánto tarda una venta en tu negocio? En aleru: buscar el producto, cobrar en dos monedas y emitir la factura — veinte segundos de catálogo a ticket.',
+		anclas: { f0: 'producto', f1: 'monedas', f2: 'factura', f3: 'veinte', pie: 'ticket' }
+	},
+	{
+		slug: 'prueba-gratis',
+		serie: 'Empieza hoy', num: 'N° 31',
+		titulo: 'Siete días para probarlo con tu negocio',
+		acento: 'siete días',
+		sub: 'Sin tarjeta, sin contrato — montas el catálogo en la mañana y vendes en la tarde.',
+		fondo: 'social/escenas/bienvenida.jpg',
+		guion: 'Pruébalo siete días gratis. Sin tarjeta y sin contrato: montas tu catálogo en la mañana y en la tarde ya estás vendiendo con factura.',
+		anclas: { pie: 'vendiendo' }
+	},
+	{
+		slug: 'cuentas-abiertas',
+		serie: 'Cuentas abiertas', num: 'N° 32',
+		titulo: 'Cada cliente con su ticket en espera',
+		acento: 'su ticket en espera',
+		sub: 'Lo que piden en cada pasada se suma solo a su cuenta — el cajero cobra todo junto al final.',
+		filas: [
+			'Mesa 3 — Rosa|café + cachito',
+			'Barra — Pedro|2 empanadas',
+			'Mostrador — El Negro|refresco + harina',
+			'**Cuenta abierta|se suma y se cobra junta'
+		],
+		fondo: 'social/escenas/cuentas-abiertas.jpg',
+		guion: 'Cada cliente con su ticket abierto: lo que pide en cada pasada se suma solo a su cuenta, y al final el cajero cobra todo junto. Sin papeles, sin olvidos.',
+		anclas: { f0: 'cliente', f1: 'pide', f2: 'suma', f3: 'cobra', pie: 'olvidos' }
+	},
+	{
+		slug: 'factura-fiscal',
+		serie: 'Fiscal · SENIAT', num: 'N° 33',
+		titulo: 'Factura fiscal sin máquina fiscal',
+		acento: 'sin máquina fiscal',
+		sub: 'Imprenta digital autorizada por el SENIAT — número de control y libros de ventas incluidos.',
+		filas: [
+			'Número de control|correlativo automático',
+			'Imprenta digital|autorizada por el SENIAT',
+			'**Software extra|no hace falta'
+		],
+		fondo: 'social/escenas/factura-fiscal.jpg',
+		guion: 'Facturar legal ya no necesita máquina fiscal: aleru emite documentos con número de control a través de una imprenta digital autorizada por el SENIAT. Los libros de ventas salen solos.',
+		anclas: { f0: 'control', f1: 'imprenta', f2: 'SENIAT', pie: 'solos' }
+	},
+	{
+		slug: 'saldo',
+		serie: 'Planes', num: 'N° 34',
+		titulo: 'Tu sistema se paga por días',
+		acento: 'por días',
+		sub: 'Recarga saldo y el plan se descuenta día a día — pago móvil o débito, sin compromiso.',
+		filas: [
+			'Recarga|desde pago móvil',
+			'Descuento|solo por día de uso',
+			'Sin contrato|paras cuando quieras',
+			'**Primeros 7 días|gratis'
+		],
+		fondo: 'social/escenas/comparativa-planes.jpg',
+		guion: 'Tu sistema de gestión por días: recargas saldo con pago móvil o débito y el plan se descuenta día a día. Sin contrato, sin sorpresas — y los primeros siete días son gratis.',
+		anclas: { f0: 'saldo', f1: 'descuenta', f2: 'contrato', f3: 'gratis', pie: 'sorpresas' }
+	},
+	{
+		slug: 'link-cobro',
+		serie: 'Link de cobro', num: 'N° 35',
+		titulo: 'El link de cobro cierra la venta por WhatsApp',
+		acento: 'por WhatsApp',
+		sub: 'Mandas el monto, el cliente paga y reporta — tú solo confirmas.',
+		filas: [
+			'Cliente pide por WhatsApp|le mandas el link',
+			'Paga y reporta|monto cerrado',
+			'Tú confirmas|pago registrado solo',
+			'**Para delivery y encargos|sin fricción'
+		],
+		fondo: 'social/escenas/link-cobro.jpg',
+		guion: '¿Vendes por WhatsApp? No pierdas el pago en el chat: le mandas el link de cobro con el monto cerrado, el cliente paga y reporta, y tú solo confirmas. Ideal para delivery y encargos.',
+		anclas: { f0: 'WhatsApp', f1: 'link', f2: 'reporta', f3: 'confirmas', pie: 'encargos' }
 	}
 ];
+
 
 // ---------------------------------------------------------------------------
 // sync palabra→tiempo (SRT por frases de edge-tts, interpolado por palabra)
