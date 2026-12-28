@@ -1,4 +1,5 @@
-asset: social/reels/ads-senales-reel.mp4
+asset: social/tiktok-meta/senales.mp4
+url: —
 
 === ANUNCIO ===
 Texto principal:

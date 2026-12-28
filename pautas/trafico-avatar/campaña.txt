@@ -3,11 +3,11 @@
 objetivo: Tráfico → sitio web
 url: POR ANUNCIO — cada creativo aterriza en su landing de ángulo
 presupuesto: $5/día CBO · volumen más alto
-fechas: desde 28-dic-2026 → fin de enero 2027
+fechas: desde ~1-ene-2027 → fin de enero 2027 (relevo de Frío al morir)
 segmentacion: Venezuela · 25-55 · Advantage+ audience/ubicaciones
 cta: Más información
 formato: 9:16 Original
 pagador: Alejandro Ruiz
 beneficiario: aleru
-estado: activa
+estado: planeada para enero — creativos y URLs listos en esta carpeta
 nota: Fórmula Venko: reel avatar UGC que nombra la fricción → landing del ángulo. Rotar creativos por CPC ≥1 semana.

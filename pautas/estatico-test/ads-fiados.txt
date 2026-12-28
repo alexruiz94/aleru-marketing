@@ -1,4 +1,5 @@
-asset: social/flyers/flyer-fiados.png
+asset: social/ig-fb/flyers/flyer-fiados.png
+url: https://aleruapp.com/empezar/cuaderno
 
 === ANUNCIO ===
 Texto principal:

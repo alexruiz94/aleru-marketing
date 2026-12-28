@@ -1,4 +1,5 @@
-asset: social/reels/ads-dueno-reel.mp4
+asset: social/tiktok-meta/dueno.mp4
+url: —
 
 === ANUNCIO ===
 Texto principal:

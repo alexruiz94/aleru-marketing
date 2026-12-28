@@ -1,4 +1,5 @@
-asset: social/reels/ads-gancho-reel.mp4
+asset: social/tiktok-meta/gancho.mp4
+url: https://aleruapp.com/empezar
 
 === ANUNCIO ===
 Texto principal:
