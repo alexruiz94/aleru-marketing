@@ -12,6 +12,9 @@
 //   media[] con N urls, type POST en todas las redes (IG lo publica carrusel);
 // TikTok exige tiktokData.title (1ª línea del copy ~90c); historia del día →
 // post aparte a las 12:00 solo FB+IG type STORY sin texto.
+//
+// Redes por slot (28-dic): `cal.redes` = defecto [fb, ig, threads]; un slot
+// puede llevar `redes` propio (p. ej. ["tiktok"] para el slot TikTok 19:00).
 import { readFileSync, writeFileSync } from 'fs';
 import { resolve } from 'path';
 import { copyUniversal } from './copys.mjs';
@@ -27,21 +30,26 @@ const REDES = cal.redes || ['facebook', 'instagram', 'threads', 'tiktok'];
 const assetsDe = (slot) => slot.assets || [slot.asset];
 const esReel = (slot) => assetsDe(slot).length === 1 && /\.mp4$/i.test(assetsDe(slot)[0]);
 
-const feedInfo = (slot, text) => ({
-	autoPublish: true,
-	text,
-	media: assetsDe(slot).map((a) => `${MEDIA_BASE}${a}`),
-	providers: REDES.map((n) => ({ network: n })),
-	publicationDate: { dateTime: slot.fecha, timezone: TZ },
-	facebookData: { type: esReel(slot) ? 'REEL' : 'POST' },
-	instagramData: { type: esReel(slot) ? 'REEL' : 'POST', showReelOnFeed: true },
-	threadsData: { type: 'POST' },
-	tiktokData: {
-		privacyOption: 'PUBLIC_TO_EVERYONE',
-		title: (text.split('\n')[0] || '').slice(0, 90),
-		isAigc: false,
-	},
-});
+const feedInfo = (slot, text) => {
+	const redes = slot.redes || REDES;
+	return {
+		autoPublish: true,
+		text,
+		media: assetsDe(slot).map((a) => `${MEDIA_BASE}${a}`),
+		providers: redes.map((n) => ({ network: n })),
+		publicationDate: { dateTime: slot.fecha, timezone: TZ },
+		facebookData: { type: esReel(slot) ? 'REEL' : 'POST' },
+		instagramData: { type: esReel(slot) ? 'REEL' : 'POST', showReelOnFeed: true },
+		threadsData: { type: 'POST' },
+		...(redes.includes('tiktok') ? {
+			tiktokData: {
+				privacyOption: 'PUBLIC_TO_EVERYONE',
+				title: (text.split('\n')[0] || '').slice(0, 90),
+				isAigc: false,
+			},
+		} : {}),
+	};
+};
 
 const storyInfo = (fecha, asset) => ({
 	autoPublish: true,

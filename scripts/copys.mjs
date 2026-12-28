@@ -35,6 +35,18 @@ const COPYS = {
 		li: `La facturación fiscal venezolana ya no exige hardware dedicado.\n\nCon una imprenta digital autorizada por el SENIAT, aleru emite documentos fiscales con número de control directo desde el punto de venta — y genera los libros de compras y ventas.\n\nDetalle técnico: aleruapp.com/facturacion-fiscal`,
 		tagsIg: `${IG_BASE} ${IG_FISCAL}`, tagsFb: FB_FISCAL, tagsLi: LI_FISCAL
 	},
+	'multimoneda': {
+		ig: `Una venta, tres monedas 💵💴🪙\n\nEn tu negocio cobras en dólares, bolívares y hasta euros — a veces en la misma venta.\n\naleru documenta cada pago en su moneda:\n📈 Tasa del día sola\n🧾 IGTF calculado\n✅ Un solo cierre de caja\n\nCero cuentas a mano 🚫🧮\n\n👉 aleruapp.com/empezar\n\n¿Cuántas monedas cobraste hoy? 👇`,
+		fb: `Una venta, tres monedas 💵💴🪙\n\naleru documenta cada pago en su moneda — tasa del día e IGTF calculados solos ✅\n\nUn solo cierre de caja. Cero cuentas a mano.\n\naleruapp.com/empezar`,
+		li: `Cobrar en tres monedas en la misma venta no debería exigir tres sistemas.\n\naleru documenta cada pago en su moneda con tasa del día e IGTF automático — un solo cierre de caja al final del día.\n\naleruapp.com/empezar`,
+		tagsIg: `${IG_BASE} #MultiMoneda #IGTF #PagoMovil #Zelle`, tagsFb: `${FB_BASE} #PagoMovil`, tagsLi: `${LI_BASE} #Payments`
+	},
+	'fiscal': {
+		ig: `Tu punto de venta emite factura fiscal legal 📄✨\n\n✅ Número de control automático\n✅ Imprenta digital autorizada por el SENIAT\n✅ Libros de ventas incluidos\n\nSin software extra. Sin costo adicional.\n\n👉 aleruapp.com/facturacion-fiscal\n\nGuarda esto si estás por formalizar 💾`,
+		fb: `Tu punto de venta emite factura fiscal legal 📄\n\nNúmero de control + imprenta digital autorizada por el SENIAT + libros de ventas — sin software extra ✅\n\naleruapp.com/facturacion-fiscal`,
+		li: `La facturación fiscal en Venezuela ya no requiere hardware dedicado ni software adicional.\n\naleru emite documentos con número de control vía imprentas digitales autorizadas por el SENIAT, y genera los libros de ventas automáticamente.\n\naleruapp.com/facturacion-fiscal`,
+		tagsIg: `${IG_BASE} ${IG_FISCAL}`, tagsFb: FB_FISCAL, tagsLi: LI_FISCAL
+	},
 	'cobro-mixto': {
 		ig: `—¿Cómo quieres pagar?\n—Mitad en dólares 💵, mitad en bolívares 💴\n\nEn la mayoría de los puntos eso es un dolor de cabeza 🤯\nEn aleru es un cobro normal:\n\n💵 $ + Bs + € en la misma venta\n📈 Tasa del día aplicada sola\n🧾 IGTF calculado automático\n\nUn solo cierre de caja. Cero calculadora 🚫🧮\n\n👉 aleruapp.com/empezar\n\n¿Cuántas calculadoras usas al día? 😅👇`,
 		fb: `Mitad en dólares 💵, mitad en bolívares — un cobro normal en aleru.\n\nPagos mixtos ($, Bs, €) con tasa del día e IGTF calculados solos ✅\n\naleruapp.com/empezar`,
