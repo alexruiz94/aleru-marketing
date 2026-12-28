@@ -47,18 +47,60 @@ te sigue. La gente llega cuando te ve en audiencias ajenas. Regla:
 
 ## 3. Parrilla / publicación — Devin la programa via MCP
 
-- **Cadencia fija:** 10am flyer o reel · 12pm historia (IG+FB) ·
-  6pm reel (movido de 7pm el 23-dic — pico TikTok 18h según getBestTimeToPostByNetwork). Todas las redes en todos los slots (regla de la casa).
-- **Formato avatar = estándar (27-dic):** todo reel publicable es
-  `<slug>-avatar.mp4` = `avatar/intro-full.mp4` + contenido +
-  `avatar/cierre-full.mp4`, montado por
-  `node scripts/avatar-wrap.mjs <slug|todos>` (entrada
-  `reels/<slug>-voz.mp4`; recorta la cola congelada con freezedetect).
-  **Pauta: solo reels-avatar. Orgánico: flyers + reels-avatar +
-  cómics, con MÁS reels-avatar. TikTok: solo video — nunca estáticos.**
-  Voz de todo: `es-VE-SebastianNeural` (la del avatar; Paola solo vía
-  `--voz` puntual). Para piezas envueltas: `voz.mjs --sin-cierre`
-  (el "aleru, tu negocio en orden" lo canta el cierre del avatar).
+- **Separación por canal (28-dic):** el contenido ya no va igual a
+  todas las redes. Cada día hay **dos publicaciones**:
+  - `18:00` → **IG + FB + Threads** (un solo post multi-red, asset
+    de `ig-fb/`)
+  - `19:00` → **TikTok solo** (siempre +1h, asset de
+    `tiktok-meta/` — reel avatar)
+  - `12:00` → **historia animada** (solo IG + FB, type STORY, mp4)
+  - Slots de 10am (flyer/documento o reel) también solo IG+FB+Threads.
+  En `calendario.json` cada slot puede llevar `redes` (defecto
+  `facebook,instagram,threads`); el slot de TikTok lleva
+  `redes:["tiktok"]` y fecha 1h después.
+- **Formatos por canal — qué es cada pieza (27-dic):**
+  - **Flyer/documento** (`ig-fb/flyers/*.jpg`, 1080×1350): póster
+    corporativo oscuro — `documentoHTML` en `lib-social.mjs`. Ink
+    profundo + brillo esmeralda, kicker de serie + folio
+    `DOCUMENTO N°`, titular bone con acento subrayado, contenido en
+    `filas` (planilla/ledger, la fila `**` = total en esmeralda),
+    `items` (expediente numerado), `stat` (dato gigante) o `shot`
+    (captura en marco browser FIG). `fondo` = foto de
+    `social/escenas/` detrás con velo de ink. Píldora
+    `aleruapp.com` al pie. Referencia visual: Saint/Odoo.
+  - **Historia animada** (`ig-fb/historias/*.mp4`, 1080×1920, ~6s):
+    el mismo documento grabado con Playwright `recordVideo`
+    (`anim:true` — entradas CSS escalonadas) + música de fondo
+    (`social/audio/`, ~20%). Sin voz.
+  - **Reel documento** (`ig-fb/reels/*.mp4`, 1080×1920): documento
+    animado **sincronizado con la narración** — edge-tts
+    `es-VE-SebastianNeural` genera el guion + SRT; el SRT (por
+    frases) se interpola por palabra y cada fila/item entra cuando
+    la voz la nombra (`anclas` palabra→elemento en el script, param
+    `sync` de `documentoHTML`). Zoom lento continuo + barrido de
+    brillo por las filas entre beats — jamás frame muerto.
+    Música ~20% + voz + cierre "aleru, tu negocio en orden".
+  - **Reel avatar** (`tiktok-meta/*.mp4`): intro-contexto hablado
+    (estudio/mostrador/cocina/vitrina → toma la pantalla → boot) +
+    contenido `-voz` + cierre-contexto + end-card. **Exclusivo de
+    TikTok + Meta Ads** — en IG orgánico no entra (ver decisión de
+    canal abajo).
+- **Decisión de canal (27-dic):** TikTok + pauta Meta = avatar;
+  IG/FB orgánico = documento (flyers + historias animadas + reels
+  documento) + cómics. El avatar aparece en IG solo vía pauta —
+  el feed orgánico mantiene la identidad seria.
+- **Cómo se arma el reel avatar:** `node scripts/avatar-wrap.mjs
+  <slug|todos>` lee `social/fuentes/<slug>-voz.mp4` →
+  `tiktok-meta/<slug>.mp4` = portada animada + intro-full del
+  contexto (mapa slug→contexto en el script) + contenido (cola
+  recortada con freezedetect) + cierre-full del contexto + end-card.
+  Audio: cada pista se fuerza a la duración de su video
+  (`apad`+`atrim`) — el encoder recorta silencios finales y eso
+  desfasaba el cierre. Portadas con `avatar-portadas.mjs` (salta
+  el 1er segundo en blanco del recordVideo → frame 0 = miniatura).
+  Voz de todo: `es-VE-SebastianNeural` (Paola solo vía `--voz`
+  puntual). Para piezas envueltas: `voz.mjs --sin-cierre` (el
+  "aleru, tu negocio en orden" lo canta el cierre del avatar).
 - **La parrilla la programa Devin, no tú.** Metricool tiene servidor
   MCP (`ai.metricool.com/mcp`) gratis en cualquier plan — ya está
   conectado a Devin CLI (OAuth en `~/AppData/Roaming/devin/mcp_config.json`,
@@ -70,7 +112,8 @@ te sigue. La gente llega cuando te ve en audiencias ajenas. Regla:
 - **Detalles técnicos ya resueltos:** `blogId=9184522`, timezone
   `America/Caracas`, TikTok exige `tiktokData.title` (primera línea
   del copy), historias = solo FB+IG type STORY, reels = REEL en
-  FB/IG + POST con video en Threads/TikTok.
+  FB/IG + POST con video en Threads; el post de TikTok va aparte
+  (slot propio +1h, `providers:[{network:'tiktok'}]`).
 - **Flujo completo de una pieza nueva:** pedir a Devin "agrega pieza X
   al calendario para el día N" → genera flyer/reel/copy + agrega el
   slot a `calendario.json` (`estado:"pendiente"`) + `programar.mjs` +
@@ -191,7 +234,7 @@ no reintentar generadores de video con diálogo para la marca.
   bug de marca, música de cama y tarjeta final + voz de cierre.
 - **Mención del producto OBLIGATORIA por capítulo:** al menos un
   segmento con captura real de la suite (`flyers.mjs --solo` genera
-  `social/temp/shots/suite-*.png` con fixtures — no hace falta
+  `social/fuentes/shots/suite-*.png` con fixtures — no hace falta
   backend) + el narrador o un personaje nombrando aleru. La captura
   se copia a `epNN/capturas/` y se referencia con `"captura"` en la
   línea del guion.
@@ -246,10 +289,12 @@ Una campaña, una audiencia, un mensaje. Con $5-7/día se compra
 
 ## 6. Diseño / producción de piezas — cuando haya 1h
 
-- Todo se genera con el pipeline (`assets/scripts/`): flyers estilo
-  `mockup|lista|dato|encuesta|pregunta` en `flyers.mjs`, copys en
-  `copys.mjs`, historias en `historias.mjs`. Marca: Esmeralda `#0E9F6E`
-  + Ink `#0C1F18`, stat gigante para `dato`, CTA impreso `aleruapp.com`.
+- Todo se genera con el pipeline (`scripts/`): flyers/historias/
+  reels en estilo **documento** (`documentoHTML` en `lib-social.mjs`
+  — ver "Formatos por canal" en §3), copys en `copys.mjs`. Marca:
+  Esmeralda `#0E9F6E` + Ink `#0C1F18`, CTA píldora `aleruapp.com`.
+  El estilo claro `flyerHTML` (`mockup|lista|dato|encuesta|pregunta`)
+  queda en desuso para feed — solo lo usa lo que ya estaba hecho.
 - **Reglas de formato que rinden:** una idea por pieza · gancho ≤3s ·
   texto grande legible en teléfono · el stat/promesa antes del detalle ·
   terminar en algo guardable/compartible.
@@ -263,7 +308,7 @@ Una campaña, una audiencia, un mensaje. Con $5-7/día se compra
 ### Capa IA del pipeline (24-dic)
 
 - **`voz.mjs` — narración es-VE obligatoria** (`edge-tts`, gratis):
-  toma `social/reels/<slug>-reel.mp4` (fuente de reels-ads.mjs) →
+  toma `social/fuentes/<slug>-reel.mp4` (fuente de reels-ads.mjs) →
   `…-voz.mp4` con narración neural + subtítulos quemados + música al
   15% — **y elimina el fuente mudo: ya no existen reels sin voz**.
   Voz: `es-VE-SebastianNeural` por defecto — la misma del avatar
@@ -273,21 +318,26 @@ Una campaña, una audiencia, un mensaje. Con $5-7/día se compra
   aparte al final — con `--sin-cierre` se omite (formato avatar: lo
   canta `cierre-full.mp4`). Reels cortos se extienden con tpad.
   `--solo`, `--voz`, `--rate` (def. -8%), `--sin-subs`, `--sin-cierre`.
-- **`avatar-wrap.mjs` — el reel publicable:** toma `…-voz.mp4` →
-  `…-avatar.mp4` = **portada animada** (`portadas/<slug>.mp4`, si
-  existe) + intro-full + contenido + cierre-full. El corte de cola es
-  `max(freeze visual, fin del audio)` — nunca trunca la narración.
-  `--margen` ajusta el corte.
+- **`avatar-wrap.mjs` — el reel publicable:** toma
+  `social/fuentes/<slug>-voz.mp4` → `tiktok-meta/<slug>.mp4` =
+  **portada animada** (`tiktok-meta/portadas/<slug>.mp4`, si existe)
+  + `intro-<ctx>-full` + contenido + `cierre-<ctx>-full` (mapa
+  slug→{intro,cierre} en el script: estudio→pantalla,
+  mostrador→camara, vitrina→tienda, cocina→cocinacierre). El corte
+  de cola es `max(freeze visual, fin del audio)` — nunca trunca la
+  narración. `--margen` ajusta el corte.
 - **`avatar-portadas.mjs` — portada única por reel:** escena del dolor
   con el avatar (nano-banana-3/edit sobre `avatar-3d-uniforme.png`,
-  escenarios y títulos en el script) + marca + título animado →
-  `portadas/<slug>.mp4` (2.4s) + `.png`. `--solo`, `--forzar`,
-  `--solo-video` (rehace el clip sin volver a llamar a fal).
-  **Reel nuevo ⇒ correr primero `avatar-portadas.mjs --solo <slug>`.**
+  base en `social/fuentes/portada-base-<slug>.png`, escenarios y
+  títulos en el script) + marca + **título-problema** animado →
+  `tiktok-meta/portadas/<slug>.mp4` (2.4s) + `.png`. `--solo`,
+  `--forzar`, `--solo-video` (rehace el clip sin volver a llamar a
+  fal). **Reel nuevo ⇒ correr primero
+  `avatar-portadas.mjs --solo <slug>`.**
 - **`escenas.mjs` — fondos fotorrealistas con fal.ai** (Flux Schnell,
   ~$0.003/imagen): key en `.env` (`FAL_KEY`, gitignored). Genera
-  escenas de bodega/mostrador VE reales que `flyerHTML` usa como
-  `fondo`. **Bloqueado: la cuenta fal tiene saldo $0 — recargar en
+  escenas de bodega/mostrador VE reales que `documentoHTML` usa como
+  `fondo` (foto detrás del documento con velo de ink). **Bloqueado: la cuenta fal tiene saldo $0 — recargar en
   fal.ai/dashboard/billing (~$5 ≈ 1.600 escenas).**
 - **Carruseles:** el slot del calendario lleva `assets` (array de
   .png) en vez de `asset` → `programar.mjs` emite `media[]` con N

@@ -341,3 +341,164 @@ export function flyerHTML({ badge, titulo, acento, sub, bullets = [], shot = nul
 		</div>
 	</body></html>`;
 }
+
+// ---------- plantilla documento — póster corporativo oscuro ----------
+// Ink profundo + brillo esmeralda, tipografía bone gigante con acento
+// subrayado. La captura (si hay) va en marco browser recto; el contenido
+// puede ser `filas` (planilla sobre vidrio oscuro), `stat` (dato enorme)
+// o `items` (filas numeradas con regla).
+// serie: kicker pequeño ("MULTI-MONEDA") · num: folio ("N° 04")
+// filas: ['Etiqueta|Valor', ...]; prefijo '**' = fila total en esmeralda
+export function documentoHTML({ serie = 'ALERU', num = '', titulo, acento, sub = '', filas = [], stat = '', statPie = '', items = [], shot = null, shotCaption = '', cta = 'aleruapp.com', w = 1080, h = 1350, anim = false, sync = null, fondo = null }) {
+	const esc = h / 1350;
+	const padX = Math.round(w * 0.075), padY = Math.round(h * 0.05);
+	const tituloHtml = acento ? titulo.replace(acento, `<em>${acento}</em>`) : titulo;
+	const statHtml = acento ? stat.replace(acento, `<em>${acento}</em>`) : stat;
+
+	const filasHtml = filas.length ? `<div class="planilla">${filas.map((f) => {
+		const total = f.startsWith('**');
+		const [l, v] = (total ? f.slice(2) : f).split('|');
+		return `<div class="fila${total ? ' total' : ''}"><span>${l}</span><b>${v ?? ''}</b></div>`;
+	}).join('')}</div>` : '';
+
+	const itemsHtml = items.length ? `<div class="expediente">${items.map((it, i) => {
+		const [tt, dd] = it.split('|');
+		return `<div class="xitem"><span class="xnum">${String(i + 1).padStart(2, '0')}</span><div><b>${tt}</b>${dd ? `<p>${dd}</p>` : ''}</div></div>`;
+	}).join('')}</div>` : '';
+
+	const statHtmlBlock = stat ? `<div class="statwrap"><div class="statx">${statHtml}</div>${statPie ? `<div class="statpiex">${statPie}</div>` : ''}</div>` : '';
+
+	const figura = shot ? `<figure class="fig">
+		<div class="figbar"><i></i><i></i><i></i><span>demo.aleruapp.com</span></div>
+		<img src="/media/${shot}" alt="">
+		${shotCaption ? `<figcaption>${shotCaption}</figcaption>` : ''}
+	</figure>` : '';
+
+	const css = `
+		* { margin:0; padding:0; box-sizing:border-box }
+		@font-face { font-family:'Outfit'; src:url('/media/scripts/fixtures/Outfit-Bold.ttf'); font-weight:700 }
+		body { width:${w}px; height:${h}px; overflow:hidden; font-family:'Outfit',sans-serif;
+			color:#F4F1EA;
+			background:
+				radial-gradient(85% 55% at 100% -5%, rgba(14,159,110,.42), transparent 58%),
+				radial-gradient(60% 45% at -10% 108%, rgba(14,159,110,.22), transparent 60%),
+				linear-gradient(158deg, #123526 0%, #0C1F18 68%) }
+		.fondo { position:absolute; inset:0; background:url('/media/${fondo}') center/cover no-repeat }
+		.fondo::after { content:''; position:absolute; inset:0;
+			background:
+				radial-gradient(85% 55% at 100% -5%, rgba(14,159,110,.35), transparent 58%),
+				linear-gradient(rgba(12,31,24,.88) 0%, rgba(12,31,24,.80) 45%, rgba(12,31,24,.62) 70%, rgba(12,31,24,.78) 100%) }
+		.stage > *:not(.fondo) { position:relative }
+		.stage { width:100%; height:100%; padding:${padY}px ${padX}px; display:flex; flex-direction:column; position:relative }
+		.mast { display:flex; align-items:center; justify-content:space-between }
+		.mast .word svg { height:${Math.round(38 * esc)}px; width:auto; display:block; filter:brightness(0) invert(1) }
+		.mast .folio { font-size:${Math.round(19 * esc)}px; letter-spacing:2.5px;
+			text-transform:uppercase; color:rgba(244,241,234,.55); font-family:'Segoe UI',system-ui,sans-serif }
+		.kicker { margin-top:${Math.round(52 * esc)}px; font-size:${Math.round(22 * esc)}px; font-weight:700;
+			letter-spacing:4.5px; text-transform:uppercase; color:#7BE0B6 }
+		.titulo { margin-top:${Math.round(20 * esc)}px; font-size:${Math.round(82 * esc)}px;
+			line-height:1.06; font-weight:700; letter-spacing:-2.5px; max-width:97% }
+		.titulo em { font-style:normal; color:#fff;
+			background:linear-gradient(transparent 68%, rgba(14,159,110,.65) 68%, rgba(14,159,110,.65) 96%, transparent 96%) }
+		.sub { margin-top:${Math.round(22 * esc)}px; font-size:${Math.round(28 * esc)}px;
+			color:rgba(244,241,234,.68); line-height:1.45; max-width:88%;
+			font-family:'Segoe UI',system-ui,sans-serif }
+		/* planilla — vidrio oscuro, filas a regla */
+		.planilla { margin-top:auto; margin-bottom:auto;
+			background:rgba(6,17,12,.55); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+			border:1px solid rgba(139,227,191,.22); border-radius:${Math.round(20 * esc)}px;
+			padding:${Math.round(8 * esc)}px ${Math.round(30 * esc)}px;
+			box-shadow:0 ${Math.round(30 * esc)}px ${Math.round(60 * esc)}px rgba(0,0,0,.35) }
+		.fila { display:flex; align-items:baseline; justify-content:space-between; gap:24px;
+			padding:${Math.round(21 * esc)}px 0;
+			border-bottom:1px solid rgba(244,241,234,.14);
+			font-size:${Math.round(27 * esc)}px }
+		.fila:last-child { border-bottom:none }
+		.fila span { color:rgba(244,241,234,.72); font-family:'Segoe UI',system-ui,sans-serif }
+		.fila b { font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap; color:#fff }
+		.fila.total { margin:0 -${Math.round(30 * esc)}px; padding:${Math.round(22 * esc)}px ${Math.round(30 * esc)}px;
+			background:${MARCA.esmeralda}; border-bottom:none;
+			border-radius:0 0 ${Math.round(19 * esc)}px ${Math.round(19 * esc)}px; font-size:${Math.round(28 * esc)}px }
+		.fila.total span { color:rgba(255,255,255,.85) }
+		.fila.total b { color:#fff }
+		/* expediente — items numerados con regla */
+		.expediente { margin-top:auto; margin-bottom:auto }
+		.xitem { display:flex; gap:${Math.round(26 * esc)}px; align-items:baseline;
+			padding:${Math.round(26 * esc)}px 0; border-bottom:1px solid rgba(244,241,234,.16) }
+		.xitem:first-child { border-top:1.5px solid rgba(139,227,191,.4) }
+		.xnum { font-size:${Math.round(24 * esc)}px; font-weight:700; color:#7BE0B6;
+			font-variant-numeric:tabular-nums; flex-shrink:0 }
+		.xitem b { font-size:${Math.round(31 * esc)}px; font-weight:700; line-height:1.25; display:block; color:#fff }
+		.xitem p { margin-top:7px; font-size:${Math.round(24 * esc)}px; color:rgba(244,241,234,.62);
+			line-height:1.35; font-family:'Segoe UI',system-ui,sans-serif }
+		/* dato — stat protagonista */
+		.statwrap { margin-top:auto; margin-bottom:auto; text-align:center }
+		.statx { font-size:${Math.round(215 * esc)}px; font-weight:700; letter-spacing:-7px;
+			line-height:1; color:#fff }
+		.statx em { font-style:normal; color:#7BE0B6 }
+		.statpiex { margin-top:${Math.round(26 * esc)}px; font-size:${Math.round(28 * esc)}px;
+			color:rgba(244,241,234,.68); line-height:1.4; max-width:80%;
+			margin-left:auto; margin-right:auto; font-family:'Segoe UI',system-ui,sans-serif }
+		/* figura — browser recto */
+		.fig { margin-top:auto; margin-bottom:auto; border-radius:${Math.round(18 * esc)}px;
+			overflow:hidden; border:1px solid rgba(139,227,191,.25);
+			box-shadow:0 ${Math.round(35 * esc)}px ${Math.round(70 * esc)}px rgba(0,0,0,.45) }
+		.figbar { display:flex; align-items:center; gap:8px; padding:${Math.round(11 * esc)}px ${Math.round(16 * esc)}px; background:#1a2b22 }
+		.figbar i { width:${Math.round(11 * esc)}px; height:${Math.round(11 * esc)}px; border-radius:50%; background:#3a5148 }
+		.figbar i:first-child { background:${MARCA.esmeralda} }
+		.figbar span { margin-left:8px; font-size:${Math.round(15 * esc)}px; color:${MARCA.grayAl};
+			font-family:'Segoe UI',system-ui,sans-serif }
+		.fig img { width:100%; display:block }
+		.fig figcaption { padding:${Math.round(12 * esc)}px ${Math.round(16 * esc)}px;
+			font-size:${Math.round(19 * esc)}px; color:rgba(244,241,234,.6); background:#0e261b;
+			font-family:'Segoe UI',system-ui,sans-serif }
+		/* pie */
+		.pie { margin-top:auto; display:flex; align-items:center; justify-content:space-between }
+		.pie .url { display:inline-flex; align-items:center; gap:${Math.round(12 * esc)}px;
+			font-size:${Math.round(28 * esc)}px; font-weight:700; color:#fff;
+			background:${MARCA.esmeralda}; border-radius:999px;
+			padding:${Math.round(17 * esc)}px ${Math.round(34 * esc)}px }
+		.pie .url svg { width:${Math.round(22 * esc)}px; height:${Math.round(22 * esc)}px }
+		.pie .nota { font-size:${Math.round(19 * esc)}px; color:rgba(244,241,234,.5);
+			letter-spacing:1.5px; text-transform:uppercase; font-family:'Segoe UI',system-ui,sans-serif }`;
+
+	const dSync = (sel, def) => (sync && sync[sel] != null ? sync[sel] : def);
+	// dos delays por elemento: entrada (sync con la voz) + barrido de brillo
+	// que recorre las filas en loop mientras la narración explica
+	const genSync = (sel, key, n) => Array.from({ length: n }, (_, i) => {
+		const ent = dSync(`${key}${i}`, 1.05 + i * 0.3);
+		const bar = sync && sync.zoom ? `, ${(ent + 1 + i * 0.8).toFixed(2)}s` : '';
+		return `${sel}:nth-child(${i + 1}) { animation-delay:${ent}s${bar} }`;
+	}).join('\n');
+	const filaSync = genSync('.fila', 'f', filas.length);
+	const itemSync = genSync('.xitem', 'x', items.length);
+	const animCss = anim ? `
+		@keyframes aparece { from { opacity:0; transform:translateY(26px) } to { opacity:1; transform:none } }
+		@keyframes push { from { transform:scale(1) } to { transform:scale(1.045) } }
+		${sync && sync.zoom ? `.stage { animation:push ${sync.zoom}s ease-out both; transform-origin:50% 42% }` : ''}
+		.mast { animation:aparece .5s ${dSync('mast', 0.05)}s both }
+		.kicker { animation:aparece .5s ${dSync('kicker', 0.25)}s both }
+		.titulo { animation:aparece .65s ${dSync('titulo', 0.4)}s both }
+		.sub { animation:aparece .6s ${dSync('sub', 0.6)}s both }
+		.planilla, .expediente, .statwrap, .fig { animation:aparece .5s ${dSync('caja', 0.8)}s both }
+		@keyframes brilla { 0%,100% { background:transparent } 50% { background:rgba(14,159,110,.16) } }
+		.fila, .xitem { animation:aparece .55s both, brilla 4.8s ease-in-out infinite }
+		${filaSync}${itemSync}
+		.statx { animation:aparece .8s ${dSync('stat', 0.9)}s both }
+		.pie { animation:aparece .6s ${dSync('pie', 2.9)}s both }` : '';
+
+	return `<!doctype html><html><head><meta charset="utf-8"><style>${css}${animCss}</style></head><body>
+		<div class="stage">
+			${fondo ? `<div class="fondo"></div>` : ''}
+			<div class="mast">
+				<div class="word">${WORDMARK}</div>
+				<div class="folio">${num ? `Documento ${num}` : ''}</div>
+			</div>
+			<div class="kicker">${serie}</div>
+			<h1 class="titulo">${tituloHtml}</h1>
+			${sub ? `<p class="sub">${sub}</p>` : ''}
+			${filasHtml}${itemsHtml}${statHtmlBlock}${figura}
+			<div class="pie"><span class="url">${cta} ${ARROW}</span><span class="nota">El sistema para tu negocio</span></div>
+		</div>
+	</body></html>`;
+}
